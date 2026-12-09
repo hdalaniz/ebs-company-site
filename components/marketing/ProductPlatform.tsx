@@ -22,7 +22,7 @@ export function ProductPlatform() {
         id="products-heading"
         className="mt-3 max-w-2xl text-2xl font-bold tracking-tight text-ink sm:text-3xl lg:text-[2.15rem]"
       >
-        See where your website is holding back bookings.
+        See where your homepage can make the next step clearer.
       </h2>
       <p className="mt-4 max-w-2xl text-base leading-7 text-ink/75 sm:text-[1.05rem] sm:leading-8">
         Insight reviews your public homepage for lead-capture, trust, and

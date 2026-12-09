@@ -27,7 +27,7 @@ export function FinalCta() {
       </div>
 
       <div className="relative z-10 py-14 sm:py-16 lg:py-20">
-        <div className="mx-auto w-[min(820px,calc(100%-48px))] rounded-[1.75rem] border border-on-dark/15 bg-on-dark/[0.09] px-6 py-7 text-center shadow-[0_28px_60px_-34px_rgba(0,0,0,0.5)] backdrop-blur-lg sm:rounded-[2rem] sm:px-10 sm:py-10">
+        <div className="mx-auto w-[min(820px,calc(100%-48px))] rounded-[1.75rem] border border-on-dark/20 bg-navy-deep/80 px-6 py-7 text-center shadow-[0_28px_60px_-34px_rgba(0,0,0,0.5)] backdrop-blur-lg sm:rounded-[2rem] sm:px-10 sm:py-10">
           <div className="mx-auto max-w-[40rem]">
             <h2
               id="final-cta-heading"

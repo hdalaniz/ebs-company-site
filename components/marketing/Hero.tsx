@@ -55,7 +55,7 @@ export function Hero() {
 
       <div className="relative z-10 mx-auto flex w-full max-w-7xl items-center px-5 pt-24 pb-14 sm:px-8 sm:pt-28 sm:pb-16 lg:min-h-[36rem] lg:pt-16 lg:pb-20">
         <div className="max-w-xl motion-safe:animate-fade-up">
-          <p className="text-xs font-semibold tracking-[0.18em] text-muted uppercase">
+          <p className="text-xs font-semibold tracking-[0.18em] text-ink uppercase">
             {site.companyName}
           </p>
           <h1 className="mt-4 text-[2.15rem] leading-[1.12] font-bold tracking-tight text-ink sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08]">

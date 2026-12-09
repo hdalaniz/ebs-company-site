@@ -44,7 +44,7 @@ type GetStartedExperienceProps = {
 };
 
 const inputClass =
-  "mt-2 w-full min-h-11 rounded-lg border border-navy/15 bg-white px-3 py-2.5 text-base text-ink outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal";
+  "mt-2 w-full min-h-11 rounded-lg border border-navy/15 bg-white px-3 py-2.5 text-base text-ink outline-none focus-visible:border-teal focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2";
 
 function newSubmissionToken(): string {
   if (

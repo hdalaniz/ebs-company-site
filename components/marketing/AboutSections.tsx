@@ -23,7 +23,7 @@ export function AboutHero() {
       </div>
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pt-24 pb-14 sm:px-8 sm:pt-28 sm:pb-16 lg:pt-16 lg:pb-20">
         <div className="max-w-2xl motion-safe:animate-fade-up">
-          <p className="text-xs font-semibold tracking-[0.18em] text-muted uppercase">
+          <p className="text-xs font-semibold tracking-[0.18em] text-ink uppercase">
             About RiseCurrent
           </p>
           <h1 className="mt-4 text-[2.15rem] leading-[1.12] font-bold tracking-tight text-ink sm:text-5xl lg:text-[3.1rem] lg:leading-[1.08]">
@@ -90,7 +90,7 @@ export function AboutFinalCta() {
         <SpotlightNew duration={16} xOffset={32} />
       </div>
       <div className="relative z-10 py-14 sm:py-16 lg:py-20">
-        <div className="mx-auto w-[min(820px,calc(100%-48px))] rounded-[1.75rem] border border-on-dark/15 bg-on-dark/[0.09] px-6 py-7 text-center shadow-[0_28px_60px_-34px_rgba(0,0,0,0.5)] backdrop-blur-lg sm:rounded-[2rem] sm:px-10 sm:py-10">
+        <div className="mx-auto w-[min(820px,calc(100%-48px))] rounded-[1.75rem] border border-on-dark/20 bg-navy-deep/80 px-6 py-7 text-center shadow-[0_28px_60px_-34px_rgba(0,0,0,0.5)] backdrop-blur-lg sm:rounded-[2rem] sm:px-10 sm:py-10">
           <h2
             id="about-final-cta-heading"
             className="text-3xl font-bold tracking-tight text-on-dark sm:text-4xl"
