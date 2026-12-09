@@ -88,4 +88,22 @@ describe("Get Started form", () => {
     assert.doesNotMatch(source, /RISECURRENT_COMMERCIAL/);
     assert.doesNotMatch(source, /@vercel\/analytics/);
   });
+
+  it("wires validation a11y: alert summary, aria-invalid, describedby, first-field focus", () => {
+    const source = readFileSync(
+      "components/get-started/GetStartedExperience.tsx",
+      "utf8",
+    );
+    assert.match(source, /get-started-validation-summary/);
+    assert.match(source, /role="alert"/);
+    assert.match(source, /aria-live="assertive"/);
+    assert.match(source, /firstInvalidField/);
+    assert.match(source, /data-field=\{field\}/);
+    assert.match(source, /data-field=\{index === 0 \? name : undefined\}/);
+    assert.match(source, /aria-invalid=\{invalid \|\| undefined\}/);
+    assert.match(source, /fieldset[\s\S]*aria-invalid=\{invalid \|\| undefined\}/);
+    assert.match(source, /aria-describedby=\{error \? errorId : undefined\}/);
+    assert.match(source, /focusFieldRef\.current = firstInvalidField/);
+    assert.doesNotMatch(source, /formHeadingRef\.current\?\.focus/);
+  });
 });

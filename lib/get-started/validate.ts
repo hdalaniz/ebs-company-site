@@ -25,6 +25,25 @@ export type QualificationValidation =
   | { ok: true; value: QualificationValue }
   | { ok: false; fields: QualificationFieldErrors };
 
+/** Visual form order for focusing the first invalid control. */
+export const QUALIFICATION_FIELD_ORDER: readonly QualificationField[] = [
+  "businessName",
+  "trade",
+  "websiteSituation",
+  "websiteUrl",
+  "productInterest",
+  "biggestProblem",
+  "contactName",
+  "email",
+  "phone",
+];
+
+export function firstInvalidField(
+  fields: QualificationFieldErrors,
+): QualificationField | null {
+  return QUALIFICATION_FIELD_ORDER.find((field) => fields[field]) ?? null;
+}
+
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_PATTERN = /^[+]?[\d().\-\s]+$/;
 const HAS_PROTOCOL = /^[a-zA-Z][a-zA-Z\d+\-.]*:/;

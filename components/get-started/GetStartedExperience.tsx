@@ -31,6 +31,7 @@ import {
   parsePublicSuccess,
 } from "@/lib/get-started/public-response";
 import {
+  firstInvalidField,
   validateQualification,
   type QualificationField,
   type QualificationFieldErrors,
@@ -77,9 +78,10 @@ export function GetStartedExperience({
   const [submissionToken] = useState(newSubmissionToken);
   const startedTracked = useRef(false);
   const handoffTracked = useRef(false);
-  const formHeadingRef = useRef<HTMLHeadingElement>(null);
+  const focusFieldRef = useRef<QualificationField | null>(null);
   const successHeadingRef = useRef<HTMLHeadingElement>(null);
   const baseId = useId();
+  const summaryId = `${baseId}-validation-summary`;
 
   const analyticsBase = {
     product: draft.productInterest,
@@ -88,11 +90,25 @@ export function GetStartedExperience({
     ref: attribution.opportunityRef ?? undefined,
   };
 
+  const errorEntries = (
+    Object.entries(errors) as Array<[QualificationField, string]>
+  ).filter(([, message]) => Boolean(message));
+
   useEffect(() => {
     if (result) {
       successHeadingRef.current?.focus();
     }
   }, [result]);
+
+  useEffect(() => {
+    const field = focusFieldRef.current;
+    if (!field) return;
+    focusFieldRef.current = null;
+    const target = document.querySelector<HTMLElement>(
+      `[data-field="${field}"]`,
+    );
+    target?.focus();
+  }, [errors]);
 
   useEffect(() => {
     if (handoffTracked.current) return;
@@ -117,6 +133,11 @@ export function GetStartedExperience({
     });
   }
 
+  function applyFieldErrors(fields: QualificationFieldErrors) {
+    focusFieldRef.current = firstInvalidField(fields);
+    setErrors(fields);
+  }
+
   function update<K extends keyof QualificationDraft>(
     key: K,
     value: QualificationDraft[K],
@@ -135,9 +156,8 @@ export function GetStartedExperience({
     markStarted();
     const validation = validateQualification(draft);
     if (!validation.ok) {
-      setErrors(validation.fields);
+      applyFieldErrors(validation.fields);
       setFormError(null);
-      formHeadingRef.current?.focus();
       trackQualificationFailed({ ...analyticsBase, reason: "validation" });
       return;
     }
@@ -166,8 +186,7 @@ export function GetStartedExperience({
         const error = parsePublicError(body);
         setFormError(error.message);
         if (Object.keys(error.fields).length > 0) {
-          setErrors(error.fields);
-          formHeadingRef.current?.focus();
+          applyFieldErrors(error.fields);
           trackQualificationFailed({ ...analyticsBase, reason: "validation" });
         } else if (response.status === 503) {
           trackQualificationFailed({
@@ -233,21 +252,32 @@ export function GetStartedExperience({
         noValidate
         onSubmit={onSubmit}
         aria-busy={pending}
+        aria-describedby={errorEntries.length > 0 ? summaryId : undefined}
       >
-        <h2
-          ref={formHeadingRef}
-          tabIndex={-1}
-          className="text-xl font-semibold tracking-tight text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal"
-        >
+        <h2 className="text-xl font-semibold tracking-tight text-ink">
           Your details
         </h2>
         <p className="!mt-2 text-sm leading-6 text-ink/70">
           Required fields are marked.
         </p>
 
+        {errorEntries.length > 0 ? (
+          <div
+            id={summaryId}
+            role="alert"
+            aria-live="assertive"
+            data-testid="get-started-validation-summary"
+            className="rounded-xl border border-navy/20 bg-sky px-4 py-3 text-sm leading-6 text-ink"
+          >
+            Please fix {errorEntries.length}{" "}
+            {errorEntries.length === 1 ? "field" : "fields"} highlighted below.
+          </div>
+        ) : null}
+
         <div className="space-y-6">
           <TextField
             id={`${baseId}-business-name`}
+            field="businessName"
             label="Business name"
             required
             autoComplete="organization"
@@ -302,6 +332,7 @@ export function GetStartedExperience({
           ) : (
             <TextField
               id={`${baseId}-website`}
+              field="websiteUrl"
               label="Website address"
               optional
               type="url"
@@ -342,6 +373,7 @@ export function GetStartedExperience({
           />
           <TextField
             id={`${baseId}-problem`}
+            field="biggestProblem"
             label="Biggest problem"
             optional
             multiline
@@ -355,6 +387,7 @@ export function GetStartedExperience({
         <div className="space-y-6 border-t border-navy/10 pt-8">
           <TextField
             id={`${baseId}-contact-name`}
+            field="contactName"
             label="Contact name"
             required
             autoComplete="name"
@@ -364,6 +397,7 @@ export function GetStartedExperience({
           />
           <TextField
             id={`${baseId}-email`}
+            field="email"
             label="Email"
             required
             type="email"
@@ -375,6 +409,7 @@ export function GetStartedExperience({
           />
           <TextField
             id={`${baseId}-phone`}
+            field="phone"
             label="Phone"
             optional
             type="tel"
@@ -408,6 +443,7 @@ export function GetStartedExperience({
 
 function TextField({
   id,
+  field,
   label,
   value,
   onChange,
@@ -421,6 +457,7 @@ function TextField({
   inputMode,
 }: {
   id: string;
+  field: QualificationField;
   label: string;
   value: string;
   onChange: (value: string) => void;
@@ -434,9 +471,11 @@ function TextField({
   inputMode?: "email" | "tel" | "url" | "text";
 }) {
   const hintId = hint ? `${id}-hint` : undefined;
-  const errorId = error ? `${id}-error` : undefined;
-  const describedBy = [hintId, errorId].filter(Boolean).join(" ") || undefined;
+  const errorId = `${id}-error`;
+  const describedBy =
+    [hintId, error ? errorId : null].filter(Boolean).join(" ") || undefined;
   const className = cn(inputClass, error && "border-navy-deep");
+  const invalid = Boolean(error);
   return (
     <div>
       <label htmlFor={id} className="block text-sm font-semibold text-ink">
@@ -454,9 +493,10 @@ function TextField({
       {multiline ? (
         <textarea
           id={id}
+          data-field={field}
           value={value}
           rows={3}
-          aria-invalid={error ? true : undefined}
+          aria-invalid={invalid || undefined}
           aria-describedby={describedBy}
           className={className}
           onChange={(event) => onChange(event.target.value)}
@@ -464,11 +504,12 @@ function TextField({
       ) : (
         <input
           id={id}
+          data-field={field}
           type={type}
           value={value}
           autoComplete={autoComplete}
           inputMode={inputMode}
-          aria-invalid={error ? true : undefined}
+          aria-invalid={invalid || undefined}
           aria-describedby={describedBy}
           aria-required={required || undefined}
           className={className}
@@ -476,7 +517,11 @@ function TextField({
         />
       )}
       {error ? (
-        <p id={errorId} className="mt-2 text-sm font-medium text-navy-deep">
+        <p
+          id={errorId}
+          role="alert"
+          className="mt-2 text-sm font-medium text-navy-deep"
+        >
           {error}
         </p>
       ) : null}
@@ -494,7 +539,7 @@ function ChoiceField({
   required = false,
 }: {
   legend: string;
-  name: string;
+  name: QualificationField;
   value: string;
   options: ReadonlyArray<{
     value: string;
@@ -507,14 +552,18 @@ function ChoiceField({
   required?: boolean;
 }) {
   const errorId = useId();
+  const invalid = Boolean(error);
   return (
-    <fieldset aria-describedby={error ? errorId : undefined}>
+    <fieldset
+      aria-invalid={invalid || undefined}
+      aria-describedby={error ? errorId : undefined}
+    >
       <legend className="text-sm font-semibold text-ink">
         {legend}
         {required ? <span className="text-teal"> *</span> : null}
       </legend>
       <div className="mt-3 space-y-2">
-        {options.map((option) => {
+        {options.map((option, index) => {
           const selected = value === option.value;
           const id = option.id ?? `${name}-${option.value}`;
           return (
@@ -526,6 +575,7 @@ function ChoiceField({
                 selected
                   ? "border-teal bg-teal/10"
                   : "border-navy/15 bg-white hover:border-navy/30",
+                invalid && !selected && "border-navy/25",
               )}
             >
               <input
@@ -535,6 +585,8 @@ function ChoiceField({
                 value={option.value}
                 checked={selected}
                 required={required}
+                data-field={index === 0 ? name : undefined}
+                aria-describedby={error ? errorId : undefined}
                 className="mt-1 size-4 accent-teal"
                 onChange={() => onChange(option.value)}
               />
@@ -553,7 +605,11 @@ function ChoiceField({
         })}
       </div>
       {error ? (
-        <p id={errorId} className="mt-2 text-sm font-medium text-navy-deep">
+        <p
+          id={errorId}
+          role="alert"
+          className="mt-2 text-sm font-medium text-navy-deep"
+        >
           {error}
         </p>
       ) : null}

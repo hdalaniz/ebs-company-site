@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { createDraft, type QualificationDraft } from "@/lib/get-started/model";
 import {
+  firstInvalidField,
   PRODUCT_INTEREST_FIELD_ERROR,
   validateQualification,
 } from "@/lib/get-started/validate";
@@ -103,5 +104,23 @@ describe("qualification validation", () => {
       /website foundation help|ongoing improvement help|not sure/i,
     );
     assert.doesNotMatch(result.fields.productInterest ?? "", /Launch|Presence/);
+  });
+
+  it("orders the first invalid field for focus targeting", () => {
+    assert.equal(firstInvalidField({}), null);
+    assert.equal(
+      firstInvalidField({
+        email: "Enter an email address.",
+        businessName: "Enter a business name.",
+      }),
+      "businessName",
+    );
+    assert.equal(
+      firstInvalidField({
+        phone: "Enter a phone number.",
+        trade: "Choose a trade.",
+      }),
+      "trade",
+    );
   });
 });
