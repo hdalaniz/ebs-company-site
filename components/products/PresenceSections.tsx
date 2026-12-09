@@ -220,7 +220,7 @@ export function PresenceJourney() {
             RiseCurrent Launch
           </h3>
           <p className="mt-2 text-sm leading-6 text-ink/75">
-            Managed conversion foundation. {pricing.launch}.
+            Managed conversion foundation. Coming soon. {pricing.launch}.
           </p>
           <p className="mt-4 text-sm font-semibold text-teal">
             {ctaCopy.launch} →

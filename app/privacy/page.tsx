@@ -37,11 +37,11 @@ export default function PrivacyPage() {
           without one.
         </p>
         <p className="mt-3">
-          RiseCurrent uses that information to follow up about Launch, Presence,
-          or a free Insight diagnostic. Submitting the form does not create an
-          account, reserve time, or start payment. The company site sends the
-          request to RiseCurrent&apos;s commercial lead service. It does not keep a
-          separate copy in a company-site database.
+          RiseCurrent uses that information to follow up about Presence, Launch
+          interest (Coming Soon), or a free Insight diagnostic. Submitting the
+          form does not create an account, reserve time, or start payment. The
+          company site sends the request to RiseCurrent&apos;s commercial lead
+          service. It does not keep a separate copy in a company-site database.
         </p>
       </section>
 
@@ -92,13 +92,14 @@ export default function PrivacyPage() {
           Launch, Presence, and future products
         </h2>
         <p className="mt-3">
-          RiseCurrent Launch and Presence are available through the
-          company site as managed services. This site does not create customer
-          accounts for them. Qualification details submitted on Get Started are
-          described above. Features labeled Coming Soon, Future, or Product
-          Vision — including RiseCurrent Growth, Revenue Intelligence, and
-          Assist — are not live customer products on this site today and do not
-          collect account data here.
+          RiseCurrent Presence is available through the company site as a managed
+          service. RiseCurrent Launch is Coming Soon; interest can be requested
+          through Get Started. This site does not create customer accounts for
+          them. Qualification details submitted on Get Started are described
+          above. Features labeled Coming Soon, Future, or Product Vision —
+          including RiseCurrent Launch, Growth, Revenue Intelligence, and Assist —
+          are not live purchasable products on this site today and do not collect
+          account data here.
         </p>
       </section>
 

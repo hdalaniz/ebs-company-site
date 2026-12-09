@@ -50,9 +50,9 @@ export const currentProducts: Product[] = [
     cardHeadline: "Build or improve the conversion foundation.",
     cardDescription:
       "A managed, conversion-focused website foundation designed to turn demand into booked work.",
-    cardSupporting: "Starting at $3,500",
-    status: "available",
-    statusLabel: "Available",
+    cardSupporting: "Starting at $3,500 · Coming Soon",
+    status: "coming-soon",
+    statusLabel: "Coming Soon",
     cta: "Explore Launch",
     pricing: "Starting at $3,500",
   },

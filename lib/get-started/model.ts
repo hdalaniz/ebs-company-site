@@ -34,7 +34,7 @@ export const PRODUCT_INTERESTS = [
   {
     value: "launch",
     label: "RiseCurrent Launch",
-    detail: `${pricing.launch}. Available now.`,
+    detail: `${pricing.launch}. Coming soon — request interest for follow-up.`,
   },
   {
     value: "presence",

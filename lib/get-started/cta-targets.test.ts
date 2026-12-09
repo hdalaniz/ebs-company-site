@@ -33,7 +33,7 @@ describe("Get Started CTA targets", () => {
     );
   });
 
-  it("keeps Launch and Presence available at the published starting prices", () => {
+  it("keeps published prices honest: Launch Coming Soon, Presence Available", () => {
     assert.equal(pricing.launch, "Starting at $3,500");
     assert.equal(pricing.presence, "Starting at $399/month");
     assert.equal(pricing.insight, "Free");
@@ -43,12 +43,14 @@ describe("Get Started CTA targets", () => {
       (product) => product.key === "presence",
     );
     const insight = currentProducts.find((product) => product.key === "insight");
-    assert.equal(launch?.status, "available");
+    assert.equal(launch?.status, "coming-soon");
+    assert.equal(launch?.statusLabel, "Coming Soon");
     assert.equal(presence?.status, "available");
+    assert.equal(insight?.status, "available");
     assert.equal(insight?.pricing, "Free");
     assert.equal(
       PRODUCT_INTERESTS.find((option) => option.value === "launch")?.detail,
-      "Starting at $3,500. Available now.",
+      "Starting at $3,500. Coming soon — request interest for follow-up.",
     );
     assert.equal(
       PRODUCT_INTERESTS.find((option) => option.value === "presence")?.detail,
@@ -56,7 +58,7 @@ describe("Get Started CTA targets", () => {
     );
   });
 
-  it("wires customer-facing Get Started controls to the qualification route", () => {
+  it("wires Launch interest CTAs to Get Started and marks Launch Coming Soon", () => {
     const launch = readFileSync(
       "components/products/LaunchSections.tsx",
       "utf8",
@@ -69,15 +71,18 @@ describe("Get Started CTA targets", () => {
     const header = readFileSync("components/layout/Header.tsx", "utf8");
 
     assert.equal(launch.match(/GET_STARTED_LINKS\.launchPage\.href/g)?.length, 3);
+    assert.match(launch, /Coming Soon/);
+    assert.match(launch, /ctaCopy\.requestInterest/);
+    assert.doesNotMatch(launch, /status="available"/);
     assert.equal(
       presence.match(/GET_STARTED_LINKS\.presencePage\.href/g)?.length,
       2,
     );
     assert.match(homepage, /GET_STARTED_LINKS\.direct\.href/);
     assert.match(homepage, /cta_get_started_click/);
+    assert.match(homepage, /Launch is coming soon/);
     assert.match(header, /GET_STARTED_LINKS\.companyHeader|site\.getStartedHref/);
     assert.doesNotMatch(launch, /href="#launch-get-started"/);
-    assert.doesNotMatch(launch, /Coming Soon/);
     assert.doesNotMatch(presence, /Coming Soon/);
   });
 });

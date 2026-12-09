@@ -22,6 +22,8 @@ export const ctaCopy = {
   insight: "Run Free Insight",
   launch: "Explore Launch",
   getStarted: "Get Started",
+  /** Interest / waitlist path for Coming Soon Launch (same /get-started form). */
+  requestInterest: "Request interest",
 } as const;
 
 /**

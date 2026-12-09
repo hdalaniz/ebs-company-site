@@ -41,7 +41,7 @@ const launchSteps = [
 ] as const;
 
 /** Isolated to prevent accidental adjacent JSX/index concatenation in preview. */
-const LAUNCH_GET_STARTED_HEADING = "Ready to get started?";
+const LAUNCH_GET_STARTED_HEADING = "Want to be notified?";
 
 export function LaunchHero() {
   return (
@@ -63,7 +63,7 @@ export function LaunchHero() {
             <p className="text-xs font-semibold tracking-[0.18em] text-teal uppercase">
               RiseCurrent Launch
             </p>
-            <ProductStatusBadge status="available" label="Available" />
+            <ProductStatusBadge status="coming-soon" label="Coming Soon" />
           </div>
           <h1 className="mt-4 text-[2.15rem] leading-[1.12] font-bold tracking-tight text-ink sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08]">
             Build a conversion foundation that turns demand into customers.
@@ -71,10 +71,11 @@ export function LaunchHero() {
           <p className="mt-5 max-w-xl text-[1.0625rem] leading-7 text-ink/80 sm:text-lg sm:leading-8">
             RiseCurrent Launch is a managed, conversion-focused website
             foundation for home-service businesses — designed to turn demand
-            into booked work with clear scope and a path into Presence.
+            into booked work with clear scope and a path into Presence. Launch
+            is coming soon; request interest for follow-up.
           </p>
           <p className="mt-4 text-base font-semibold tracking-tight text-ink">
-            {pricing.launch}
+            {pricing.launch} · Coming Soon
           </p>
           <p className="mt-2 text-sm text-ink/70">
             Larger or custom scopes are {pricing.custom.toLowerCase()}.
@@ -86,7 +87,7 @@ export function LaunchHero() {
               trackEvent="cta_get_started_click"
               trackContext={GET_STARTED_LINKS.launchPage}
             >
-              {ctaCopy.getStarted}
+              {ctaCopy.requestInterest}
             </ButtonLink>
             <ButtonLink
               href={getInsightUrl("/analyze")}
@@ -203,16 +204,17 @@ export function LaunchPricing() {
               id="launch-pricing-heading"
               className="mt-3 text-2xl font-bold tracking-tight text-ink sm:text-3xl"
             >
-              {pricing.launch}
+              {pricing.launch} · Coming Soon
             </h2>
             <p className="mt-4 text-base leading-7 text-ink/75">
-              Starting price for a conversion-focused website foundation with a
-              clear handoff into RiseCurrent Presence. Larger, custom, or urgent
-              work is {pricing.custom.toLowerCase()}.
+              Planned starting price for a conversion-focused website foundation
+              with a clear handoff into RiseCurrent Presence. Launch is not
+              available to purchase yet. Larger, custom, or urgent work is{" "}
+              {pricing.custom.toLowerCase()}.
             </p>
             <p className="mt-5 text-sm leading-6 text-ink/70">
-              Delivered as a managed engagement with defined revision rounds.
-              Larger or custom scopes are quoted separately.
+              Delivered as a managed engagement with defined revision rounds
+              when Launch opens. Larger or custom scopes are quoted separately.
             </p>
           </div>
           <div
@@ -226,9 +228,9 @@ export function LaunchPricing() {
               {LAUNCH_GET_STARTED_HEADING}
             </h3>
             <p className="mt-3 text-sm leading-6 text-ink/75">
-              Tell RiseCurrent you are interested in Launch. We follow up on
-              the commercial next step from there. A free Insight assessment
-              is still available at the top of this page.
+              Launch is coming soon. Request interest so RiseCurrent can follow
+              up when the commercial path opens. A free Insight assessment is
+              still available at the top of this page.
             </p>
             <div className="mt-6 flex flex-col gap-3">
               <ButtonLink
@@ -237,7 +239,7 @@ export function LaunchPricing() {
                 trackEvent="cta_get_started_click"
                 trackContext={GET_STARTED_LINKS.launchPage}
               >
-                {ctaCopy.getStarted}
+                {ctaCopy.requestInterest}
               </ButtonLink>
               <ButtonLink
                 href="/products/presence"
@@ -287,8 +289,9 @@ export function LaunchFinalCta() {
               Establish the foundation. Keep improving from there.
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-on-dark/85 sm:text-lg sm:leading-8">
-              Launch builds the conversion system. Presence monitors and
-              improves it over time.
+              Launch is coming soon. Presence is available today to monitor and
+              improve conversion over time. Request interest in Launch, or start
+              with free Insight.
             </p>
             <div className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-3">
               <ButtonLink
@@ -297,7 +300,7 @@ export function LaunchFinalCta() {
                 trackEvent="cta_get_started_click"
                 trackContext={GET_STARTED_LINKS.launchPage}
               >
-                {ctaCopy.getStarted}
+                {ctaCopy.requestInterest}
               </ButtonLink>
               <ButtonLink
                 href="/products/presence"

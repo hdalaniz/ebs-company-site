@@ -1,6 +1,6 @@
 # RiseCurrent
 
-Public company site and product hub for RiseCurrent: RiseCurrent Insight (free), RiseCurrent Launch, and RiseCurrent Presence, with Growth, Revenue Intelligence, and Assist planned.
+Public company site and product hub for RiseCurrent: RiseCurrent Insight (free, available), RiseCurrent Launch (Coming Soon), and RiseCurrent Presence (available), with Growth, Revenue Intelligence, and Assist planned.
 
 ## Getting started
 

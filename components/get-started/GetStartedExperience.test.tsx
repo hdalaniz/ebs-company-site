@@ -53,7 +53,8 @@ describe("Get Started form", () => {
     assert.match(html, /You can continue without one/);
     assert.match(html, /Starting at \$3,500/);
     assert.match(html, /Starting at \$399\/month/);
-    assert.doesNotMatch(html, /Coming Soon/);
+    assert.match(html, /Launch is coming soon/);
+    assert.match(html, /Coming soon — request interest for follow-up/);
     assert.doesNotMatch(html, /Elevate Business Systems/);
   });
 

@@ -252,8 +252,9 @@ export function AboutProductJourney() {
             A clear path from diagnosis to stronger conversion.
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-7 text-ink/75 sm:text-[1.05rem] sm:leading-8">
-            Start with a free diagnostic, build the conversion foundation, then
-            keep improving it over time. Each step is available today.
+            Start with a free diagnostic, then keep improving conversion over
+            time. Insight and Presence are available today; Launch is coming
+            soon.
           </p>
         </div>
 

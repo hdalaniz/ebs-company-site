@@ -258,10 +258,12 @@ export function GetStartedExperience({
       </h1>
       <p className="mt-4 max-w-2xl text-base leading-7 text-ink/75 sm:text-lg sm:leading-8">
         Tell us about your home-service business. We&apos;ll follow up on
-        Launch, Presence, or a free Insight diagnostic.
+        Presence, Launch interest, or a free Insight diagnostic.
       </p>
       <ul className="mt-5 flex flex-col gap-1 text-sm leading-6 text-ink/75 sm:flex-row sm:flex-wrap sm:gap-x-5">
-        <li>Launch is available, {pricing.launch.toLowerCase()}.</li>
+        <li>
+          Launch is coming soon, {pricing.launch.toLowerCase()}.
+        </li>
         <li>Presence is available, {pricing.presence.toLowerCase()}.</li>
         <li>Insight is {pricing.insight.toLowerCase()}.</li>
       </ul>

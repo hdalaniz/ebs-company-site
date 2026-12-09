@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { SimplePage } from "@/components/marketing/SimplePage";
-import { ctaCopy } from "@/config/site";
+import { ctaCopy, getInsightUrl } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Sign In",
@@ -13,9 +13,9 @@ export default function SignInPage() {
     <SimplePage
       eyebrow="No account required"
       title="Customer accounts are not available yet."
-      description="This company site does not offer sign-in or customer accounts. RiseCurrent Insight, Launch, and Presence do not require an account here. If you already have a website, you can run RiseCurrent Insight now. RiseCurrent Launch, for businesses that need a conversion-focused website foundation, is available now."
-      ctaHref="/products/launch"
-      ctaLabel={ctaCopy.launch}
+      description="This company site does not offer sign-in or customer accounts. RiseCurrent Insight, Launch, and Presence do not require an account here. If you already have a website, you can run RiseCurrent Insight now. RiseCurrent Launch, for businesses that need a conversion-focused website foundation, is coming soon."
+      ctaHref={getInsightUrl("/analyze")}
+      ctaLabel={ctaCopy.insight}
     />
   );
 }

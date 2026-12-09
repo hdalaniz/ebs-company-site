@@ -35,10 +35,11 @@ export default function TermsPage() {
         <p className="mt-3">
           Product status labels on this site are intentional. RiseCurrent Insight
           is available now as a diagnostic experience for businesses that
-          already have a website. RiseCurrent Launch and Presence are
-          available as managed services. RiseCurrent Growth, Revenue
-          Intelligence, and Assist are Coming Soon or Future products and are
-          not usable customer products on this site today.
+          already have a website. RiseCurrent Presence is available as a managed
+          service. RiseCurrent Launch is Coming Soon; Get Started collects
+          interest for follow-up and does not purchase Launch. RiseCurrent Growth,
+          Revenue Intelligence, and Assist are Coming Soon or Future products and
+          are not usable customer products on this site today.
         </p>
       </section>
 

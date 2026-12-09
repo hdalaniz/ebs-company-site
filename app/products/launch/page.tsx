@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: {
     absolute: "RiseCurrent Launch | Conversion Website Foundation",
   },
-  description: `RiseCurrent Launch establishes a conversion-focused website foundation for home-service businesses. ${pricing.launch}.`,
+  description: `RiseCurrent Launch establishes a conversion-focused website foundation for home-service businesses. Coming soon. ${pricing.launch}.`,
 };
 
 export default function LaunchPage() {
