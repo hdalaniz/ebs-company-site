@@ -56,6 +56,14 @@ function isProductInterest(value: string): value is ProductInterest {
   return value === "launch" || value === "presence" || value === "not-sure";
 }
 
+/**
+ * Visible offer-step / server field error. Keeps accepted values
+ * (`launch` | `presence` | `not-sure`) out of customer-facing copy.
+ */
+export const PRODUCT_INTEREST_FIELD_ERROR =
+  "Choose website foundation help, ongoing improvement help, or not sure.";
+
+
 function isValidEmail(value: string): boolean {
   if (value.length > QUALIFICATION_LIMITS.email) return false;
   const at = value.lastIndexOf("@");
@@ -128,7 +136,7 @@ export function validateQualification(
   }
 
   if (!isProductInterest(draft.productInterest)) {
-    fields.productInterest = "Choose Launch, Presence, or not sure.";
+    fields.productInterest = PRODUCT_INTEREST_FIELD_ERROR;
   }
 
   if (biggestProblem.length > QUALIFICATION_LIMITS.biggestProblem) {

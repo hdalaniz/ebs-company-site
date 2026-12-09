@@ -11,7 +11,6 @@ import {
 } from "@/components/ui/journey-reveal";
 import { SpotlightNew } from "@/components/ui/spotlight-new";
 import { brand } from "@/config/brand";
-import { products } from "@/config/products";
 import { ctaCopy, getInsightUrl } from "@/config/site";
 import { ctaEventForHref, trackCta } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
@@ -40,21 +39,21 @@ const whyCards = [
 const productJourney = [
   {
     key: "insight" as const,
-    action: "Find the leak",
+    action: "Assess the website",
     detail:
-      "Run a free diagnostic to see where demand may be leaking and what to do next.",
+      "Run a free Insight assessment to see where demand may be leaking and what to do next.",
   },
   {
-    key: "launch" as const,
-    action: "Build the foundation",
+    key: "review" as const,
+    action: "Review the findings",
     detail:
-      "Establish a managed, conversion-focused website foundation for your business.",
+      "Get evidence-backed opportunities and prioritized recommendations for your business.",
   },
   {
-    key: "presence" as const,
-    action: "Improve over time",
+    key: "assist" as const,
+    action: "Request assistance",
     detail:
-      "Monitor and strengthen conversion performance on an ongoing basis.",
+      "Take free actions yourself, or request personalized assistance as a service relationship.",
   },
 ];
 
@@ -94,7 +93,7 @@ const notCards = [
   {
     title: "Not a website agency",
     description:
-      "RiseCurrent Launch and Presence include website work, but the goal is stronger demand capture and conversion — not selling website projects.",
+      "RiseCurrent helps owners understand website conversion gaps and take clearer next steps — not sell generic website projects.",
   },
   {
     title: "Not a generic AI automation shop",
@@ -234,6 +233,30 @@ export function AboutWhyExists() {
   );
 }
 
+const aboutJourneyLinks = {
+  insight: {
+    href: "/products/insight",
+    name: "RiseCurrent Insight",
+    cta: "Explore Insight",
+    status: "available" as const,
+    statusLabel: "Available",
+  },
+  review: {
+    href: "/products/insight",
+    name: "Findings & next actions",
+    cta: "See how Insight works",
+    status: "available" as const,
+    statusLabel: "Included",
+  },
+  assist: {
+    href: "/get-started?product=not-sure&source=direct_get_started",
+    name: "Personalized assistance",
+    cta: "Request consultation",
+    status: "available" as const,
+    statusLabel: "Service",
+  },
+} as const;
+
 export function AboutProductJourney() {
   return (
     <section
@@ -249,11 +272,12 @@ export function AboutProductJourney() {
             id="about-platform-heading"
             className="mt-3 text-2xl font-bold tracking-tight text-ink sm:text-3xl lg:text-[2.15rem]"
           >
-            A clear path from diagnosis to stronger conversion.
+            Start with Insight. Request help when you need it.
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-7 text-ink/75 sm:text-[1.05rem] sm:leading-8">
-            Start with a free diagnostic, build the conversion foundation, then
-            keep improving it over time. Each step is available today.
+            RiseCurrent Insight is the publicly available software product.
+            Personalized assistance is a service relationship — not another
+            named software product.
           </p>
         </div>
 
@@ -263,12 +287,7 @@ export function AboutProductJourney() {
             className="pointer-events-none absolute top-12 right-6 left-6 hidden h-px bg-gradient-to-r from-teal/40 via-teal/30 to-teal/15 md:block"
           />
           {productJourney.map((step, index) => {
-            const product = products.find((item) => item.key === step.key);
-            if (!product) {
-              return null;
-            }
-
-            const { href, external, status, statusLabel, name, cta } = product;
+            const link = aboutJourneyLinks[step.key];
             const cardClass = cn(
               "ebs-card group relative z-10 block h-full rounded-2xl p-5 transition-[transform,box-shadow] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal motion-safe:hover:-translate-y-0.5 sm:p-6",
               step.key === "insight" &&
@@ -281,26 +300,33 @@ export function AboutProductJourney() {
                   <span className="flex size-11 items-center justify-center rounded-full border border-teal/30 bg-teal/10 text-teal">
                     <ProductIcon index={index} />
                   </span>
-                  <ProductStatusBadge status={status} label={statusLabel} />
+                  <ProductStatusBadge
+                    status={link.status}
+                    label={link.statusLabel}
+                  />
                 </div>
                 <p className="mt-4 text-[0.68rem] font-semibold tracking-[0.16em] text-teal uppercase">
                   {step.action}
                 </p>
                 <h3 className="mt-2 text-lg font-semibold tracking-tight text-ink">
-                  {name}
+                  {link.name}
                 </h3>
                 <p className="mt-2 text-sm leading-6 text-ink/75">
                   {step.detail}
                 </p>
                 <p className="mt-4 text-sm font-semibold text-teal motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:translate-x-0.5">
-                  {cta}
+                  {link.cta}
                   <span aria-hidden="true"> →</span>
                 </p>
               </>
             );
 
             function onCardClick() {
-              const event = ctaEventForHref(href);
+              if (step.key === "assist") {
+                trackCta("cta_get_started_click");
+                return;
+              }
+              const event = ctaEventForHref(link.href);
               if (event) {
                 trackCta(event);
               }
@@ -314,20 +340,9 @@ export function AboutProductJourney() {
                     className="pointer-events-none absolute top-full left-6 h-5 w-px bg-gradient-to-b from-teal/35 to-transparent md:hidden"
                   />
                 ) : null}
-                {external ? (
-                  <a
-                    href={href}
-                    rel="noopener noreferrer"
-                    onClick={onCardClick}
-                    className={cardClass}
-                  >
-                    {cardBody}
-                  </a>
-                ) : (
-                  <Link href={href} onClick={onCardClick} className={cardClass}>
-                    {cardBody}
-                  </Link>
-                )}
+                <Link href={link.href} onClick={onCardClick} className={cardClass}>
+                  {cardBody}
+                </Link>
               </li>
             );
           })}
@@ -599,12 +614,12 @@ export function AboutFinalCta() {
                 {ctaCopy.insight}
               </ButtonLink>
               <ButtonLink
-                href="/products/launch"
+                href="/get-started?product=not-sure&source=direct_get_started"
                 variant="ghost"
-                trackEvent="cta_launch_click"
+                trackEvent="cta_get_started_click"
                 className="w-full justify-center text-on-dark hover:text-teal sm:w-auto"
               >
-                {ctaCopy.launch}
+                {ctaCopy.getStarted}
               </ButtonLink>
             </div>
           </div>

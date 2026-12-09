@@ -1,11 +1,6 @@
----
-description: Core RiseCurrent product strategy and product-scope rules
-alwaysApply: true
----
-
 # RiseCurrent Product Rules
 
-RiseCurrent is building an AI-powered revenue-conversion platform for home-service businesses.
+RiseCurrent is building practical software for home-service businesses.
 
 Public master brand: **RiseCurrent**
 Do not publish "RiseCurrent Systems LLC" until the LLC is formed.
@@ -38,35 +33,32 @@ RiseCurrent is NOT:
 - an FSM replacement
 - a broad multi-industry platform
 
-Current customer journey (public):
+## Product Strategy V2 (public)
 
-Insight → Launch → Presence
+Flagship product:
 
-Long-term product philosophy:
+- RiseCurrent Insight — evidence-backed website growth assessments (available; free)
 
-Diagnose → Capture → Convert → Prove → Learn
+Business model:
 
-Before expanding scope, ask:
+- Service-assisted SaaS
+- Personalized assistance is a service relationship, not another named software product
+- Future products require customer validation; no predetermined public portfolio
 
-1. Does this increase booked revenue or reduce owner effort?
-2. Is it required by multiple real customers?
-3. Can RiseCurrent measure the outcome?
-4. Does it strengthen retention, integration depth, or useful data?
-5. Is it simpler to integrate than build?
+Public messaging:
 
-Product family:
+- Promote only available capabilities
+- No unvalidated prices on active public surfaces
+- No unsupported claims about revenue, bookings, or automation
+- Informational Insight nav → `/products/insight`
+- Assessment CTAs → `getInsightUrl("/analyze")`
 
-- RiseCurrent Insight — Diagnose (available; free)
-- RiseCurrent Launch — Establish conversion foundation (available; starting at $3,500)
-- RiseCurrent Presence — Continuously improve conversion (available; starting at $399/month)
-- RiseCurrent Growth — Coming Soon
-- RiseCurrent Revenue Intelligence — Coming Soon
-- RiseCurrent Assist — Future
+Internal hypotheses (not public promotions):
 
-Preserve internal technical identifiers where renaming adds risk (for example `NEXT_PUBLIC_EBS_INSIGHT_URL`, `getInsightUrl`, repo name `ebs-company-site`).
+- RiseCurrent Launch, Presence, Growth, Revenue Intelligence, Assist
 
-Current product statuses should remain explicit and truthful.
-
-Do not imply future features are currently available.
+Preserve internal technical identifiers where renaming adds risk (for example `NEXT_PUBLIC_EBS_INSIGHT_URL`, `getInsightUrl`, repo name `ebs-company-site`, commercial `productInterest` values).
 
 Do not invent metrics, customers, revenue outcomes, or capabilities.
+
+Company-site PR #7 is superseded by RC-P2-005A — do not merge or close it from agent work without founder direction.

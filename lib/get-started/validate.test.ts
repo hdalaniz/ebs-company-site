@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { createDraft, type QualificationDraft } from "@/lib/get-started/model";
-import { validateQualification } from "@/lib/get-started/validate";
+import {
+  PRODUCT_INTEREST_FIELD_ERROR,
+  validateQualification,
+} from "@/lib/get-started/validate";
 
 function ready(overrides: Partial<QualificationDraft> = {}): QualificationDraft {
   return {
@@ -84,5 +87,21 @@ describe("qualification validation", () => {
     assert.equal(invalid.ok, false);
     if (invalid.ok) return;
     assert.match(invalid.fields.phone ?? "", /7 to 15 digits/);
+  });
+
+  it("returns Insight-focused productInterest errors without naming retired products", () => {
+    const result = validateQualification(
+      ready({
+        productInterest: "growth" as QualificationDraft["productInterest"],
+      }),
+    );
+    assert.equal(result.ok, false);
+    if (result.ok) return;
+    assert.equal(result.fields.productInterest, PRODUCT_INTEREST_FIELD_ERROR);
+    assert.match(
+      result.fields.productInterest ?? "",
+      /website foundation help|ongoing improvement help|not sure/i,
+    );
+    assert.doesNotMatch(result.fields.productInterest ?? "", /Launch|Presence/);
   });
 });

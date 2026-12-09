@@ -5,7 +5,7 @@ import { parseGetStartedContext } from "@/lib/attribution";
 export const metadata: Metadata = {
   title: "Get Started",
   description:
-    "Tell RiseCurrent about your home-service business. Launch and Presence are available now. Insight is free. This page does not take payment or book time.",
+    "Tell RiseCurrent about your home-service business and request personalized follow-up. Insight assessments stay free. This page does not take payment or book time.",
   alternates: {
     canonical: "/get-started",
   },

@@ -73,6 +73,31 @@ describe("handleGetStartedPost", () => {
     assert.equal(body.fields.email, "Enter an email address.");
   });
 
+  it("returns Insight-focused productInterest copy when the offer value is invalid", async () => {
+    let called = false;
+    const response = await handleGetStartedPost(
+      request({
+        ...validBody,
+        productInterest: "growth",
+      }),
+      {
+        submit: async () => {
+          called = true;
+          return { ok: false, code: "UPSTREAM" };
+        },
+      },
+    );
+    const body = await response.json();
+
+    assert.equal(response.status, 400);
+    assert.equal(called, false);
+    assert.equal(
+      body.fields.productInterest,
+      "Choose website foundation help, ongoing improvement help, or not sure.",
+    );
+    assert.doesNotMatch(JSON.stringify(body.fields), /Launch|Presence/);
+  });
+
   it("maps UI values to the Insight commercial-inquiry contract", async () => {
     const forwarded: CommercialInquiryRequest[] = [];
     const response = await handleGetStartedPost(request(validBody), {

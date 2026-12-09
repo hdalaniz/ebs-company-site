@@ -1,9 +1,11 @@
 "use client";
 
 import { ProductCard } from "@/components/marketing/ProductCard";
+import { ButtonLink } from "@/components/marketing/ButtonLink";
 import { SectionHeading } from "@/components/marketing/SectionHeading";
-import { FocusCard, FocusCards } from "@/components/ui/focus-cards";
-import { currentProducts } from "@/config/products";
+import { flagshipProduct } from "@/config/products";
+import { ctaCopy, getInsightUrl } from "@/config/site";
+import { GET_STARTED_LINKS } from "@/lib/attribution";
 
 export function ProductPlatform() {
   return (
@@ -14,17 +16,38 @@ export function ProductPlatform() {
     >
       <SectionHeading
         headingId="products-heading"
-        heading="Insight. Launch. Presence."
-        supporting="Three products. One job: help home-service businesses turn missed demand into booked revenue."
+        heading="RiseCurrent Insight"
+        supporting="The flagship product for home-service businesses that want evidence-backed website growth assessments and actionable recommendations."
       />
 
-      <FocusCards className="mt-10 grid gap-5 lg:grid-cols-3">
-        {currentProducts.map((product) => (
-          <FocusCard key={product.key}>
-            <ProductCard product={product} />
-          </FocusCard>
-        ))}
-      </FocusCards>
+      <div className="mt-10">
+        <ProductCard product={flagshipProduct} featured />
+      </div>
+
+      <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5">
+        <ButtonLink
+          href={getInsightUrl("/analyze")}
+          trackEvent="cta_insight_click"
+          className="w-full sm:w-auto"
+        >
+          {ctaCopy.insight}
+        </ButtonLink>
+        <ButtonLink
+          href={GET_STARTED_LINKS.direct.href}
+          variant="ghost"
+          trackEvent="cta_get_started_click"
+          trackContext={GET_STARTED_LINKS.direct}
+          className="w-full sm:w-auto"
+        >
+          {ctaCopy.getStarted}
+        </ButtonLink>
+      </div>
+
+      <p className="mt-6 max-w-2xl text-sm leading-6 text-ink/70">
+        Prefer a conversation? Personalized assistance is available as a
+        service relationship — not a separate named software product. Request a
+        consultation and we&apos;ll follow up based on what you share.
+      </p>
     </section>
   );
 }

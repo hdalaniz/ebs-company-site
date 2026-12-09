@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
-import { pricing } from "@/config/site";
 import {
   GetStartedError,
   GetStartedSuccess,
@@ -257,13 +256,14 @@ export function GetStartedExperience({
         Get started
       </h1>
       <p className="mt-4 max-w-2xl text-base leading-7 text-ink/75 sm:text-lg sm:leading-8">
-        Tell us about your home-service business. We&apos;ll follow up on
-        Launch, Presence, or a free Insight diagnostic.
+        Tell us about your home-service business. RiseCurrent Insight is free
+        to run. This form requests personalized follow-up — it does not take
+        payment or book time.
       </p>
       <ul className="mt-5 flex flex-col gap-1 text-sm leading-6 text-ink/75 sm:flex-row sm:flex-wrap sm:gap-x-5">
-        <li>Launch is available, {pricing.launch.toLowerCase()}.</li>
-        <li>Presence is available, {pricing.presence.toLowerCase()}.</li>
-        <li>Insight is {pricing.insight.toLowerCase()}.</li>
+        <li>Insight assessments stay free.</li>
+        <li>Personalized assistance is available on request.</li>
+        <li>Submitting does not start payment or reserve time.</li>
       </ul>
 
       <form

@@ -43,7 +43,13 @@ export function SimplePage({
         </div>
       ) : null}
       <div className="mt-8">
-        <ButtonLink href={ctaHref} variant="secondary">
+        <ButtonLink
+          href={ctaHref}
+          variant="secondary"
+          trackEvent={
+            ctaHref.includes("/analyze") ? "cta_insight_click" : undefined
+          }
+        >
           {ctaLabel}
         </ButtonLink>
       </div>

@@ -8,7 +8,7 @@ import {
 } from "@/components/get-started/GetStartedResult";
 
 describe("Get Started result", () => {
-  it("shows the recommended route, published price, and reference id", () => {
+  it("shows follow-up without retired product links or unvalidated prices", () => {
     const html = renderToStaticMarkup(
       createElement(GetStartedSuccess, {
         result: {
@@ -23,13 +23,15 @@ describe("Get Started result", () => {
     assert.match(html, /data-testid="get-started-success"/);
     assert.match(html, /We received your request/);
     assert.match(html, /Recommended next step/);
-    assert.match(html, /RiseCurrent Launch/);
-    assert.match(html, /Starting at \$3,500/);
-    assert.match(html, /informational only/);
+    assert.match(html, /Personalized follow-up/);
     assert.match(html, /Your request is with RiseCurrent for follow-up/);
     assert.match(html, /does not reserve time or start payment/);
     assert.match(html, /Reference 66666666-6666-4666-8666-666666666666/);
-    assert.match(html, /href="\/products\/launch"/);
+    assert.match(html, /Run free assessment/);
+    assert.match(html, /\/analyze/);
+    assert.doesNotMatch(html, /Starting at \$3,500/);
+    assert.doesNotMatch(html, /RiseCurrent Launch/);
+    assert.doesNotMatch(html, /href="\/products\/launch"/);
     assert.doesNotMatch(html, /within \d+|stripe|checkout|calendar/i);
   });
 
@@ -46,7 +48,7 @@ describe("Get Started result", () => {
     assert.doesNotMatch(html, /We received your request/);
   });
 
-  it("offers free Insight on consultation without promising a booked call", () => {
+  it("offers free assessment on consultation without promising a booked call", () => {
     const html = renderToStaticMarkup(
       createElement(GetStartedSuccess, {
         result: {
@@ -59,9 +61,10 @@ describe("Get Started result", () => {
     );
 
     assert.match(html, /Personal follow-up/);
-    assert.match(html, /Run free Insight/);
+    assert.match(html, /Run free assessment/);
     assert.match(html, /\/analyze/);
     assert.match(html, /data-duplicate="true"/);
     assert.doesNotMatch(html, /book(?:ed|ing)|guarante|within \d+/i);
+    assert.doesNotMatch(html, /\$3,?500|\$399/);
   });
 });
