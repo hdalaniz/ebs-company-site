@@ -1,6 +1,18 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
+import { GetStartedExperience } from "@/components/get-started/GetStartedExperience";
+import { Hero } from "@/components/marketing/Hero";
+import { ProductPlatform } from "@/components/marketing/ProductPlatform";
+import {
+  InsightHero,
+  InsightHowItWorks,
+  InsightSample,
+} from "@/components/products/InsightSections";
 import {
   currentProducts,
   flagshipProduct,
@@ -8,10 +20,17 @@ import {
   retiredProductPaths,
 } from "@/config/products";
 import { ctaCopy } from "@/config/site";
+import {
+  PRODUCT_INTEREST_FIELD_ERROR,
+  validateQualification,
+} from "@/lib/get-started/validate";
+import { createDraft, type QualificationDraft } from "@/lib/get-started/model";
 
 function read(path: string) {
   return readFileSync(path, "utf8");
 }
+
+const speculativeCopy = /RiseCurrent Launch|RiseCurrent Presence|Coming Soon|\$3,?500|\$399/;
 
 describe("public marketing surfaces (RC-P2-005A)", () => {
   it("promotes Insight as the sole current product", () => {
@@ -44,6 +63,58 @@ describe("public marketing surfaces (RC-P2-005A)", () => {
       assert.equal(product.status, "future");
       assert.match(product.statusLabel, /hypothesis/i);
     }
+  });
+
+  it("renders public surfaces without speculative product promotions", () => {
+    const headerHtml = renderToStaticMarkup(createElement(Header));
+    const footerHtml = renderToStaticMarkup(createElement(Footer));
+    const heroHtml = renderToStaticMarkup(createElement(Hero));
+    const platformHtml = renderToStaticMarkup(createElement(ProductPlatform));
+    const insightHtml = renderToStaticMarkup(
+      createElement(
+        "div",
+        null,
+        createElement(InsightHero),
+        createElement(InsightHowItWorks),
+        createElement(InsightSample),
+      ),
+    );
+    const getStartedHtml = renderToStaticMarkup(
+      createElement(GetStartedExperience, {
+        initialProduct: "not-sure",
+        productQuery: null,
+        attribution: {
+          productInterest: "not-sure",
+          source: "direct_get_started",
+          recommendationCategory: null,
+          opportunityRef: null,
+          fromInsightResults: false,
+        },
+      }),
+    );
+
+    for (const [label, html] of [
+      ["header", headerHtml],
+      ["footer", footerHtml],
+      ["hero", heroHtml],
+      ["product platform", platformHtml],
+      ["insight landing", insightHtml],
+      ["get started", getStartedHtml],
+    ] as const) {
+      assert.doesNotMatch(html, speculativeCopy, `${label} leaked speculative copy`);
+    }
+
+    assert.match(headerHtml, /Insight/);
+    assert.match(headerHtml, /How It Works/);
+    assert.match(headerHtml, /href="\/#how-it-works"/);
+    assert.match(headerHtml, /Consult/);
+    assert.match(footerHtml, /RiseCurrent Insight/);
+    assert.match(platformHtml, /RiseCurrent Insight/);
+    assert.match(insightHtml, /Public-homepage assessment limitation/);
+    assert.match(insightHtml, /Sample assessment/);
+    assert.match(getStartedHtml, /Website foundation help/);
+    assert.match(getStartedHtml, /Ongoing improvement help/);
+    assert.doesNotMatch(getStartedHtml, /Choose Launch, Presence/);
   });
 
   it("keeps informational Insight navigation separate from analyzer CTAs", () => {
@@ -83,5 +154,27 @@ describe("public marketing surfaces (RC-P2-005A)", () => {
     assert.match(attribution, /\["launch", "presence", "not-sure"\]/);
     assert.match(attribution, /launch_page/);
     assert.match(attribution, /presence_page/);
+  });
+
+  it("surfaces Insight-focused productInterest validation errors", () => {
+    const result = validateQualification({
+      ...createDraft("launch"),
+      businessName: "Summit Air",
+      trade: "hvac",
+      websiteSituation: "needs-better-conversion",
+      contactName: "Ada Owner",
+      email: "ada@example.com",
+      productInterest: "assist" as QualificationDraft["productInterest"],
+    });
+
+    assert.equal(result.ok, false);
+    if (result.ok) return;
+    assert.equal(result.fields.productInterest, PRODUCT_INTEREST_FIELD_ERROR);
+    assert.doesNotMatch(result.fields.productInterest ?? "", /Launch|Presence/);
+    assert.doesNotMatch(read("lib/get-started/validate.ts"), /Choose Launch, Presence/);
+    assert.doesNotMatch(
+      read("lib/commercial-leads/handle-get-started.ts"),
+      /Choose Launch, Presence/,
+    );
   });
 });

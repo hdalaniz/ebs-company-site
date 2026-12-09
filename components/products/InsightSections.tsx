@@ -74,7 +74,7 @@ export function InsightHero() {
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pt-24 pb-14 sm:px-8 sm:pt-28 sm:pb-16 lg:pt-16 lg:pb-20">
         <div className="max-w-2xl motion-safe:animate-fade-up">
           <div className="flex flex-wrap items-center gap-3">
-            <p className="text-xs font-semibold tracking-[0.18em] text-teal uppercase">
+            <p className="text-xs font-semibold tracking-[0.18em] text-muted uppercase">
               RiseCurrent Insight
             </p>
             <ProductStatusBadge status="available" label="Available" />
@@ -118,7 +118,7 @@ export function InsightWho() {
       aria-labelledby="insight-who-heading"
       className="mx-auto w-full max-w-7xl px-5 py-14 sm:px-8 sm:py-16 lg:py-20"
     >
-      <p className="text-xs font-semibold tracking-[0.18em] text-teal uppercase">
+      <p className="text-xs font-semibold tracking-[0.18em] text-muted uppercase">
         Who it helps
       </p>
       <h2
@@ -148,7 +148,7 @@ export function InsightOpportunities() {
       className="section-sky relative overflow-hidden"
     >
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-14 sm:px-8 sm:py-16 lg:py-20">
-        <p className="text-xs font-semibold tracking-[0.18em] text-teal uppercase">
+        <p className="text-xs font-semibold tracking-[0.18em] text-muted uppercase">
           What Insight evaluates
         </p>
         <h2
@@ -185,7 +185,7 @@ export function InsightReceive() {
       aria-labelledby="insight-receive-heading"
       className="mx-auto w-full max-w-7xl px-5 py-14 sm:px-8 sm:py-16 lg:py-20"
     >
-      <p className="text-xs font-semibold tracking-[0.18em] text-teal uppercase">
+      <p className="text-xs font-semibold tracking-[0.18em] text-muted uppercase">
         What customers receive
       </p>
       <h2
@@ -216,7 +216,7 @@ export function InsightHowItWorks() {
       className="section-sky relative overflow-hidden"
     >
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-14 sm:px-8 sm:py-16 lg:py-20">
-        <p className="text-xs font-semibold tracking-[0.18em] text-teal uppercase">
+        <p className="text-xs font-semibold tracking-[0.18em] text-muted uppercase">
           How the assessment works
         </p>
         <h2
@@ -231,7 +231,7 @@ export function InsightHowItWorks() {
               key={step.title}
               className="rounded-2xl border border-border bg-white/80 px-5 py-6"
             >
-              <p className="text-xs font-semibold tracking-[0.18em] text-teal uppercase">
+              <p className="text-xs font-semibold tracking-[0.18em] text-muted uppercase">
                 Step {String(index + 1).padStart(2, "0")}
               </p>
               <h3 className="mt-3 text-lg font-semibold tracking-tight text-ink">
@@ -266,7 +266,7 @@ export function InsightSample() {
       aria-labelledby="insight-sample-heading"
       className="mx-auto w-full max-w-7xl px-5 py-14 sm:px-8 sm:py-16 lg:py-20"
     >
-      <p className="text-xs font-semibold tracking-[0.18em] text-teal uppercase">
+      <p className="text-xs font-semibold tracking-[0.18em] text-muted uppercase">
         Sample assessment
       </p>
       <h2
@@ -286,13 +286,13 @@ export function InsightSample() {
             <span className="size-1.5 rounded-full bg-teal" />
             Sample assessment excerpt
           </span>
-          <span className="text-xs font-semibold tracking-[0.16em] text-teal uppercase">
+          <span className="text-xs font-semibold tracking-[0.16em] text-muted uppercase">
             Illustrative only
           </span>
         </figcaption>
         <div className="bg-gradient-to-b from-white to-sky/25 px-5 py-7 sm:px-8 sm:py-9">
           <article className="rounded-2xl border border-teal/30 bg-white px-5 py-5 shadow-[0_18px_40px_-28px_rgba(14,36,56,0.35)] sm:px-6">
-            <p className="text-xs font-semibold tracking-[0.18em] text-teal uppercase">
+            <p className="text-xs font-semibold tracking-[0.18em] text-muted uppercase">
               Recommended next action
             </p>
             <h3 className="mt-3 text-lg font-semibold tracking-tight text-ink sm:text-xl">
@@ -305,7 +305,7 @@ export function InsightSample() {
             </p>
             <p className="mt-3 text-sm">
               Priority:{" "}
-              <span className="inline-flex rounded-full bg-teal/12 px-2.5 py-0.5 text-xs font-semibold tracking-wide text-teal uppercase">
+              <span className="inline-flex rounded-full bg-teal/12 px-2.5 py-0.5 text-xs font-semibold tracking-wide text-muted uppercase">
                 High
               </span>
             </p>

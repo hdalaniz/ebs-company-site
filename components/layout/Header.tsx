@@ -61,7 +61,7 @@ export function Header() {
         >
           <BrandMark className="size-8 shrink-0" priority />
           <div className="min-w-0">
-            <p className="truncate text-[0.95rem] font-semibold tracking-tight text-ink">
+            <p className="whitespace-nowrap text-[0.95rem] font-semibold tracking-tight text-ink">
               {site.shortName}
             </p>
           </div>
@@ -100,10 +100,10 @@ export function Header() {
         <div className="flex items-center justify-self-end gap-3 lg:hidden">
           <Link
             href={site.getStartedHref}
-            className={cn(buttonLinkVariants.primary, "px-3.5")}
+            className={cn(buttonLinkVariants.primary, "shrink-0 px-3.5")}
             onClick={onGetStartedClick}
           >
-            {ctaCopy.getStarted}
+            Consult
           </Link>
           <button
             type="button"

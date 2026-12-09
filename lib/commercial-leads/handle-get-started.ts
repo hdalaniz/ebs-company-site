@@ -19,7 +19,10 @@ import {
   type ProductInterest,
   type QualificationDraft,
 } from "@/lib/get-started/model";
-import { validateQualification } from "@/lib/get-started/validate";
+import {
+  PRODUCT_INTEREST_FIELD_ERROR,
+  validateQualification,
+} from "@/lib/get-started/validate";
 
 const MAX_BODY_CHARS = 20_000;
 const SUBMISSION_TOKEN_PATTERN =
@@ -209,7 +212,7 @@ export async function handleGetStartedPost(
         message: CUSTOMER_MESSAGES.invalid,
         fields: {
           ...(!draft
-            ? { productInterest: "Choose Launch, Presence, or not sure." }
+            ? { productInterest: PRODUCT_INTEREST_FIELD_ERROR }
             : {}),
           ...(submissionToken === "invalid"
             ? { form: "Refresh the page and try again." }
