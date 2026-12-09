@@ -8,7 +8,7 @@ import {
 } from "@/components/get-started/GetStartedResult";
 
 describe("Get Started result", () => {
-  it("shows the recommended route, published price, and reference id", () => {
+  it("shows Launch Coming Soon, recorded interest, price, and reference id", () => {
     const html = renderToStaticMarkup(
       createElement(GetStartedSuccess, {
         result: {
@@ -24,13 +24,19 @@ describe("Get Started result", () => {
     assert.match(html, /We received your request/);
     assert.match(html, /Recommended next step/);
     assert.match(html, /RiseCurrent Launch/);
-    assert.match(html, /Starting at \$3,500/);
+    assert.match(html, /Launch is Coming Soon/);
+    assert.match(html, /interest is recorded/);
+    assert.match(html, /Starting at \$3,500 · Coming Soon/);
     assert.match(html, /informational only/);
+    assert.match(html, /or promise a launch date/);
     assert.match(html, /Your request is with RiseCurrent for follow-up/);
     assert.match(html, /does not reserve time or start payment/);
     assert.match(html, /Reference 66666666-6666-4666-8666-666666666666/);
     assert.match(html, /href="\/products\/launch"/);
-    assert.doesNotMatch(html, /within \d+|stripe|checkout|calendar/i);
+    assert.doesNotMatch(
+      html,
+      /within \d+|business day|stripe|checkout|calendar|available now/i,
+    );
   });
 
   it("shows an error without claiming the request was saved", () => {

@@ -17,7 +17,8 @@ type RoutePresentation = {
 const ROUTE_COPY: Record<RecommendedRoute, RoutePresentation> = {
   launch: {
     label: "RiseCurrent Launch",
-    summary: "A conversion foundation is the recommended next step.",
+    summary:
+      "Launch is Coming Soon. Your interest is recorded for follow-up when the commercial path opens.",
     href: "/products/launch",
     cta: "Review Launch",
   },
@@ -39,6 +40,13 @@ const ROUTE_COPY: Record<RecommendedRoute, RoutePresentation> = {
 function nextStepCopy(result: PublicGetStartedSuccess): string {
   if (result.recommendedRoute === "consultation") {
     return SAFE_NEXT_STEP;
+  }
+
+  if (result.recommendedRoute === "launch") {
+    const priceNote = result.publishedStartingPrice
+      ? ` Published starting price (${result.publishedStartingPrice}) is informational only — not a custom quote.`
+      : "";
+    return `RiseCurrent Launch is Coming Soon. We recorded your interest so RiseCurrent can follow up when Launch opens.${priceNote} This request does not reserve time, start payment, or promise a launch date.`;
   }
 
   if (result.publishedStartingPrice) {
@@ -102,7 +110,9 @@ export function GetStartedSuccess({
         <p className="mt-2 text-sm leading-6 text-ink/80">{route.summary}</p>
         {result.publishedStartingPrice ? (
           <p className="mt-3 text-sm font-medium text-ink">
-            {result.publishedStartingPrice}
+            {result.recommendedRoute === "launch"
+              ? `${result.publishedStartingPrice} · Coming Soon`
+              : result.publishedStartingPrice}
           </p>
         ) : null}
       </div>
