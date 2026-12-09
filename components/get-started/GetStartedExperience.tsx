@@ -18,14 +18,11 @@ import { CUSTOMER_MESSAGES } from "@/lib/commercial-leads/types";
 import {
   createDraft,
   PRODUCT_INTERESTS,
-  productInterestLabel,
-  STEPS,
   TRADES,
   WEBSITE_SITUATIONS,
   withProductInterest,
   type ProductInterest,
   type QualificationDraft,
-  type StepId,
   type Trade,
   type WebsiteSituation,
 } from "@/lib/get-started/model";
@@ -34,9 +31,7 @@ import {
   parsePublicSuccess,
 } from "@/lib/get-started/public-response";
 import {
-  firstStepForErrors,
   validateQualification,
-  validateStep,
   type QualificationField,
   type QualificationFieldErrors,
 } from "@/lib/get-started/validate";
@@ -58,16 +53,18 @@ function newSubmissionToken(): string {
   ) {
     return crypto.randomUUID();
   }
-  // Narrow fallback for older test environments.
   return "00000000-0000-4000-8000-000000000000";
 }
 
+/**
+ * Single-page consultation form. POST body remains byte-compatible with
+ * `/api/get-started` (same fields, productInterest values, attribution).
+ */
 export function GetStartedExperience({
   initialProduct,
   productQuery,
   attribution,
 }: GetStartedExperienceProps) {
-  const [step, setStep] = useState<StepId>("business");
   const [draft, setDraft] = useState<QualificationDraft>(() =>
     createDraft(initialProduct),
   );
@@ -80,9 +77,8 @@ export function GetStartedExperience({
   const [submissionToken] = useState(newSubmissionToken);
   const startedTracked = useRef(false);
   const handoffTracked = useRef(false);
-  const stepHeadingRef = useRef<HTMLHeadingElement>(null);
+  const formHeadingRef = useRef<HTMLHeadingElement>(null);
   const successHeadingRef = useRef<HTMLHeadingElement>(null);
-  const skipFocus = useRef(true);
   const baseId = useId();
 
   const analyticsBase = {
@@ -93,16 +89,10 @@ export function GetStartedExperience({
   };
 
   useEffect(() => {
-    if (skipFocus.current) {
-      skipFocus.current = false;
-      return;
-    }
     if (result) {
       successHeadingRef.current?.focus();
-      return;
     }
-    stepHeadingRef.current?.focus();
-  }, [step, result]);
+  }, [result]);
 
   useEffect(() => {
     if (handoffTracked.current) return;
@@ -141,30 +131,13 @@ export function GetStartedExperience({
     });
   }
 
-  function goNext() {
-    markStarted();
-    const stepErrors = validateStep(step, draft);
-    setErrors(stepErrors);
-    if (Object.keys(stepErrors).length > 0) {
-      trackQualificationFailed({ ...analyticsBase, reason: "validation" });
-      return;
-    }
-    setFormError(null);
-    setStep(step === "business" ? "offer" : "contact");
-  }
-
-  function goBack() {
-    setFormError(null);
-    setStep(step === "contact" ? "offer" : "business");
-  }
-
   async function submitRequest() {
     markStarted();
     const validation = validateQualification(draft);
     if (!validation.ok) {
       setErrors(validation.fields);
-      setStep(firstStepForErrors(validation.fields));
       setFormError(null);
+      formHeadingRef.current?.focus();
       trackQualificationFailed({ ...analyticsBase, reason: "validation" });
       return;
     }
@@ -194,7 +167,7 @@ export function GetStartedExperience({
         setFormError(error.message);
         if (Object.keys(error.fields).length > 0) {
           setErrors(error.fields);
-          setStep(firstStepForErrors(error.fields));
+          formHeadingRef.current?.focus();
           trackQualificationFailed({ ...analyticsBase, reason: "validation" });
         } else if (response.status === 503) {
           trackQualificationFailed({
@@ -232,10 +205,6 @@ export function GetStartedExperience({
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (pending) return;
-    if (step !== "contact") {
-      goNext();
-      return;
-    }
     void submitRequest();
   }
 
@@ -245,73 +214,38 @@ export function GetStartedExperience({
     );
   }
 
-  const stepMeta = STEPS.find((item) => item.id === step) ?? STEPS[0];
-
   return (
     <div data-initial-product={initialProduct} data-source={attribution.source}>
-      <p className="text-xs font-semibold tracking-[0.18em] text-teal uppercase">
+      <p className="text-xs font-semibold tracking-[0.18em] text-muted uppercase">
         RiseCurrent
       </p>
       <h1 className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-        Get started
+        Request a consultation
       </h1>
       <p className="mt-4 max-w-2xl text-base leading-7 text-ink/75 sm:text-lg sm:leading-8">
-        Tell us about your home-service business. RiseCurrent Insight is free
-        to run. This form requests personalized follow-up — it does not take
-        payment or book time.
+        Tell us about your home-service business. Insight stays free to run.
+        This form requests follow-up only — it does not take payment or book
+        time.
       </p>
-      <ul className="mt-5 flex flex-col gap-1 text-sm leading-6 text-ink/75 sm:flex-row sm:flex-wrap sm:gap-x-5">
-        <li>Insight assessments stay free.</li>
-        <li>Personalized assistance is available on request.</li>
-        <li>Submitting does not start payment or reserve time.</li>
-      </ul>
 
       <form
-        className="ebs-card mt-8 p-5 sm:p-8"
+        className="ebs-card mt-8 space-y-8 p-5 sm:p-8"
         noValidate
         onSubmit={onSubmit}
         aria-busy={pending}
       >
-        <ol aria-label="Progress" className="grid grid-cols-3 gap-2">
-          {STEPS.map((item, index) => {
-            const current = item.id === step;
-            return (
-              <li
-                key={item.id}
-                aria-current={current ? "step" : undefined}
-                className={cn(
-                  "rounded-lg px-2 py-2 text-center",
-                  current ? "bg-teal/15 text-ink" : "bg-sky/80 text-muted",
-                )}
-              >
-                <span className="block text-[0.65rem] font-semibold tracking-[0.14em] uppercase">
-                  Step {index + 1}
-                </span>
-                <span className="mt-0.5 block text-xs font-semibold sm:text-sm">
-                  {item.label}
-                </span>
-              </li>
-            );
-          })}
-        </ol>
-
         <h2
-          ref={stepHeadingRef}
+          ref={formHeadingRef}
           tabIndex={-1}
-          className="mt-6 text-xl font-semibold tracking-tight text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal"
+          className="text-xl font-semibold tracking-tight text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal"
         >
-          {step === "business"
-            ? "Your business"
-            : step === "offer"
-              ? "Website and offer"
-              : "How we should reach you"}
+          Your details
         </h2>
-        <p className="mt-2 text-sm leading-6 text-ink/70">
-          Step {STEPS.findIndex((item) => item.id === stepMeta.id) + 1} of{" "}
-          {STEPS.length}. Required fields are marked.
+        <p className="!mt-2 text-sm leading-6 text-ink/70">
+          Required fields are marked.
         </p>
 
-        <div hidden={step !== "business"} className="mt-6 space-y-6">
+        <div className="space-y-6">
           <TextField
             id={`${baseId}-business-name`}
             label="Business name"
@@ -381,7 +315,7 @@ export function GetStartedExperience({
           )}
         </div>
 
-        <div hidden={step !== "offer"} className="mt-6 space-y-6">
+        <div className="space-y-6 border-t border-navy/10 pt-8">
           <ChoiceField
             legend="What do you want to explore?"
             name="productInterest"
@@ -418,20 +352,7 @@ export function GetStartedExperience({
           />
         </div>
 
-        <div hidden={step !== "contact"} className="mt-6 space-y-6">
-          <p className="text-sm leading-6 text-ink/75">
-            Interested in {productInterestLabel(draft.productInterest)}.{" "}
-            <button
-              type="button"
-              className="font-semibold text-ink underline decoration-teal/50 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal"
-              onClick={() => {
-                setFormError(null);
-                setStep("offer");
-              }}
-            >
-              Change offer
-            </button>
-          </p>
+        <div className="space-y-6 border-t border-navy/10 pt-8">
           <TextField
             id={`${baseId}-contact-name`}
             label="Contact name"
@@ -466,40 +387,19 @@ export function GetStartedExperience({
         </div>
 
         {formError ? (
-          <div className="mt-6">
+          <div>
             <GetStartedError message={formError} />
           </div>
         ) : null}
 
-        <div className="mt-8 flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">
-          {step === "business" ? (
-            <span />
-          ) : (
-            <button
-              type="button"
-              className={cn(buttonLinkVariants.secondary, "w-full sm:w-auto")}
-              onClick={goBack}
-              disabled={pending}
-            >
-              Back
-            </button>
-          )}
-          {step === "contact" ? (
-            <button
-              type="submit"
-              className={cn(buttonLinkVariants.primary, "w-full sm:w-auto")}
-              disabled={pending}
-            >
-              {pending ? "Sending…" : "Submit request"}
-            </button>
-          ) : (
-            <button
-              type="submit"
-              className={cn(buttonLinkVariants.primary, "w-full sm:w-auto")}
-            >
-              Continue
-            </button>
-          )}
+        <div className="flex flex-col gap-3 sm:flex-row sm:justify-end">
+          <button
+            type="submit"
+            className={cn(buttonLinkVariants.primary, "w-full sm:w-auto")}
+            disabled={pending}
+          >
+            {pending ? "Sending…" : "Submit request"}
+          </button>
         </div>
       </form>
     </div>

@@ -1,13 +1,8 @@
 import type { Metadata } from "next";
 import {
-  AboutApproach,
-  AboutAudience,
-  AboutBrandStory,
   AboutFinalCta,
   AboutHero,
-  AboutPositioning,
-  AboutProductJourney,
-  AboutWhyExists,
+  AboutIntro,
 } from "@/components/marketing/AboutSections";
 
 export const metadata: Metadata = {
@@ -15,19 +10,14 @@ export const metadata: Metadata = {
     absolute: "About RiseCurrent",
   },
   description:
-    "RiseCurrent is building practical software for home-service businesses that want to capture more demand, convert more opportunities, and understand what actually drives growth.",
+    "RiseCurrent helps home-service businesses turn missed demand into booked revenue — starting with RiseCurrent Insight, a free website growth assessment.",
 };
 
 export default function AboutPage() {
   return (
     <>
       <AboutHero />
-      <AboutWhyExists />
-      <AboutProductJourney />
-      <AboutAudience />
-      <AboutApproach />
-      <AboutPositioning />
-      <AboutBrandStory />
+      <AboutIntro />
       <AboutFinalCta />
     </>
   );

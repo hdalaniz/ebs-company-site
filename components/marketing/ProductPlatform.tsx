@@ -1,29 +1,34 @@
 "use client";
 
-import { ProductCard } from "@/components/marketing/ProductCard";
+import Link from "next/link";
 import { ButtonLink } from "@/components/marketing/ButtonLink";
-import { SectionHeading } from "@/components/marketing/SectionHeading";
-import { flagshipProduct } from "@/config/products";
+import { ProductStatusBadge } from "@/components/marketing/ProductStatusBadge";
 import { ctaCopy, getInsightUrl } from "@/config/site";
-import { GET_STARTED_LINKS } from "@/lib/attribution";
 
 export function ProductPlatform() {
   return (
     <section
       id="products"
       aria-labelledby="products-heading"
-      className="mx-auto w-full max-w-7xl scroll-mt-24 px-5 pt-4 pb-16 sm:px-8 sm:pt-6 sm:pb-20 lg:pt-8 lg:pb-24"
+      className="mx-auto w-full max-w-7xl scroll-mt-24 px-5 py-14 sm:px-8 sm:py-16 lg:py-20"
     >
-      <SectionHeading
-        headingId="products-heading"
-        heading="RiseCurrent Insight"
-        supporting="The flagship product for home-service businesses that want evidence-backed website growth assessments and actionable recommendations."
-      />
-
-      <div className="mt-10">
-        <ProductCard product={flagshipProduct} featured />
+      <div className="flex flex-wrap items-center gap-3">
+        <p className="text-xs font-semibold tracking-[0.18em] text-muted uppercase">
+          RiseCurrent Insight
+        </p>
+        <ProductStatusBadge status="available" label="Available" />
       </div>
-
+      <h2
+        id="products-heading"
+        className="mt-3 max-w-2xl text-2xl font-bold tracking-tight text-ink sm:text-3xl lg:text-[2.15rem]"
+      >
+        See where your website is holding back bookings.
+      </h2>
+      <p className="mt-4 max-w-2xl text-base leading-7 text-ink/75 sm:text-[1.05rem] sm:leading-8">
+        Insight reviews your public homepage for lead-capture, trust, and
+        usability gaps — then highlights a clear next action. Free. No account
+        required.
+      </p>
       <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5">
         <ButtonLink
           href={getInsightUrl("/analyze")}
@@ -32,22 +37,13 @@ export function ProductPlatform() {
         >
           {ctaCopy.insight}
         </ButtonLink>
-        <ButtonLink
-          href={GET_STARTED_LINKS.direct.href}
-          variant="ghost"
-          trackEvent="cta_get_started_click"
-          trackContext={GET_STARTED_LINKS.direct}
-          className="w-full sm:w-auto"
+        <Link
+          href="/products/insight"
+          className="text-sm font-semibold text-ink underline decoration-teal/40 underline-offset-4 hover:text-teal focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal"
         >
-          {ctaCopy.getStarted}
-        </ButtonLink>
+          Learn how Insight works
+        </Link>
       </div>
-
-      <p className="mt-6 max-w-2xl text-sm leading-6 text-ink/70">
-        Prefer a conversation? Personalized assistance is available as a
-        service relationship — not a separate named software product. Request a
-        consultation and we&apos;ll follow up based on what you share.
-      </p>
     </section>
   );
 }
