@@ -18,14 +18,11 @@ import { CUSTOMER_MESSAGES } from "@/lib/commercial-leads/types";
 import {
   createDraft,
   PRODUCT_INTERESTS,
-  productInterestLabel,
-  STEPS,
   TRADES,
   WEBSITE_SITUATIONS,
   withProductInterest,
   type ProductInterest,
   type QualificationDraft,
-  type StepId,
   type Trade,
   type WebsiteSituation,
 } from "@/lib/get-started/model";
@@ -34,9 +31,8 @@ import {
   parsePublicSuccess,
 } from "@/lib/get-started/public-response";
 import {
-  firstStepForErrors,
+  firstInvalidField,
   validateQualification,
-  validateStep,
   type QualificationField,
   type QualificationFieldErrors,
 } from "@/lib/get-started/validate";
@@ -49,7 +45,7 @@ type GetStartedExperienceProps = {
 };
 
 const inputClass =
-  "mt-2 w-full min-h-11 rounded-lg border border-navy/15 bg-white px-3 py-2.5 text-base text-ink outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal";
+  "mt-2 w-full min-h-11 rounded-lg border border-navy/15 bg-white px-3 py-2.5 text-base text-ink outline-none focus-visible:border-teal focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2";
 
 function newSubmissionToken(): string {
   if (
@@ -58,16 +54,18 @@ function newSubmissionToken(): string {
   ) {
     return crypto.randomUUID();
   }
-  // Narrow fallback for older test environments.
   return "00000000-0000-4000-8000-000000000000";
 }
 
+/**
+ * Single-page consultation form. POST body remains byte-compatible with
+ * `/api/get-started` (same fields, productInterest values, attribution).
+ */
 export function GetStartedExperience({
   initialProduct,
   productQuery,
   attribution,
 }: GetStartedExperienceProps) {
-  const [step, setStep] = useState<StepId>("business");
   const [draft, setDraft] = useState<QualificationDraft>(() =>
     createDraft(initialProduct),
   );
@@ -80,10 +78,10 @@ export function GetStartedExperience({
   const [submissionToken] = useState(newSubmissionToken);
   const startedTracked = useRef(false);
   const handoffTracked = useRef(false);
-  const stepHeadingRef = useRef<HTMLHeadingElement>(null);
+  const focusFieldRef = useRef<QualificationField | null>(null);
   const successHeadingRef = useRef<HTMLHeadingElement>(null);
-  const skipFocus = useRef(true);
   const baseId = useId();
+  const summaryId = `${baseId}-validation-summary`;
 
   const analyticsBase = {
     product: draft.productInterest,
@@ -92,17 +90,25 @@ export function GetStartedExperience({
     ref: attribution.opportunityRef ?? undefined,
   };
 
+  const errorEntries = (
+    Object.entries(errors) as Array<[QualificationField, string]>
+  ).filter(([, message]) => Boolean(message));
+
   useEffect(() => {
-    if (skipFocus.current) {
-      skipFocus.current = false;
-      return;
-    }
     if (result) {
       successHeadingRef.current?.focus();
-      return;
     }
-    stepHeadingRef.current?.focus();
-  }, [step, result]);
+  }, [result]);
+
+  useEffect(() => {
+    const field = focusFieldRef.current;
+    if (!field) return;
+    focusFieldRef.current = null;
+    const target = document.querySelector<HTMLElement>(
+      `[data-field="${field}"]`,
+    );
+    target?.focus();
+  }, [errors]);
 
   useEffect(() => {
     if (handoffTracked.current) return;
@@ -127,6 +133,11 @@ export function GetStartedExperience({
     });
   }
 
+  function applyFieldErrors(fields: QualificationFieldErrors) {
+    focusFieldRef.current = firstInvalidField(fields);
+    setErrors(fields);
+  }
+
   function update<K extends keyof QualificationDraft>(
     key: K,
     value: QualificationDraft[K],
@@ -141,29 +152,11 @@ export function GetStartedExperience({
     });
   }
 
-  function goNext() {
-    markStarted();
-    const stepErrors = validateStep(step, draft);
-    setErrors(stepErrors);
-    if (Object.keys(stepErrors).length > 0) {
-      trackQualificationFailed({ ...analyticsBase, reason: "validation" });
-      return;
-    }
-    setFormError(null);
-    setStep(step === "business" ? "offer" : "contact");
-  }
-
-  function goBack() {
-    setFormError(null);
-    setStep(step === "contact" ? "offer" : "business");
-  }
-
   async function submitRequest() {
     markStarted();
     const validation = validateQualification(draft);
     if (!validation.ok) {
-      setErrors(validation.fields);
-      setStep(firstStepForErrors(validation.fields));
+      applyFieldErrors(validation.fields);
       setFormError(null);
       trackQualificationFailed({ ...analyticsBase, reason: "validation" });
       return;
@@ -193,8 +186,7 @@ export function GetStartedExperience({
         const error = parsePublicError(body);
         setFormError(error.message);
         if (Object.keys(error.fields).length > 0) {
-          setErrors(error.fields);
-          setStep(firstStepForErrors(error.fields));
+          applyFieldErrors(error.fields);
           trackQualificationFailed({ ...analyticsBase, reason: "validation" });
         } else if (response.status === 503) {
           trackQualificationFailed({
@@ -232,10 +224,6 @@ export function GetStartedExperience({
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (pending) return;
-    if (step !== "contact") {
-      goNext();
-      return;
-    }
     void submitRequest();
   }
 
@@ -245,75 +233,51 @@ export function GetStartedExperience({
     );
   }
 
-  const stepMeta = STEPS.find((item) => item.id === step) ?? STEPS[0];
-
   return (
     <div data-initial-product={initialProduct} data-source={attribution.source}>
-      <p className="text-xs font-semibold tracking-[0.18em] text-teal uppercase">
+      <p className="text-xs font-semibold tracking-[0.18em] text-muted uppercase">
         RiseCurrent
       </p>
       <h1 className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-        Get started
+        Request a consultation
       </h1>
       <p className="mt-4 max-w-2xl text-base leading-7 text-ink/75 sm:text-lg sm:leading-8">
-        Tell us about your home-service business. RiseCurrent Insight is free
-        to run. This form requests personalized follow-up — it does not take
-        payment or book time.
+        Tell us about your home-service business. Insight stays free to run.
+        This form requests follow-up only — it does not take payment or book
+        time.
       </p>
-      <ul className="mt-5 flex flex-col gap-1 text-sm leading-6 text-ink/75 sm:flex-row sm:flex-wrap sm:gap-x-5">
-        <li>Insight assessments stay free.</li>
-        <li>Personalized assistance is available on request.</li>
-        <li>Submitting does not start payment or reserve time.</li>
-      </ul>
 
       <form
-        className="ebs-card mt-8 p-5 sm:p-8"
+        className="ebs-card mt-8 space-y-8 p-5 sm:p-8"
         noValidate
         onSubmit={onSubmit}
         aria-busy={pending}
+        aria-describedby={errorEntries.length > 0 ? summaryId : undefined}
       >
-        <ol aria-label="Progress" className="grid grid-cols-3 gap-2">
-          {STEPS.map((item, index) => {
-            const current = item.id === step;
-            return (
-              <li
-                key={item.id}
-                aria-current={current ? "step" : undefined}
-                className={cn(
-                  "rounded-lg px-2 py-2 text-center",
-                  current ? "bg-teal/15 text-ink" : "bg-sky/80 text-muted",
-                )}
-              >
-                <span className="block text-[0.65rem] font-semibold tracking-[0.14em] uppercase">
-                  Step {index + 1}
-                </span>
-                <span className="mt-0.5 block text-xs font-semibold sm:text-sm">
-                  {item.label}
-                </span>
-              </li>
-            );
-          })}
-        </ol>
-
-        <h2
-          ref={stepHeadingRef}
-          tabIndex={-1}
-          className="mt-6 text-xl font-semibold tracking-tight text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal"
-        >
-          {step === "business"
-            ? "Your business"
-            : step === "offer"
-              ? "Website and offer"
-              : "How we should reach you"}
+        <h2 className="text-xl font-semibold tracking-tight text-ink">
+          Your details
         </h2>
-        <p className="mt-2 text-sm leading-6 text-ink/70">
-          Step {STEPS.findIndex((item) => item.id === stepMeta.id) + 1} of{" "}
-          {STEPS.length}. Required fields are marked.
+        <p className="!mt-2 text-sm leading-6 text-ink/70">
+          Required fields are marked.
         </p>
 
-        <div hidden={step !== "business"} className="mt-6 space-y-6">
+        {errorEntries.length > 0 ? (
+          <div
+            id={summaryId}
+            role="alert"
+            aria-live="assertive"
+            data-testid="get-started-validation-summary"
+            className="rounded-xl border border-navy/20 bg-sky px-4 py-3 text-sm leading-6 text-ink"
+          >
+            Please fix {errorEntries.length}{" "}
+            {errorEntries.length === 1 ? "field" : "fields"} highlighted below.
+          </div>
+        ) : null}
+
+        <div className="space-y-6">
           <TextField
             id={`${baseId}-business-name`}
+            field="businessName"
             label="Business name"
             required
             autoComplete="organization"
@@ -368,6 +332,7 @@ export function GetStartedExperience({
           ) : (
             <TextField
               id={`${baseId}-website`}
+              field="websiteUrl"
               label="Website address"
               optional
               type="url"
@@ -381,7 +346,7 @@ export function GetStartedExperience({
           )}
         </div>
 
-        <div hidden={step !== "offer"} className="mt-6 space-y-6">
+        <div className="space-y-6 border-t border-navy/10 pt-8">
           <ChoiceField
             legend="What do you want to explore?"
             name="productInterest"
@@ -408,6 +373,7 @@ export function GetStartedExperience({
           />
           <TextField
             id={`${baseId}-problem`}
+            field="biggestProblem"
             label="Biggest problem"
             optional
             multiline
@@ -418,22 +384,10 @@ export function GetStartedExperience({
           />
         </div>
 
-        <div hidden={step !== "contact"} className="mt-6 space-y-6">
-          <p className="text-sm leading-6 text-ink/75">
-            Interested in {productInterestLabel(draft.productInterest)}.{" "}
-            <button
-              type="button"
-              className="font-semibold text-ink underline decoration-teal/50 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal"
-              onClick={() => {
-                setFormError(null);
-                setStep("offer");
-              }}
-            >
-              Change offer
-            </button>
-          </p>
+        <div className="space-y-6 border-t border-navy/10 pt-8">
           <TextField
             id={`${baseId}-contact-name`}
+            field="contactName"
             label="Contact name"
             required
             autoComplete="name"
@@ -443,6 +397,7 @@ export function GetStartedExperience({
           />
           <TextField
             id={`${baseId}-email`}
+            field="email"
             label="Email"
             required
             type="email"
@@ -454,6 +409,7 @@ export function GetStartedExperience({
           />
           <TextField
             id={`${baseId}-phone`}
+            field="phone"
             label="Phone"
             optional
             type="tel"
@@ -466,40 +422,19 @@ export function GetStartedExperience({
         </div>
 
         {formError ? (
-          <div className="mt-6">
+          <div>
             <GetStartedError message={formError} />
           </div>
         ) : null}
 
-        <div className="mt-8 flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">
-          {step === "business" ? (
-            <span />
-          ) : (
-            <button
-              type="button"
-              className={cn(buttonLinkVariants.secondary, "w-full sm:w-auto")}
-              onClick={goBack}
-              disabled={pending}
-            >
-              Back
-            </button>
-          )}
-          {step === "contact" ? (
-            <button
-              type="submit"
-              className={cn(buttonLinkVariants.primary, "w-full sm:w-auto")}
-              disabled={pending}
-            >
-              {pending ? "Sending…" : "Submit request"}
-            </button>
-          ) : (
-            <button
-              type="submit"
-              className={cn(buttonLinkVariants.primary, "w-full sm:w-auto")}
-            >
-              Continue
-            </button>
-          )}
+        <div className="flex flex-col gap-3 sm:flex-row sm:justify-end">
+          <button
+            type="submit"
+            className={cn(buttonLinkVariants.primary, "w-full sm:w-auto")}
+            disabled={pending}
+          >
+            {pending ? "Sending…" : "Submit request"}
+          </button>
         </div>
       </form>
     </div>
@@ -508,6 +443,7 @@ export function GetStartedExperience({
 
 function TextField({
   id,
+  field,
   label,
   value,
   onChange,
@@ -521,6 +457,7 @@ function TextField({
   inputMode,
 }: {
   id: string;
+  field: QualificationField;
   label: string;
   value: string;
   onChange: (value: string) => void;
@@ -534,9 +471,11 @@ function TextField({
   inputMode?: "email" | "tel" | "url" | "text";
 }) {
   const hintId = hint ? `${id}-hint` : undefined;
-  const errorId = error ? `${id}-error` : undefined;
-  const describedBy = [hintId, errorId].filter(Boolean).join(" ") || undefined;
+  const errorId = `${id}-error`;
+  const describedBy =
+    [hintId, error ? errorId : null].filter(Boolean).join(" ") || undefined;
   const className = cn(inputClass, error && "border-navy-deep");
+  const invalid = Boolean(error);
   return (
     <div>
       <label htmlFor={id} className="block text-sm font-semibold text-ink">
@@ -554,9 +493,10 @@ function TextField({
       {multiline ? (
         <textarea
           id={id}
+          data-field={field}
           value={value}
           rows={3}
-          aria-invalid={error ? true : undefined}
+          aria-invalid={invalid || undefined}
           aria-describedby={describedBy}
           className={className}
           onChange={(event) => onChange(event.target.value)}
@@ -564,11 +504,12 @@ function TextField({
       ) : (
         <input
           id={id}
+          data-field={field}
           type={type}
           value={value}
           autoComplete={autoComplete}
           inputMode={inputMode}
-          aria-invalid={error ? true : undefined}
+          aria-invalid={invalid || undefined}
           aria-describedby={describedBy}
           aria-required={required || undefined}
           className={className}
@@ -576,7 +517,11 @@ function TextField({
         />
       )}
       {error ? (
-        <p id={errorId} className="mt-2 text-sm font-medium text-navy-deep">
+        <p
+          id={errorId}
+          role="alert"
+          className="mt-2 text-sm font-medium text-navy-deep"
+        >
           {error}
         </p>
       ) : null}
@@ -594,7 +539,7 @@ function ChoiceField({
   required = false,
 }: {
   legend: string;
-  name: string;
+  name: QualificationField;
   value: string;
   options: ReadonlyArray<{
     value: string;
@@ -607,14 +552,18 @@ function ChoiceField({
   required?: boolean;
 }) {
   const errorId = useId();
+  const invalid = Boolean(error);
   return (
-    <fieldset aria-describedby={error ? errorId : undefined}>
+    <fieldset
+      aria-invalid={invalid || undefined}
+      aria-describedby={error ? errorId : undefined}
+    >
       <legend className="text-sm font-semibold text-ink">
         {legend}
         {required ? <span className="text-teal"> *</span> : null}
       </legend>
       <div className="mt-3 space-y-2">
-        {options.map((option) => {
+        {options.map((option, index) => {
           const selected = value === option.value;
           const id = option.id ?? `${name}-${option.value}`;
           return (
@@ -626,6 +575,7 @@ function ChoiceField({
                 selected
                   ? "border-teal bg-teal/10"
                   : "border-navy/15 bg-white hover:border-navy/30",
+                invalid && !selected && "border-navy/25",
               )}
             >
               <input
@@ -635,6 +585,8 @@ function ChoiceField({
                 value={option.value}
                 checked={selected}
                 required={required}
+                data-field={index === 0 ? name : undefined}
+                aria-describedby={error ? errorId : undefined}
                 className="mt-1 size-4 accent-teal"
                 onChange={() => onChange(option.value)}
               />
@@ -653,7 +605,11 @@ function ChoiceField({
         })}
       </div>
       {error ? (
-        <p id={errorId} className="mt-2 text-sm font-medium text-navy-deep">
+        <p
+          id={errorId}
+          role="alert"
+          className="mt-2 text-sm font-medium text-navy-deep"
+        >
           {error}
         </p>
       ) : null}

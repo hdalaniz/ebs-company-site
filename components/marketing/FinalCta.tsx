@@ -27,21 +27,17 @@ export function FinalCta() {
       </div>
 
       <div className="relative z-10 py-14 sm:py-16 lg:py-20">
-        <div className="mx-auto w-[min(820px,calc(100%-48px))] rounded-[1.75rem] border border-on-dark/15 bg-on-dark/[0.09] px-6 py-7 text-center shadow-[0_28px_60px_-34px_rgba(0,0,0,0.5)] backdrop-blur-lg sm:rounded-[2rem] sm:px-10 sm:py-10 lg:px-12 lg:py-12">
+        <div className="mx-auto w-[min(820px,calc(100%-48px))] rounded-[1.75rem] border border-on-dark/20 bg-navy-deep/80 px-6 py-7 text-center shadow-[0_28px_60px_-34px_rgba(0,0,0,0.5)] backdrop-blur-lg sm:rounded-[2rem] sm:px-10 sm:py-10">
           <div className="mx-auto max-w-[40rem]">
-            <p className="text-xs font-semibold tracking-[0.18em] text-teal uppercase">
-              Turn missed demand into booked revenue
-            </p>
             <h2
               id="final-cta-heading"
-              className="mt-4 text-3xl font-bold tracking-tight text-on-dark sm:text-4xl lg:text-[2.45rem] lg:leading-[1.12]"
+              className="text-3xl font-bold tracking-tight text-on-dark sm:text-4xl lg:text-[2.45rem] lg:leading-[1.12]"
             >
               Start with a clearer next step.
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-on-dark/85 sm:text-lg sm:leading-8">
-              Run a free RiseCurrent Insight assessment, or request a
-              consultation if you want personalized assistance reviewing what
-              you find.
+              Run a free Insight assessment, or request a consultation when you
+              want personalized help.
             </p>
             <div className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-3">
               <ButtonLink

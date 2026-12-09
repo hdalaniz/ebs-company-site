@@ -1,8 +1,9 @@
 import type { ProductStatus } from "@/config/products";
 import { cn } from "@/lib/cn";
 
+/** Available uses an opaque surface so small text stays legible over photography. */
 const styles: Record<ProductStatus, string> = {
-  available: "border-teal/30 bg-teal/10 text-teal",
+  available: "border-navy/15 bg-white text-ink",
   "coming-soon": "border-teal-secondary/25 bg-sky text-teal-secondary",
   future: "border-navy/12 bg-sky/80 text-muted",
 };

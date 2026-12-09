@@ -21,7 +21,7 @@ function inputTag(html: string, id: string): string {
 }
 
 describe("Get Started form", () => {
-  it("preselects Launch interest without promoting unvalidated prices", () => {
+  it("renders a single-page form with preselected Launch interest and no prices", () => {
     const html = renderToStaticMarkup(
       createElement(GetStartedExperience, {
         initialProduct: "launch",
@@ -32,32 +32,20 @@ describe("Get Started form", () => {
 
     assert.match(html, /data-initial-product="launch"/);
     assert.match(html, /data-source="launch_page"/);
+    assert.match(html, /Request a consultation/);
     assert.match(inputTag(html, "product-interest-launch"), /\schecked=""/);
     assert.doesNotMatch(
       inputTag(html, "product-interest-presence"),
       /\schecked=/,
     );
-    assert.doesNotMatch(
-      inputTag(html, "product-interest-not-sure"),
-      /\schecked=/,
-    );
-    for (const id of [
-      "product-interest-launch",
-      "product-interest-presence",
-      "product-interest-not-sure",
-    ]) {
-      assert.doesNotMatch(inputTag(html, id), /disabled/);
-    }
-    assert.match(html, /Change offer/);
-    assert.match(html, /No website/);
-    assert.match(html, /You can continue without one/);
     assert.match(html, /Website foundation help/);
     assert.match(html, /Ongoing improvement help/);
-    assert.doesNotMatch(html, /Starting at \$3,500/);
-    assert.doesNotMatch(html, /Starting at \$399\/month/);
-    assert.doesNotMatch(html, /Available now/);
-    assert.doesNotMatch(html, /Coming Soon/);
-    assert.doesNotMatch(html, /Elevate Business Systems/);
+    assert.match(html, /Business name/);
+    assert.match(html, /Contact name/);
+    assert.match(html, /Submit request/);
+    assert.doesNotMatch(html, /Step 1|Continue|Change offer/);
+    assert.doesNotMatch(html, /Starting at \$3,500|Starting at \$399|Available now/);
+    assert.doesNotMatch(html, /Coming Soon|Launch|Presence/);
   });
 
   it("preselects Presence or Not sure from the entry context", () => {
@@ -99,5 +87,23 @@ describe("Get Started form", () => {
     assert.doesNotMatch(source, /COMMERCIAL_INQUIRY_SECRET/);
     assert.doesNotMatch(source, /RISECURRENT_COMMERCIAL/);
     assert.doesNotMatch(source, /@vercel\/analytics/);
+  });
+
+  it("wires validation a11y: alert summary, aria-invalid, describedby, first-field focus", () => {
+    const source = readFileSync(
+      "components/get-started/GetStartedExperience.tsx",
+      "utf8",
+    );
+    assert.match(source, /get-started-validation-summary/);
+    assert.match(source, /role="alert"/);
+    assert.match(source, /aria-live="assertive"/);
+    assert.match(source, /firstInvalidField/);
+    assert.match(source, /data-field=\{field\}/);
+    assert.match(source, /data-field=\{index === 0 \? name : undefined\}/);
+    assert.match(source, /aria-invalid=\{invalid \|\| undefined\}/);
+    assert.match(source, /fieldset[\s\S]*aria-invalid=\{invalid \|\| undefined\}/);
+    assert.match(source, /aria-describedby=\{error \? errorId : undefined\}/);
+    assert.match(source, /focusFieldRef\.current = firstInvalidField/);
+    assert.doesNotMatch(source, /formHeadingRef\.current\?\.focus/);
   });
 });

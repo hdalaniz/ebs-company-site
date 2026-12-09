@@ -3,7 +3,7 @@ import { GetStartedExperience } from "@/components/get-started/GetStartedExperie
 import { parseGetStartedContext } from "@/lib/attribution";
 
 export const metadata: Metadata = {
-  title: "Get Started",
+  title: "Request a Consultation",
   description:
     "Tell RiseCurrent about your home-service business and request personalized follow-up. Insight assessments stay free. This page does not take payment or book time.",
   alternates: {
@@ -19,8 +19,6 @@ export default async function GetStartedPage({
   const query = await searchParams;
   const context = parseGetStartedContext(query);
 
-  // Only treat product as an explicit URL selection when the param was present.
-  // Missing product stays null so a direct visit is not recorded as a chosen query.
   const explicitProduct =
     query.product === undefined ? null : context.productInterest;
 

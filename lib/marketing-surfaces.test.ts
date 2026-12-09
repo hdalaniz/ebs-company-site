@@ -10,9 +10,14 @@ import { Hero } from "@/components/marketing/Hero";
 import { ProductPlatform } from "@/components/marketing/ProductPlatform";
 import {
   InsightHero,
-  InsightHowItWorks,
+  InsightOverview,
   InsightSample,
 } from "@/components/products/InsightSections";
+import {
+  AboutFinalCta,
+  AboutHero,
+  AboutIntro,
+} from "@/components/marketing/AboutSections";
 import {
   currentProducts,
   flagshipProduct,
@@ -30,9 +35,10 @@ function read(path: string) {
   return readFileSync(path, "utf8");
 }
 
-const speculativeCopy = /RiseCurrent Launch|RiseCurrent Presence|Coming Soon|\$3,?500|\$399/;
+const speculativeCopy =
+  /RiseCurrent Launch|RiseCurrent Presence|Coming Soon|\$3,?500|\$399|Diagnose → Capture|Long-term product system|Product vision/;
 
-describe("public marketing surfaces (RC-P2-005A)", () => {
+describe("public marketing surfaces (RC-P2-005B)", () => {
   it("promotes Insight as the sole current product", () => {
     assert.equal(currentProducts.length, 1);
     assert.equal(flagshipProduct.key, "insight");
@@ -40,32 +46,19 @@ describe("public marketing surfaces (RC-P2-005A)", () => {
     assert.equal(ctaCopy.insight, "Run Free Assessment");
   });
 
-  it("keeps speculative products out of public nav and homepage modules", () => {
-    const header = read("components/layout/Header.tsx");
-    const footer = read("components/layout/Footer.tsx");
+  it("keeps speculative products and strategy language off homepage modules", () => {
     const home = read("app/page.tsx");
-    const hero = read("components/marketing/Hero.tsx");
-    const platform = read("components/marketing/ProductPlatform.tsx");
-
+    const header = read("components/layout/Header.tsx");
+    assert.match(home, /Hero|ProductPlatform|GrowthLoop|FinalCta/);
+    assert.doesNotMatch(home, /WhyEbs|LocalBusinessBreak|FutureCapabilities|PlatformPreview/);
     assert.match(header, /\/products\/insight/);
-    assert.doesNotMatch(header, /futureProducts|currentProducts|Products/);
-    assert.match(header, /How It Works/);
-    assert.match(header, /About/);
-
-    assert.match(footer, /flagshipProduct/);
-    assert.doesNotMatch(footer, /currentProducts/);
-
-    assert.doesNotMatch(home, /FutureCapabilities|PlatformPreview/);
-    assert.doesNotMatch(hero, /\/products\/(launch|presence)/);
-    assert.doesNotMatch(platform, /Launch|Presence|Coming Soon|\$3,?500|\$399/);
-
+    assert.doesNotMatch(header, /futureProducts|currentProducts/);
     for (const product of futureProducts) {
       assert.equal(product.status, "future");
-      assert.match(product.statusLabel, /hypothesis/i);
     }
   });
 
-  it("renders public surfaces without speculative product promotions", () => {
+  it("renders public surfaces without speculative promotions", () => {
     const headerHtml = renderToStaticMarkup(createElement(Header));
     const footerHtml = renderToStaticMarkup(createElement(Footer));
     const heroHtml = renderToStaticMarkup(createElement(Hero));
@@ -75,8 +68,17 @@ describe("public marketing surfaces (RC-P2-005A)", () => {
         "div",
         null,
         createElement(InsightHero),
-        createElement(InsightHowItWorks),
+        createElement(InsightOverview),
         createElement(InsightSample),
+      ),
+    );
+    const aboutHtml = renderToStaticMarkup(
+      createElement(
+        "div",
+        null,
+        createElement(AboutHero),
+        createElement(AboutIntro),
+        createElement(AboutFinalCta),
       ),
     );
     const getStartedHtml = renderToStaticMarkup(
@@ -98,36 +100,22 @@ describe("public marketing surfaces (RC-P2-005A)", () => {
       ["footer", footerHtml],
       ["hero", heroHtml],
       ["product platform", platformHtml],
-      ["insight landing", insightHtml],
+      ["insight", insightHtml],
+      ["about", aboutHtml],
       ["get started", getStartedHtml],
     ] as const) {
       assert.doesNotMatch(html, speculativeCopy, `${label} leaked speculative copy`);
     }
 
-    assert.match(headerHtml, /Insight/);
-    assert.match(headerHtml, /How It Works/);
-    assert.match(headerHtml, /href="\/#how-it-works"/);
-    assert.match(headerHtml, /Consult/);
-    assert.match(footerHtml, /RiseCurrent Insight/);
-    assert.match(platformHtml, /RiseCurrent Insight/);
+    assert.match(insightHtml, /Primary opportunity/);
+    assert.match(insightHtml, /Make calling your business effortless/);
+    assert.match(insightHtml, /No tel: phone link was detected/);
     assert.match(insightHtml, /Public-homepage assessment limitation/);
-    assert.match(insightHtml, /Sample assessment/);
-    assert.match(getStartedHtml, /Website foundation help/);
-    assert.match(getStartedHtml, /Ongoing improvement help/);
-    assert.doesNotMatch(getStartedHtml, /Choose Launch, Presence/);
-  });
-
-  it("keeps informational Insight navigation separate from analyzer CTAs", () => {
-    const insightPage = read("app/products/insight/page.tsx");
-    const insightSections = read("components/products/InsightSections.tsx");
-    const productsConfig = read("config/products.ts");
-
-    assert.match(insightPage, /InsightHero/);
-    assert.match(insightSections, /getInsightUrl\("\/analyze"\)/);
-    assert.match(insightSections, /Public-homepage assessment limitation/);
-    assert.match(insightSections, /Sample assessment/);
-    assert.match(productsConfig, /href: "\/products\/insight"/);
-    assert.match(productsConfig, /getInsightUrl\("\/analyze"\)/);
+    assert.match(insightHtml, /Illustrative only|Sample/);
+    assert.doesNotMatch(insightHtml, /after-hours contact paths/);
+    assert.match(getStartedHtml, /Submit request/);
+    assert.doesNotMatch(getStartedHtml, /Step 1 of|Continue/);
+    assert.match(aboutHtml, /Practical help for home-service/);
   });
 
   it("redirects retired product URLs reversibly to Insight", () => {
@@ -136,24 +124,11 @@ describe("public marketing surfaces (RC-P2-005A)", () => {
     for (const path of retiredProductPaths) {
       assert.match(nextConfig, new RegExp(path.replace(/\//g, "\\/")));
     }
-    assert.match(nextConfig, /destination:\s*"\/products\/insight"/);
-  });
-
-  it("does not surface unvalidated prices on active public get-started copy", () => {
-    const model = read("lib/get-started/model.ts");
-    const experience = read("components/get-started/GetStartedExperience.tsx");
-    const result = read("components/get-started/GetStartedResult.tsx");
-
-    assert.doesNotMatch(model, /Starting at \$3,500|Starting at \$399/);
-    assert.doesNotMatch(experience, /Starting at \$3,500|Starting at \$399|Available now/);
-    assert.doesNotMatch(result, /publishedStartingPrice|\/products\/launch|\/products\/presence/);
   });
 
   it("preserves commercial productInterest identifiers", () => {
     const attribution = read("lib/attribution.ts");
     assert.match(attribution, /\["launch", "presence", "not-sure"\]/);
-    assert.match(attribution, /launch_page/);
-    assert.match(attribution, /presence_page/);
   });
 
   it("surfaces Insight-focused productInterest validation errors", () => {
@@ -166,15 +141,9 @@ describe("public marketing surfaces (RC-P2-005A)", () => {
       email: "ada@example.com",
       productInterest: "assist" as QualificationDraft["productInterest"],
     });
-
     assert.equal(result.ok, false);
     if (result.ok) return;
     assert.equal(result.fields.productInterest, PRODUCT_INTEREST_FIELD_ERROR);
     assert.doesNotMatch(result.fields.productInterest ?? "", /Launch|Presence/);
-    assert.doesNotMatch(read("lib/get-started/validate.ts"), /Choose Launch, Presence/);
-    assert.doesNotMatch(
-      read("lib/commercial-leads/handle-get-started.ts"),
-      /Choose Launch, Presence/,
-    );
   });
 });

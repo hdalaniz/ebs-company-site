@@ -2,11 +2,8 @@ import type { Metadata } from "next";
 import {
   InsightFinalCta,
   InsightHero,
-  InsightHowItWorks,
-  InsightOpportunities,
-  InsightReceive,
+  InsightOverview,
   InsightSample,
-  InsightWho,
 } from "@/components/products/InsightSections";
 
 export const metadata: Metadata = {
@@ -24,10 +21,7 @@ export default function InsightPage() {
   return (
     <>
       <InsightHero />
-      <InsightWho />
-      <InsightOpportunities />
-      <InsightReceive />
-      <InsightHowItWorks />
+      <InsightOverview />
       <InsightSample />
       <InsightFinalCta />
     </>

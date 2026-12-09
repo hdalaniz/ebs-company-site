@@ -1,9 +1,7 @@
 import { FinalCta } from "@/components/marketing/FinalCta";
 import { GrowthLoop } from "@/components/marketing/GrowthLoop";
 import { Hero } from "@/components/marketing/Hero";
-import { LocalBusinessBreak } from "@/components/marketing/LocalBusinessBreak";
 import { ProductPlatform } from "@/components/marketing/ProductPlatform";
-import { WhyEbs } from "@/components/marketing/WhyEbs";
 import { site } from "@/config/site";
 import type { Metadata } from "next";
 
@@ -20,8 +18,6 @@ export default function Home() {
       <Hero />
       <ProductPlatform />
       <GrowthLoop />
-      <WhyEbs />
-      <LocalBusinessBreak />
       <FinalCta />
     </>
   );

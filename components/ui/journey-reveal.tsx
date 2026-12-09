@@ -68,7 +68,7 @@ export function JourneyStep({
       data-active={active ? "true" : "false"}
       className={cn(
         "relative transition-[opacity,transform] duration-500 ease-out",
-        motionEnabled && (active ? "opacity-100" : "opacity-50"),
+        motionEnabled && (active ? "opacity-100" : "opacity-80"),
         className,
       )}
       initial={false}
