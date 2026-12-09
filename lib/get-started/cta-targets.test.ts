@@ -2,7 +2,11 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { pricing, site } from "@/config/site";
-import { currentProducts } from "@/config/products";
+import {
+  currentProducts,
+  flagshipProduct,
+  internalProductHypotheses,
+} from "@/config/products";
 import { GET_STARTED_LINKS } from "@/lib/attribution";
 import { getStartedHref } from "@/lib/get-started/links";
 import { ctaEventForHref } from "@/lib/analytics";
@@ -33,51 +37,50 @@ describe("Get Started CTA targets", () => {
     );
   });
 
-  it("keeps Launch and Presence available at the published starting prices", () => {
+  it("keeps Insight as the only current product and preserves historical price constants", () => {
     assert.equal(pricing.launch, "Starting at $3,500");
     assert.equal(pricing.presence, "Starting at $399/month");
     assert.equal(pricing.insight, "Free");
 
-    const launch = currentProducts.find((product) => product.key === "launch");
-    const presence = currentProducts.find(
+    assert.equal(currentProducts.length, 1);
+    assert.equal(flagshipProduct.key, "insight");
+    assert.equal(flagshipProduct.href, "/products/insight");
+    assert.equal(flagshipProduct.status, "available");
+
+    const launch = internalProductHypotheses.find(
+      (product) => product.key === "launch",
+    );
+    const presence = internalProductHypotheses.find(
       (product) => product.key === "presence",
     );
-    const insight = currentProducts.find((product) => product.key === "insight");
-    assert.equal(launch?.status, "available");
-    assert.equal(presence?.status, "available");
-    assert.equal(insight?.pricing, "Free");
-    assert.equal(
-      PRODUCT_INTERESTS.find((option) => option.value === "launch")?.detail,
-      "Starting at $3,500. Available now.",
+    assert.equal(launch?.status, "future");
+    assert.equal(presence?.status, "future");
+
+    assert.match(
+      PRODUCT_INTERESTS.find((option) => option.value === "launch")?.detail ??
+        "",
+      /website foundation/i,
     );
-    assert.equal(
-      PRODUCT_INTERESTS.find((option) => option.value === "presence")?.detail,
-      "Starting at $399/month. Available now.",
+    assert.match(
+      PRODUCT_INTERESTS.find((option) => option.value === "presence")?.detail ??
+        "",
+      /monitoring|improvement/i,
+    );
+    assert.doesNotMatch(
+      PRODUCT_INTERESTS.map((option) => option.detail).join(" "),
+      /Starting at \$/,
     );
   });
 
   it("wires customer-facing Get Started controls to the qualification route", () => {
-    const launch = readFileSync(
-      "components/products/LaunchSections.tsx",
-      "utf8",
-    );
-    const presence = readFileSync(
-      "components/products/PresenceSections.tsx",
-      "utf8",
-    );
     const homepage = readFileSync("components/marketing/FinalCta.tsx", "utf8");
     const header = readFileSync("components/layout/Header.tsx", "utf8");
+    const hero = readFileSync("components/marketing/Hero.tsx", "utf8");
 
-    assert.equal(launch.match(/GET_STARTED_LINKS\.launchPage\.href/g)?.length, 3);
-    assert.equal(
-      presence.match(/GET_STARTED_LINKS\.presencePage\.href/g)?.length,
-      2,
-    );
     assert.match(homepage, /GET_STARTED_LINKS\.direct\.href/);
     assert.match(homepage, /cta_get_started_click/);
     assert.match(header, /GET_STARTED_LINKS\.companyHeader|site\.getStartedHref/);
-    assert.doesNotMatch(launch, /href="#launch-get-started"/);
-    assert.doesNotMatch(launch, /Coming Soon/);
-    assert.doesNotMatch(presence, /Coming Soon/);
+    assert.match(hero, /GET_STARTED_LINKS\.companyHeader\.href/);
+    assert.doesNotMatch(hero, /\/products\/(launch|presence)/);
   });
 });

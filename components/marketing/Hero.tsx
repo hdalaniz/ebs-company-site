@@ -12,6 +12,7 @@ import { ButtonLink } from "@/components/marketing/ButtonLink";
 import { SpotlightNew } from "@/components/ui/spotlight-new";
 import { brand } from "@/config/brand";
 import { ctaCopy, getInsightUrl, site } from "@/config/site";
+import { GET_STARTED_LINKS } from "@/lib/attribution";
 import { useIsClient } from "@/lib/use-is-client";
 
 export function Hero() {
@@ -61,9 +62,9 @@ export function Hero() {
             Turn missed demand into booked revenue.
           </h1>
           <p className="mt-5 max-w-lg text-[1.0625rem] leading-7 text-ink/80 sm:text-lg sm:leading-8">
-            RiseCurrent helps home-service businesses find where leads are
-            leaking, fix the conversion gaps, and build a stronger system for
-            growth.
+            RiseCurrent Insight helps home-service businesses find website
+            opportunities that hold back bookings — then points to clear next
+            actions.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-3">
             <ButtonLink
@@ -74,12 +75,13 @@ export function Hero() {
               {ctaCopy.insight}
             </ButtonLink>
             <ButtonLink
-              href="/products/presence"
+              href={GET_STARTED_LINKS.companyHeader.href}
               variant="ghost"
               className="w-full sm:w-auto"
-              trackEvent="cta_presence_click"
+              trackEvent="cta_get_started_click"
+              trackContext={GET_STARTED_LINKS.companyHeader}
             >
-              {ctaCopy.presence}
+              {ctaCopy.getStarted}
             </ButtonLink>
           </div>
           <p className="mt-6 text-sm font-medium tracking-wide text-ink/70">

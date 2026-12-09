@@ -14,18 +14,25 @@ type RoutePresentation = {
   external?: boolean;
 };
 
+/**
+ * RecommendedRoute values (`launch` | `presence` | `consultation`) remain the
+ * commercial-lead contract. Public copy frames follow-up as personalized
+ * assistance — not links to retired product marketing pages or prices.
+ */
 const ROUTE_COPY: Record<RecommendedRoute, RoutePresentation> = {
   launch: {
-    label: "RiseCurrent Launch",
-    summary: "A conversion foundation is the recommended next step.",
-    href: "/products/launch",
-    cta: "Review Launch",
+    label: "Personalized follow-up",
+    summary:
+      "We'll review what you shared about website foundation needs and follow up with a recommended next step.",
+    href: "/",
+    cta: "Back to home",
   },
   presence: {
-    label: "RiseCurrent Presence",
-    summary: "Ongoing monitoring and improvement is the recommended next step.",
-    href: "/products/presence",
-    cta: "Review Presence",
+    label: "Personalized follow-up",
+    summary:
+      "We'll review what you shared about ongoing improvement needs and follow up with a recommended next step.",
+    href: "/",
+    cta: "Back to home",
   },
   consultation: {
     label: "Personal follow-up",
@@ -36,15 +43,7 @@ const ROUTE_COPY: Record<RecommendedRoute, RoutePresentation> = {
   },
 };
 
-function nextStepCopy(result: PublicGetStartedSuccess): string {
-  if (result.recommendedRoute === "consultation") {
-    return SAFE_NEXT_STEP;
-  }
-
-  if (result.publishedStartingPrice) {
-    return `Published starting price for ${ROUTE_COPY[result.recommendedRoute].label}: ${result.publishedStartingPrice}. That figure is informational only — it is not a custom quote, and submitting this form does not start payment or reserve time.`;
-  }
-
+function nextStepCopy(): string {
   return SAFE_NEXT_STEP;
 }
 
@@ -58,15 +57,11 @@ export function GetStartedSuccess({
   headingRef,
 }: GetStartedSuccessProps) {
   const route = ROUTE_COPY[result.recommendedRoute];
-  const nextStep = nextStepCopy(result);
-  const showHome = route.href !== "/";
-  const showInsight =
-    result.recommendedRoute === "consultation"
-      ? {
-          href: getInsightUrl("/analyze"),
-          cta: "Run free Insight",
-        }
-      : null;
+  const nextStep = nextStepCopy();
+  const showInsight = {
+    href: getInsightUrl("/analyze"),
+    cta: "Run free assessment",
+  };
 
   return (
     <section
@@ -100,11 +95,6 @@ export function GetStartedSuccess({
           {route.label}
         </p>
         <p className="mt-2 text-sm leading-6 text-ink/80">{route.summary}</p>
-        {result.publishedStartingPrice ? (
-          <p className="mt-3 text-sm font-medium text-ink">
-            {result.publishedStartingPrice}
-          </p>
-        ) : null}
       </div>
 
       <div className="mt-6">
@@ -119,23 +109,12 @@ export function GetStartedSuccess({
       </p>
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-        <ResultLink
-          href={route.href}
-          external={route.external}
-          variant="primary"
-        >
+        <ResultLink href={showInsight.href} external variant="primary">
+          {showInsight.cta}
+        </ResultLink>
+        <ResultLink href={route.href} variant="secondary">
           {route.cta}
         </ResultLink>
-        {showInsight ? (
-          <ResultLink href={showInsight.href} external variant="secondary">
-            {showInsight.cta}
-          </ResultLink>
-        ) : null}
-        {showHome ? (
-          <ResultLink href="/" variant="secondary">
-            Back to home
-          </ResultLink>
-        ) : null}
       </div>
     </section>
   );

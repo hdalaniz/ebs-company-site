@@ -39,9 +39,9 @@ export function FinalCta() {
               Start with a clearer next step.
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-on-dark/85 sm:text-lg sm:leading-8">
-              Run a free Insight assessment, launch a conversion foundation, or
-              keep improving with Presence — whichever matches where your
-              business is today.
+              Run a free RiseCurrent Insight assessment, or request a
+              consultation if you want personalized assistance reviewing what
+              you find.
             </p>
             <div className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-3">
               <ButtonLink

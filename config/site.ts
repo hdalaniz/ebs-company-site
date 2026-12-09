@@ -10,6 +10,11 @@ export const site = {
   signInHref: "/signin",
 } as const;
 
+/**
+ * Historical published price strings retained for commercial-lead mapping and
+ * tests. Do not surface these on active public marketing pages — Product
+ * Strategy V2 removes unvalidated public pricing.
+ */
 export const pricing = {
   insight: "Free",
   launch: "Starting at $3,500",
@@ -18,10 +23,12 @@ export const pricing = {
 } as const;
 
 export const ctaCopy = {
-  presence: "Explore Presence",
-  insight: "Run Free Insight",
+  insight: "Run Free Assessment",
+  getStarted: "Request Consultation",
+  /** @deprecated Launch is no longer a public product CTA. */
   launch: "Explore Launch",
-  getStarted: "Get Started",
+  /** @deprecated Presence is no longer a public product CTA. */
+  presence: "Explore Presence",
 } as const;
 
 /**

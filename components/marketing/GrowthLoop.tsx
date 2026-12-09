@@ -34,11 +34,12 @@ export function GrowthLoop() {
             id="how-it-works-heading"
             className="mt-3 max-w-xl text-2xl font-bold tracking-tight text-ink sm:text-3xl lg:text-[2.15rem]"
           >
-            Insight → Launch → Presence
+            Assess. Review. Act.
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-7 text-ink/75 sm:text-[1.05rem] sm:leading-8">
-            A clear path for home-service businesses: find the leak, build the
-            conversion foundation, then keep improving performance over time.
+            RiseCurrent Insight starts with a free website assessment, then helps
+            you understand priorities and decide whether to act on your own or
+            request personalized assistance.
           </p>
         </div>
 
@@ -94,11 +95,8 @@ export function GrowthLoop() {
                         href={step.href}
                         className="relative z-10 block rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal"
                         onClick={() => {
-                          if (step.key === "launch") {
-                            trackCta("cta_launch_click");
-                          }
-                          if (step.key === "presence") {
-                            trackCta("cta_presence_click");
+                          if (step.key === "assist") {
+                            trackCta("cta_get_started_click");
                           }
                         }}
                       >
@@ -114,11 +112,12 @@ export function GrowthLoop() {
 
         <div className="mt-14 rounded-2xl border border-border bg-white/70 px-5 py-6 sm:px-7 sm:py-7">
           <p className="text-xs font-semibold tracking-[0.18em] text-teal uppercase">
-            Long-term product system
+            How RiseCurrent learns
           </p>
           <p className="mt-2 text-sm leading-6 text-ink/75 sm:text-[0.95rem]">
-            Behind the current offer, RiseCurrent is built around a lasting
-            operating philosophy:
+            Future software capabilities are developed from real customer
+            problems and measurable value — not a predetermined public
+            portfolio.
           </p>
           <ol className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-2">
             {philosophyLoop.map((step, index) => (

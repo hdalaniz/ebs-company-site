@@ -21,7 +21,7 @@ function inputTag(html: string, id: string): string {
 }
 
 describe("Get Started form", () => {
-  it("preselects Launch and leaves the other offers changeable", () => {
+  it("preselects Launch interest without promoting unvalidated prices", () => {
     const html = renderToStaticMarkup(
       createElement(GetStartedExperience, {
         initialProduct: "launch",
@@ -51,8 +51,11 @@ describe("Get Started form", () => {
     assert.match(html, /Change offer/);
     assert.match(html, /No website/);
     assert.match(html, /You can continue without one/);
-    assert.match(html, /Starting at \$3,500/);
-    assert.match(html, /Starting at \$399\/month/);
+    assert.match(html, /Website foundation help/);
+    assert.match(html, /Ongoing improvement help/);
+    assert.doesNotMatch(html, /Starting at \$3,500/);
+    assert.doesNotMatch(html, /Starting at \$399\/month/);
+    assert.doesNotMatch(html, /Available now/);
     assert.doesNotMatch(html, /Coming Soon/);
     assert.doesNotMatch(html, /Elevate Business Systems/);
   });

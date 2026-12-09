@@ -1,13 +1,11 @@
 import Link from "next/link";
 import { BrandMark } from "@/components/brand/BrandMark";
-import { currentProducts } from "@/config/products";
+import { flagshipProduct } from "@/config/products";
 import { site } from "@/config/site";
+import { GET_STARTED_LINKS } from "@/lib/attribution";
 
 const footerLinkClass =
   "group/footer-link inline-flex items-center gap-1.5 text-sm text-on-dark-muted transition-colors hover:text-teal focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal";
-
-/** Footer products list is current commercial offer only. */
-const footerProducts = currentProducts;
 
 export function Footer() {
   return (
@@ -71,35 +69,22 @@ export function Footer() {
               into booked revenue.
             </p>
             <p className="mt-4 max-w-sm text-sm leading-6 text-on-dark-muted">
-              Helping home-service businesses find leaks, fix conversion gaps,
-              and build stronger systems for growth.
+              Helping home-service businesses find website opportunities and
+              take clearer next steps with RiseCurrent Insight.
             </p>
           </div>
 
           <div>
             <p className="text-xs font-semibold tracking-[0.18em] text-teal uppercase">
-              Products
+              Product
             </p>
             <ul className="mt-5 space-y-3.5">
-              {footerProducts.map((product) => (
-                <li key={product.key}>
-                  {product.external ? (
-                    <a
-                      href={product.href}
-                      className={footerLinkClass}
-                      rel="noopener noreferrer"
-                    >
-                      {product.name}
-                      <FooterArrow />
-                    </a>
-                  ) : (
-                    <Link href={product.href} className={footerLinkClass}>
-                      {product.name}
-                      <FooterArrow />
-                    </Link>
-                  )}
-                </li>
-              ))}
+              <li>
+                <Link href={flagshipProduct.href} className={footerLinkClass}>
+                  {flagshipProduct.name}
+                  <FooterArrow />
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -111,6 +96,15 @@ export function Footer() {
               <li>
                 <Link href="/about" className={footerLinkClass}>
                   About
+                  <FooterArrow />
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href={GET_STARTED_LINKS.companyHeader.href}
+                  className={footerLinkClass}
+                >
+                  Request consultation
                   <FooterArrow />
                 </Link>
               </li>

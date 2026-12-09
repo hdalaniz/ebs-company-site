@@ -2,6 +2,10 @@ import { getInsightUrl } from "@/config/site";
 
 export type ProductStatus = "available" | "coming-soon" | "future";
 
+/**
+ * Internal product identifiers used by historical pages, tests, analytics
+ * helpers, and data contracts. Public marketing promotes Insight only.
+ */
 export type ProductKey =
   | "insight"
   | "launch"
@@ -25,23 +29,33 @@ export type Product = {
   external?: boolean;
 };
 
-/** Current customer journey: Insight → Launch → Presence */
-export const currentProducts: Product[] = [
-  {
-    key: "insight",
-    name: "RiseCurrent Insight",
-    href: getInsightUrl("/analyze"),
-    external: true,
-    navDescription: "Find where revenue is leaking.",
-    cardHeadline: "Find the leak.",
-    cardDescription:
-      "Identify where leads are leaking and get a clear next action for your home-service business.",
-    cardSupporting: "Free diagnostic assessment",
-    status: "available",
-    statusLabel: "Available",
-    cta: "Run Free Insight",
-    pricing: "Free",
-  },
+/**
+ * Sole publicly promoted software product.
+ * Informational navigation opens the company landing; assessment CTAs use
+ * `getInsightUrl("/analyze")` at call sites.
+ */
+export const flagshipProduct: Product = {
+  key: "insight",
+  name: "RiseCurrent Insight",
+  href: "/products/insight",
+  navDescription: "Evidence-backed website growth assessments.",
+  cardHeadline: "Find where demand is leaking.",
+  cardDescription:
+    "Run a free website growth assessment for your home-service business and get actionable recommendations.",
+  cardSupporting: "Free assessment — no registration required",
+  status: "available",
+  statusLabel: "Available",
+  cta: "Explore Insight",
+};
+
+/** @deprecated Prefer flagshipProduct — kept so legacy imports keep compiling during simplification. */
+export const currentProducts: Product[] = [flagshipProduct];
+
+/**
+ * Internal product hypotheses — not linked from public navigation or
+ * promotional homepage sections. Retired public URLs redirect away.
+ */
+export const internalProductHypotheses: Product[] = [
   {
     key: "launch",
     name: "RiseCurrent Launch",
@@ -50,11 +64,9 @@ export const currentProducts: Product[] = [
     cardHeadline: "Build or improve the conversion foundation.",
     cardDescription:
       "A managed, conversion-focused website foundation designed to turn demand into booked work.",
-    cardSupporting: "Starting at $3,500",
-    status: "available",
-    statusLabel: "Available",
-    cta: "Explore Launch",
-    pricing: "Starting at $3,500",
+    status: "future",
+    statusLabel: "Internal hypothesis",
+    cta: "Discuss with RiseCurrent",
   },
   {
     key: "presence",
@@ -64,16 +76,10 @@ export const currentProducts: Product[] = [
     cardHeadline: "Monitor and improve performance over time.",
     cardDescription:
       "Continuously monitor and improve the systems that help turn demand into customers.",
-    cardSupporting: "Starting at $399/month",
-    status: "available",
-    statusLabel: "Available",
-    cta: "Explore Presence",
-    pricing: "Starting at $399/month",
+    status: "future",
+    statusLabel: "Internal hypothesis",
+    cta: "Discuss with RiseCurrent",
   },
-];
-
-/** Longer-term capabilities — clearly labeled, secondary to the current offer */
-export const futureProducts: Product[] = [
   {
     key: "growth",
     name: "RiseCurrent Growth",
@@ -82,9 +88,9 @@ export const futureProducts: Product[] = [
     cardHeadline: "Capture and convert more demand.",
     cardDescription:
       "Respond faster, follow up consistently, recover missed opportunities, and reactivate previous customers.",
-    status: "coming-soon",
-    statusLabel: "Coming Soon",
-    cta: "Preview Growth",
+    status: "future",
+    statusLabel: "Internal hypothesis",
+    cta: "Discuss with RiseCurrent",
   },
   {
     key: "revenue-intelligence",
@@ -94,9 +100,9 @@ export const futureProducts: Product[] = [
     cardHeadline: "Know what actually drives revenue.",
     cardDescription:
       "Connect leads, responses, bookings, jobs, and revenue so owners can understand what's working.",
-    status: "coming-soon",
-    statusLabel: "Coming Soon",
-    cta: "Preview Revenue Intelligence",
+    status: "future",
+    statusLabel: "Internal hypothesis",
+    cta: "Discuss with RiseCurrent",
   },
   {
     key: "assist",
@@ -107,39 +113,49 @@ export const futureProducts: Product[] = [
     cardDescription:
       "Use business signals and measured outcomes to recommend the highest-value next actions.",
     status: "future",
-    statusLabel: "Future Product",
-    cta: "Preview Assist",
+    statusLabel: "Internal hypothesis",
+    cta: "Discuss with RiseCurrent",
   },
 ];
 
-export const products: Product[] = [...currentProducts, ...futureProducts];
+/** @deprecated Prefer internalProductHypotheses — no longer promoted publicly. */
+export const futureProducts: Product[] = internalProductHypotheses;
 
+export const products: Product[] = [
+  flagshipProduct,
+  ...internalProductHypotheses,
+];
+
+/** Public how-it-works journey for the Insight assessment experience. */
 export const customerJourney = [
   {
-    key: "insight" as const,
-    name: "Insight",
+    key: "assess" as const,
+    name: "Assess",
     href: getInsightUrl("/analyze"),
     external: true,
-    action: "Find the leak",
-    support: "Diagnose where revenue is leaking and what to do next.",
+    action: "Run the free assessment",
+    support:
+      "Share a public website address so RiseCurrent can review publicly available pages.",
   },
   {
-    key: "launch" as const,
-    name: "Launch",
-    href: "/products/launch",
-    action: "Build the foundation",
-    support: "Establish a conversion-focused website foundation.",
+    key: "review" as const,
+    name: "Review",
+    href: "/products/insight",
+    action: "See evidence-backed findings",
+    support:
+      "Get prioritized opportunities and clear next actions for your home-service business.",
   },
   {
-    key: "presence" as const,
-    name: "Presence",
-    href: "/products/presence",
-    action: "Improve over time",
-    support: "Monitor and strengthen conversion performance continuously.",
+    key: "assist" as const,
+    name: "Act",
+    href: "/get-started?product=not-sure&source=direct_get_started",
+    action: "Take free steps or request help",
+    support:
+      "Use the recommendations yourself, or request personalized assistance from RiseCurrent.",
   },
 ] as const;
 
-/** Long-term product philosophy (secondary to the customer journey) */
+/** Long-term product philosophy (secondary; not a public portfolio). */
 export const philosophyLoop = [
   { key: "diagnose", name: "Diagnose", action: "Find the revenue leak" },
   { key: "capture", name: "Capture", action: "Catch demand reliably" },
@@ -148,7 +164,10 @@ export const philosophyLoop = [
   { key: "learn", name: "Learn", action: "Improve the next decision" },
 ] as const;
 
-/** @deprecated Prefer customerJourney for public IA; kept for future-product pages */
+/**
+ * @deprecated Prefer customerJourney for public IA. Kept for historical
+ * product-page components that remain in-repo but are not publicly linked.
+ */
 export const platformJourney = [
   {
     key: "presence",
@@ -174,4 +193,13 @@ export const platformJourney = [
     href: "/products/assist",
     action: "Recommend",
   },
+] as const;
+
+/** Retired public product paths — redirected in next.config.ts. */
+export const retiredProductPaths = [
+  "/products/launch",
+  "/products/presence",
+  "/products/growth",
+  "/products/revenue-intelligence",
+  "/products/assist",
 ] as const;

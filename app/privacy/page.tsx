@@ -37,11 +37,11 @@ export default function PrivacyPage() {
           without one.
         </p>
         <p className="mt-3">
-          RiseCurrent uses that information to follow up about Launch, Presence,
-          or a free Insight diagnostic. Submitting the form does not create an
-          account, reserve time, or start payment. The company site sends the
-          request to RiseCurrent&apos;s commercial lead service. It does not keep a
-          separate copy in a company-site database.
+          RiseCurrent uses that information to follow up about personalized
+          assistance or a free Insight assessment. Submitting the form does not
+          create an account, reserve time, or start payment. The company site
+          sends the request to RiseCurrent&apos;s commercial lead service. It
+          does not keep a separate copy in a company-site database.
         </p>
       </section>
 
@@ -89,16 +89,14 @@ export default function PrivacyPage() {
 
       <section>
         <h2 className="text-lg font-semibold tracking-tight text-ink">
-          Launch, Presence, and future products
+          Public products and future work
         </h2>
         <p className="mt-3">
-          RiseCurrent Launch and Presence are available through the
-          company site as managed services. This site does not create customer
-          accounts for them. Qualification details submitted on Get Started are
-          described above. Features labeled Coming Soon, Future, or Product
-          Vision — including RiseCurrent Growth, Revenue Intelligence, and
-          Assist — are not live customer products on this site today and do not
-          collect account data here.
+          RiseCurrent Insight is the publicly promoted software product on this
+          site. Personalized assistance may be offered as a service
+          relationship. Earlier product concepts remain internal hypotheses and
+          are not promoted as available customer products here. This site does
+          not create customer accounts for speculative products.
         </p>
       </section>
 

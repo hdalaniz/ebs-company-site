@@ -1,4 +1,3 @@
-import { pricing } from "@/config/site";
 import type { ProductQueryValue } from "@/lib/get-started/links";
 
 export const TRADES = [
@@ -30,21 +29,29 @@ export const WEBSITE_SITUATIONS = [
   },
 ] as const;
 
+/**
+ * Offer-step choices keep historical productInterest values (`launch`,
+ * `presence`, `not-sure`) for the commercial-lead data contract. Public labels
+ * describe assistance topics — not named software products with prices.
+ */
 export const PRODUCT_INTERESTS = [
   {
     value: "launch",
-    label: "RiseCurrent Launch",
-    detail: `${pricing.launch}. Available now.`,
+    label: "Website foundation help",
+    detail:
+      "Discuss building or improving a conversion-focused website foundation.",
   },
   {
     value: "presence",
-    label: "RiseCurrent Presence",
-    detail: `${pricing.presence}. Available now.`,
+    label: "Ongoing improvement help",
+    detail:
+      "Discuss continuous monitoring and conversion improvements over time.",
   },
   {
     value: "not-sure",
     label: "Not sure",
-    detail: "We'll recommend a starting point. Insight stays free.",
+    detail:
+      "We'll recommend a starting point. RiseCurrent Insight stays free to run.",
   },
 ] as const;
 

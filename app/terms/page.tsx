@@ -19,12 +19,12 @@ export default function TermsPage() {
           The company website
         </h2>
         <p className="mt-3">
-          This site provides information about RiseCurrent products and how to get
+          This site provides information about RiseCurrent Insight and how to get
           started. Content is for general information. It does not create a
           customer account, a paid subscription, or a professional services
           engagement by itself. Submitting Get Started is a request for
-          follow-up. It does not purchase Launch or Presence, open a
-          subscription, reserve time, or create a services agreement.
+          follow-up. It does not purchase software, open a subscription, reserve
+          time, or create a services agreement.
         </p>
       </section>
 
@@ -33,12 +33,12 @@ export default function TermsPage() {
           Product availability
         </h2>
         <p className="mt-3">
-          Product status labels on this site are intentional. RiseCurrent Insight
-          is available now as a diagnostic experience for businesses that
-          already have a website. RiseCurrent Launch and Presence are
-          available as managed services. RiseCurrent Growth, Revenue
-          Intelligence, and Assist are Coming Soon or Future products and are
-          not usable customer products on this site today.
+          RiseCurrent Insight is available now as a free diagnostic experience
+          for businesses that already have a public website. Personalized
+          assistance may be offered as a service relationship after a request
+          for follow-up. Earlier product concepts that are not promoted on this
+          site remain internal hypotheses and are not usable customer products
+          here.
         </p>
       </section>
 
