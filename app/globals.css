@@ -313,19 +313,103 @@ body {
     );
 }
 
-/* Homepage Hero only — light glass panel over the mountain photo. */
+/*
+  Homepage Hero only — authentic glass over landscape.
+  Shared .photo-scrim-hero is intentionally unused on this hero.
+*/
+.homepage-hero-photo-scrim {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background:
+    /* Minimal far-left lift — glass + inner tint handle readability. */
+    linear-gradient(
+      100deg,
+      color-mix(in srgb, var(--brand-warm) 22%, transparent) 0%,
+      transparent 36%
+    ),
+    /* Bottom page blend only. */
+    linear-gradient(
+      to top,
+      var(--brand-warm) 0%,
+      color-mix(in srgb, var(--brand-warm) 35%, transparent) 10%,
+      transparent 28%
+    );
+}
+
+/* Soften shared bottom fade on this hero so photo stays visible mid-panel. */
+.homepage-hero .photo-fade-bottom {
+  height: 4rem;
+  opacity: 0.55;
+}
+
+.homepage-hero .photo-accent-glow {
+  opacity: 0.45;
+}
+
+@media (max-width: 767px) {
+  .homepage-hero-photo-scrim {
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      color-mix(in srgb, var(--brand-warm) 20%, transparent) 32%,
+      color-mix(in srgb, var(--brand-warm) 68%, transparent) 58%,
+      var(--brand-warm) 74%
+    );
+  }
+
+  .homepage-hero .photo-fade-bottom {
+    opacity: 0.35;
+  }
+}
+
 .hero-glass-panel {
+  position: relative;
+  isolation: isolate;
   width: fit-content;
   max-width: 100%;
   border-radius: 1.25rem;
-  border: 1px solid rgba(255, 255, 255, 0.48);
-  background: rgba(255, 255, 255, 0.1);
+  border-style: solid;
+  border-width: 1px;
+  border-top-color: rgba(255, 255, 255, 0.78);
+  border-left-color: rgba(255, 255, 255, 0.62);
+  border-right-color: rgba(255, 255, 255, 0.3);
+  border-bottom-color: rgba(255, 255, 255, 0.24);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.1) 42%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
   padding: 1.25rem;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    0 18px 40px -28px rgba(14, 36, 56, 0.18);
-  -webkit-backdrop-filter: blur(5px);
-  backdrop-filter: blur(5px);
+    inset 1px 0 0 rgba(255, 255, 255, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 26px 60px -32px rgba(14, 36, 56, 0.34);
+  -webkit-backdrop-filter: blur(12px) saturate(1.22);
+  backdrop-filter: blur(12px) saturate(1.22);
+}
+
+/* Inner tint — enough for AA on photo, light enough that glass still refracts. */
+.hero-glass-panel::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  /* Stronger tinted wash behind type only — keeps outer glass readable on photo. */
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.58) 0%,
+    color-mix(in srgb, var(--brand-warm) 62%, transparent) 46%,
+    color-mix(in srgb, var(--brand-warm) 54%, transparent) 100%
+  );
+}
+
+.hero-glass-panel > * {
+  position: relative;
+  z-index: 1;
 }
 
 @media (min-width: 640px) {
@@ -342,26 +426,26 @@ body {
 }
 
 @supports not (
-  (backdrop-filter: blur(5px)) or (-webkit-backdrop-filter: blur(5px))
+  (backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))
 ) {
   .hero-glass-panel {
-    /* Readable fallback when blur is unavailable — still translucent. */
     background: color-mix(in srgb, var(--brand-warm) 82%, white);
+  }
+
+  .hero-glass-panel::before {
+    background: color-mix(in srgb, var(--brand-warm) 45%, transparent);
   }
 }
 
-/* Homepage Hero only — light left wash; kept modest so mountain shows through glass. */
+/* Homepage Hero only — residual wash kept very light so landscape refracts in glass. */
 .hero-readability-wash {
   pointer-events: none;
   position: absolute;
   inset: 0;
   background: linear-gradient(
     105deg,
-    var(--brand-warm) 0%,
-    color-mix(in srgb, var(--brand-warm) 92%, transparent) 32%,
-    color-mix(in srgb, var(--brand-warm) 78%, transparent) 50%,
-    color-mix(in srgb, var(--brand-warm) 36%, transparent) 66%,
-    transparent 82%
+    color-mix(in srgb, var(--brand-warm) 18%, transparent) 0%,
+    transparent 40%
   );
 }
 
@@ -369,10 +453,10 @@ body {
   .hero-readability-wash {
     background: linear-gradient(
       to bottom,
-      color-mix(in srgb, var(--brand-warm) 12%, transparent) 0%,
-      color-mix(in srgb, var(--brand-warm) 48%, transparent) 16%,
-      color-mix(in srgb, var(--brand-warm) 86%, transparent) 38%,
-      var(--brand-warm) 56%
+      transparent 0%,
+      color-mix(in srgb, var(--brand-warm) 18%, transparent) 30%,
+      color-mix(in srgb, var(--brand-warm) 50%, transparent) 58%,
+      color-mix(in srgb, var(--brand-warm) 82%, transparent) 78%
     );
   }
 }

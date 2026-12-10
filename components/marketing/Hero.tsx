@@ -35,7 +35,7 @@ export function Hero() {
   return (
     <section
       ref={sectionRef}
-      className="relative isolate overflow-hidden lg:min-h-[36rem]"
+      className="homepage-hero relative isolate overflow-hidden lg:min-h-[36rem]"
     >
       <motion.div
         className="absolute inset-0"
@@ -45,11 +45,14 @@ export function Hero() {
           src={brand.assets.heroLandscape}
           alt={brand.photography.heroLandscapeAlt}
           priority
-          objectPosition="object-[center_35%]"
+          /* Bring light granite/sky under the glass so blur has real detail. */
+          objectPosition="object-[78%_30%]"
+          showHeroScrim={false}
         />
       </motion.div>
 
-      {/* Homepage-only readability wash — keeps mountain photo visible. */}
+      {/* Homepage-only light photo treatment — shared .photo-scrim-hero unused here. */}
+      <div aria-hidden="true" className="homepage-hero-photo-scrim z-[1]" />
       <div aria-hidden="true" className="hero-readability-wash z-[1]" />
 
       <div className="pointer-events-none absolute inset-0 z-[1] hidden md:block">
@@ -67,7 +70,7 @@ export function Hero() {
               booked revenue.
             </span>
           </h1>
-          <p className="mt-5 max-w-lg text-[1.0625rem] leading-7 text-ink/80 sm:text-lg sm:leading-8">
+          <p className="mt-5 max-w-lg text-[1.0625rem] leading-7 text-ink sm:text-lg sm:leading-8">
             Discover where your website could be losing customers and know what
             to improve first.
           </p>
@@ -89,7 +92,7 @@ export function Hero() {
               {ctaCopy.getStarted}
             </ButtonLink>
           </div>
-          <p className="mt-4 text-sm leading-6 text-ink/75">
+          <p className="mt-4 text-sm leading-6 text-ink">
             Free assessment · No account required.
           </p>
         </div>

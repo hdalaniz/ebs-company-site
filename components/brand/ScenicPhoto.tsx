@@ -9,6 +9,11 @@ type ScenicPhotoProps = {
   className?: string;
   /** Overlay treatment for different homepage placements. */
   variant?: "hero" | "band" | "cta";
+  /**
+   * When false with variant="hero", skips the shared photo-scrim-hero.
+   * Defaults to true so other pages are unchanged.
+   */
+  showHeroScrim?: boolean;
 };
 
 export function ScenicPhoto({
@@ -18,6 +23,7 @@ export function ScenicPhoto({
   objectPosition = "object-center",
   className,
   variant = "hero",
+  showHeroScrim = true,
 }: ScenicPhotoProps) {
   return (
     <div className={cn("absolute inset-0", className)}>
@@ -31,7 +37,9 @@ export function ScenicPhoto({
       />
       {variant === "hero" ? (
         <>
-          <div className="photo-scrim-hero" aria-hidden="true" />
+          {showHeroScrim ? (
+            <div className="photo-scrim-hero" aria-hidden="true" />
+          ) : null}
           <div className="photo-accent-glow" aria-hidden="true" />
           <div className="photo-fade-bottom" aria-hidden="true" />
         </>
