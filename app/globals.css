@@ -550,6 +550,58 @@ body {
     );
 }
 
+/*
+  Homepage FinalCta only: directional navy → clear (warm right sun stays visible)
+  + feathered center darken for AA on white/teal type (not a solid content card)
+  + bottom fade into footer (--brand-navy-deep / bg-navy-deep).
+*/
+.final-cta-scrim {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(
+      to top,
+      var(--brand-navy-deep) 0%,
+      color-mix(in srgb, var(--brand-navy-deep) 82%, transparent) 12%,
+      color-mix(in srgb, var(--brand-navy-deep) 40%, transparent) 28%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse 92% 82% at 50% 40%,
+      color-mix(in srgb, var(--brand-navy-deep) 90%, transparent) 0%,
+      color-mix(in srgb, var(--brand-navy-deep) 72%, transparent) 32%,
+      color-mix(in srgb, var(--brand-navy-deep) 36%, transparent) 56%,
+      transparent 74%
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--brand-navy-deep) 84%, transparent) 0%,
+      color-mix(in srgb, var(--brand-navy-deep) 62%, transparent) 34%,
+      color-mix(in srgb, var(--brand-navy-deep) 32%, transparent) 62%,
+      color-mix(in srgb, var(--brand-navy-deep) 10%, transparent) 100%
+    );
+}
+
+/*
+  Dark transparent glass secondary — homepage FinalCta.
+  Navy-tinted fill (not white frost) so white label stays AA over bright photo.
+*/
+.final-cta-glass-btn {
+  background: color-mix(in srgb, var(--brand-navy-deep) 52%, transparent);
+  -webkit-backdrop-filter: blur(6px) saturate(1.05);
+  backdrop-filter: blur(6px) saturate(1.05);
+}
+
+@supports not (
+  (backdrop-filter: blur(6px)) or (-webkit-backdrop-filter: blur(6px))
+) {
+  .final-cta-glass-btn {
+    background: color-mix(in srgb, var(--brand-navy-deep) 78%, transparent);
+  }
+}
+
 .section-sky {
   background: color-mix(in srgb, var(--brand-sky) 72%, var(--brand-warm));
 }

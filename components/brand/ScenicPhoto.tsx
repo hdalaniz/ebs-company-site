@@ -14,6 +14,11 @@ type ScenicPhotoProps = {
    * Defaults to true so other pages are unchanged.
    */
   showHeroScrim?: boolean;
+  /**
+   * When false with variant="cta", skips the shared photo-scrim-cta so the
+   * caller can supply a custom overlay (homepage FinalCta). Defaults to true.
+   */
+  showCtaScrim?: boolean;
 };
 
 export function ScenicPhoto({
@@ -24,6 +29,7 @@ export function ScenicPhoto({
   className,
   variant = "hero",
   showHeroScrim = true,
+  showCtaScrim = true,
 }: ScenicPhotoProps) {
   return (
     <div className={cn("absolute inset-0", className)}>
@@ -50,7 +56,7 @@ export function ScenicPhoto({
           <div className="photo-fade-edges" aria-hidden="true" />
         </>
       ) : null}
-      {variant === "cta" ? (
+      {variant === "cta" && showCtaScrim ? (
         <div className="photo-scrim-cta" aria-hidden="true" />
       ) : null}
     </div>
