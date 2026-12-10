@@ -11,7 +11,8 @@ import { ctaCopy, getInsightUrl } from "@/config/site";
  * data (phone + form + review findings; prioritizedAction
  * "Make calling your business effortless"). Labeled illustrative only —
  * not a live customer record. Insight does not compute numeric scores;
- * the ring shows opportunities found vs FindingCategory areas reviewed.
+ * the decorative ring frames the opportunity count; areas reviewed are listed
+ * in text beside it (not implied as a score fraction).
  *
  * temporary product preview until the Insight application design is finalized
  */
@@ -123,11 +124,11 @@ export function ProductPlatform() {
 
           <div
             role="img"
-            aria-label="Illustrative Growth Assessment preview. Not a live customer result."
+            aria-label={`Illustrative Growth Assessment preview. ${ILLUSTRATIVE_ASSESSMENT.opportunitiesFound} opportunities found across ${ILLUSTRATIVE_ASSESSMENT.areasReviewed} areas reviewed. Not a live customer result.`}
             className="glass-panel relative z-10 w-full max-w-xl px-4 py-4 pointer-events-none select-none sm:px-5 sm:py-5 lg:max-w-none"
           >
-            <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
-              <div className="flex min-w-0 flex-1 items-center gap-2.5">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-x-3">
+              <div className="flex min-w-0 items-center gap-2.5">
                 <BrandMark className="size-8" />
                 <div className="min-w-0">
                   <p className="text-[0.65rem] font-semibold tracking-[0.16em] text-ink uppercase">
@@ -138,7 +139,7 @@ export function ProductPlatform() {
                   </p>
                 </div>
               </div>
-              <p className="inline-flex rounded-full border border-navy/15 bg-white px-2.5 py-1 text-[0.62rem] leading-4 font-semibold tracking-[0.1em] text-ink uppercase">
+              <p className="inline-flex w-fit rounded-full border border-navy/15 bg-white px-2.5 py-1 text-[0.62rem] leading-4 font-semibold tracking-[0.1em] text-ink uppercase sm:shrink-0">
                 Illustrative assessment
               </p>
             </div>
@@ -146,7 +147,6 @@ export function ProductPlatform() {
             <div className="mt-4 flex items-center gap-4 sm:gap-5">
               <OpportunityRing
                 opportunities={ILLUSTRATIVE_ASSESSMENT.opportunitiesFound}
-                areas={ILLUSTRATIVE_ASSESSMENT.areasReviewed}
               />
               <div className="min-w-0">
                 <p className="text-base font-semibold tracking-tight text-ink sm:text-lg">
@@ -189,9 +189,9 @@ export function ProductPlatform() {
               ))}
             </ul>
 
-            <div className="mt-4 flex items-center gap-3 rounded-xl border border-teal/30 bg-white/55 px-3.5 py-3 sm:px-4">
+            <div className="mt-4 flex items-start gap-3 rounded-xl border border-teal/30 bg-white/55 px-3.5 py-3 sm:px-4">
               <span
-                className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-teal"
+                className="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-teal"
                 aria-hidden="true"
               >
                 <SparkleGlyph />
@@ -203,13 +203,10 @@ export function ProductPlatform() {
                 <p className="mt-1 text-sm font-semibold leading-5 text-ink">
                   {ILLUSTRATIVE_ASSESSMENT.recommended.title}
                 </p>
+                <p className="mt-1 text-xs leading-5 text-ink">
+                  {ILLUSTRATIVE_ASSESSMENT.recommended.action}
+                </p>
               </div>
-              <span
-                className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-teal/30 bg-white/70 text-teal-deep"
-                aria-hidden="true"
-              >
-                <CtaArrow />
-              </span>
             </div>
           </div>
         </div>
@@ -218,19 +215,10 @@ export function ProductPlatform() {
   );
 }
 
-function OpportunityRing({
-  opportunities,
-  areas,
-}: {
-  opportunities: number;
-  areas: number;
-}) {
+function OpportunityRing({ opportunities }: { opportunities: number }) {
   const size = 108;
   const stroke = 8;
   const radius = (size - stroke) / 2;
-  const circumference = 2 * Math.PI * radius;
-  const progress = Math.min(1, opportunities / areas);
-  const dash = circumference * progress;
 
   return (
     <svg
@@ -240,44 +228,24 @@ function OpportunityRing({
       className="size-[5.5rem] shrink-0 sm:size-[6.75rem]"
       aria-hidden="true"
     >
+      {/* Full decorative ring — not a score or 3/5 progress arc. */}
       <circle
         cx={size / 2}
         cy={size / 2}
         r={radius}
         fill="rgba(255,255,255,0.42)"
-        stroke="rgba(20,48,73,0.1)"
+        stroke="color-mix(in srgb, var(--brand-teal) 55%, rgba(20, 48, 73, 0.12))"
         strokeWidth={stroke}
-      />
-      <circle
-        cx={size / 2}
-        cy={size / 2}
-        r={radius}
-        fill="none"
-        stroke="var(--brand-teal)"
-        strokeWidth={stroke}
-        strokeLinecap="round"
-        strokeDasharray={`${dash} ${circumference - dash}`}
-        transform={`rotate(-90 ${size / 2} ${size / 2})`}
       />
       <text
         x="50%"
-        y="46%"
+        y="50%"
         dominantBaseline="central"
         textAnchor="middle"
         fill="var(--brand-navy)"
-        style={{ fontSize: "2rem", fontWeight: 800 }}
+        style={{ fontSize: "2.15rem", fontWeight: 800 }}
       >
         {opportunities}
-      </text>
-      <text
-        x="50%"
-        y="66%"
-        dominantBaseline="central"
-        textAnchor="middle"
-        fill="var(--brand-slate)"
-        style={{ fontSize: "0.72rem", fontWeight: 600 }}
-      >
-        {`/ ${areas} areas`}
       </text>
     </svg>
   );
