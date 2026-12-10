@@ -20,14 +20,15 @@ export function FinalCta() {
   return (
     <section
       aria-labelledby="final-cta-heading"
-      className="final-cta relative isolate overflow-hidden"
+      className="final-cta relative overflow-hidden"
     >
-      <div className="absolute inset-0">
+      <div className="absolute inset-0 z-0">
         <ScenicPhoto
           src={brand.assets.closingCtaSunrise}
           alt={brand.photography.closingCtaSunriseAlt}
           variant="cta"
           showCtaScrim={false}
+          priority
           /*
             Desktop: center keeps dark left / sunrise right.
             Mobile: keep the sun in-frame on the right while leaving darker
@@ -37,7 +38,7 @@ export function FinalCta() {
         />
       </div>
 
-      {/* Homepage-only light scrim — sunrise stays clear on the right. */}
+      {/* Light readability + footer blend only — must not haze the panorama. */}
       <div className="final-cta-scrim" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto w-full max-w-[58rem] px-5 py-10 text-center sm:px-8 sm:py-12 lg:py-14">
