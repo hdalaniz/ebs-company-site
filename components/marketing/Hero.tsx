@@ -59,7 +59,7 @@ export function Hero() {
       </div>
 
       <div className="relative z-10 mx-auto flex w-full max-w-7xl items-center px-5 pt-24 pb-14 sm:px-8 sm:pt-28 sm:pb-16 lg:min-h-[36rem] lg:pt-16 lg:pb-20">
-        <div className="hero-glass-panel motion-safe:animate-fade-up">
+        <div className="glass-panel hero-glass-panel motion-safe:animate-fade-up">
           <p className="max-w-[18rem] text-[0.6875rem] leading-4 font-semibold tracking-[0.14em] text-ink uppercase sm:max-w-none sm:text-xs sm:leading-none sm:tracking-[0.16em]">
             Built for home-service businesses
           </p>

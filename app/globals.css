@@ -72,6 +72,33 @@
   --shadow-cta: 0 10px 22px -12px rgba(20, 48, 73, 0.28);
   --shadow-brand-mark: 0 8px 18px -10px rgba(20, 48, 73, 0.32);
 
+  /*
+    Approved clear glass surface (RC-P2-006A homepage hero).
+    Use .glass-panel for the surface; pair with a lighter feathered
+    background behind content — never per-text frost patches.
+  */
+  --glass-radius: 1.5rem;
+  --glass-border-top: rgba(255, 255, 255, 0.78);
+  --glass-border-left: rgba(255, 255, 255, 0.62);
+  --glass-border-right: rgba(255, 255, 255, 0.26);
+  --glass-border-bottom: rgba(255, 255, 255, 0.2);
+  --glass-fill: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.045) 42%,
+    rgba(14, 36, 56, 0.045) 100%
+  );
+  --glass-fill-fallback: color-mix(in srgb, var(--brand-warm) 72%, white);
+  --glass-inset-highlight: inset 1px 0 0 rgba(255, 255, 255, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.58);
+  --glass-shadow-outer: 0 22px 50px -30px rgba(14, 36, 56, 0.32);
+  --glass-backdrop: blur(7px) saturate(1.06);
+  --glass-accent-text: color-mix(
+    in srgb,
+    var(--brand-teal-deep) 48%,
+    var(--brand-navy-deep)
+  );
+
   /* Legacy dark-system shadows, kept for explicit dark treatments. */
   --shadow-card-dark: 0 24px 80px -32px rgba(0, 0, 0, 0.85);
   --shadow-cta-dark:
@@ -256,7 +283,7 @@ body {
 }
 
 /* Keep primary CTA fully opaque over clear glass (no wash-through). */
-.hero-glass-panel .hero-cta {
+.glass-panel .hero-cta {
   isolation: isolate;
   opacity: 1;
 }
@@ -410,38 +437,43 @@ body {
 }
 
 /*
-  One continuous clear glass sheet — readability from left photo lift, not frost.
+  Reusable approved clear glass surface.
+  See docs/design-glass-panel.md. Do not add per-text frost patches.
 */
-.hero-glass-panel {
+.glass-panel {
   position: relative;
   isolation: isolate;
-  width: fit-content;
-  max-width: 100%;
-  border-radius: 1.5rem; /* 24px */
+  border-radius: var(--glass-radius); /* 24px */
   border-style: solid;
   border-width: 1px;
-  border-top-color: rgba(255, 255, 255, 0.78);
-  border-left-color: rgba(255, 255, 255, 0.62);
-  border-right-color: rgba(255, 255, 255, 0.26);
-  border-bottom-color: rgba(255, 255, 255, 0.2);
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.1) 0%,
-    rgba(255, 255, 255, 0.045) 42%,
-    rgba(14, 36, 56, 0.045) 100%
-  );
+  border-top-color: var(--glass-border-top);
+  border-left-color: var(--glass-border-left);
+  border-right-color: var(--glass-border-right);
+  border-bottom-color: var(--glass-border-bottom);
+  background: var(--glass-fill);
+  box-shadow: var(--glass-inset-highlight), var(--glass-shadow-outer);
+  -webkit-backdrop-filter: var(--glass-backdrop);
+  backdrop-filter: var(--glass-backdrop);
+}
+
+@supports not (
+  (backdrop-filter: blur(7px)) or (-webkit-backdrop-filter: blur(7px))
+) {
+  .glass-panel {
+    background: var(--glass-fill-fallback);
+  }
+}
+
+/* Homepage hero layout on top of .glass-panel (surface unchanged). */
+.hero-glass-panel {
+  width: fit-content;
+  max-width: 100%;
   padding: 1.25rem;
-  box-shadow:
-    inset 1px 0 0 rgba(255, 255, 255, 0.48),
-    inset 0 1px 0 rgba(255, 255, 255, 0.58),
-    0 22px 50px -30px rgba(14, 36, 56, 0.32);
-  -webkit-backdrop-filter: blur(7px) saturate(1.06);
-  backdrop-filter: blur(7px) saturate(1.06);
 }
 
 /* Brand teal deepened with navy for AA on photo midtones (palette only). */
 .hero-glass-teal {
-  color: color-mix(in srgb, var(--brand-teal-deep) 48%, var(--brand-navy-deep));
+  color: var(--glass-accent-text);
 }
 
 @media (min-width: 640px) {
@@ -453,14 +485,6 @@ body {
 @media (min-width: 1024px) {
   .hero-glass-panel {
     padding: 2rem 2rem 1.75rem;
-  }
-}
-
-@supports not (
-  (backdrop-filter: blur(7px)) or (-webkit-backdrop-filter: blur(7px))
-) {
-  .hero-glass-panel {
-    background: color-mix(in srgb, var(--brand-warm) 72%, white);
   }
 }
 
