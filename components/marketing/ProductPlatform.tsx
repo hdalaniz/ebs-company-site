@@ -70,9 +70,9 @@ export function ProductPlatform() {
     <section
       id="products"
       aria-labelledby="products-heading"
-      className="relative mx-auto w-full max-w-7xl scroll-mt-24 overflow-hidden px-5 py-14 sm:px-8 sm:py-16 lg:py-20"
+      className="relative mx-auto w-full max-w-7xl scroll-mt-24 overflow-hidden px-5 py-10 sm:px-8 sm:py-16 lg:py-16"
     >
-      <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)] lg:gap-6 xl:gap-7">
+      <div className="grid items-center gap-6 sm:gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)] lg:gap-6 xl:gap-7">
         <div className="relative z-10 max-w-xl lg:max-w-none">
           <p className="text-[0.6875rem] font-semibold tracking-[0.14em] text-ink uppercase sm:text-xs sm:tracking-[0.16em]">
             RiseCurrent Insight
@@ -91,10 +91,10 @@ export function ProductPlatform() {
             </span>
           </h2>
           <p className="mt-5 max-w-lg text-[1.0625rem] leading-7 text-ink sm:text-lg sm:leading-8">
-            Discover potential barriers to customer inquiries and know what to
-            improve first.
+            Get prioritized website findings and practical recommendations
+            through a free homepage assessment.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-3">
+          <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-3">
             <ButtonLink
               href={getInsightUrl("/analyze")}
               trackEvent="cta_insight_click"
@@ -110,7 +110,7 @@ export function ProductPlatform() {
               Learn how Insight works
             </Link>
           </div>
-          <p className="mt-4 text-sm leading-6 text-ink">
+          <p className="mt-3.5 text-sm leading-6 text-ink sm:mt-4">
             Free assessment · No account required.
           </p>
         </div>
@@ -125,11 +125,11 @@ export function ProductPlatform() {
           <div
             role="img"
             aria-label={`Illustrative Growth Assessment preview. ${ILLUSTRATIVE_ASSESSMENT.opportunitiesFound} opportunities found across ${ILLUSTRATIVE_ASSESSMENT.areasReviewed} areas reviewed. Not a live customer result.`}
-            className="glass-panel relative z-10 w-full max-w-xl px-4 py-4 pointer-events-none select-none sm:px-5 sm:py-5 lg:max-w-none"
+            className="glass-panel relative z-10 w-full max-w-xl px-3.5 py-3 pointer-events-none select-none sm:px-5 sm:py-5 lg:max-w-none"
           >
             <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-x-3">
               <div className="flex min-w-0 items-center gap-2.5">
-                <BrandMark className="size-8" />
+                <BrandMark className="size-8" decorative />
                 <div className="min-w-0">
                   <p className="text-[0.65rem] font-semibold tracking-[0.16em] text-ink uppercase">
                     {brand.productName}
@@ -144,7 +144,7 @@ export function ProductPlatform() {
               </p>
             </div>
 
-            <div className="mt-4 flex items-center gap-4 sm:gap-5">
+            <div className="mt-3 flex items-center gap-3.5 sm:mt-4 sm:gap-5">
               <OpportunityRing
                 opportunities={ILLUSTRATIVE_ASSESSMENT.opportunitiesFound}
               />
@@ -152,19 +152,19 @@ export function ProductPlatform() {
                 <p className="text-base font-semibold tracking-tight text-ink sm:text-lg">
                   Opportunities found
                 </p>
-                <p className="mt-1 text-sm leading-6 text-ink">
+                <p className="mt-0.5 text-sm leading-6 text-ink sm:mt-1">
                   across {ILLUSTRATIVE_ASSESSMENT.areasReviewed} areas reviewed
                 </p>
               </div>
             </div>
 
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-3 space-y-2 sm:mt-4 sm:space-y-2.5">
               {ILLUSTRATIVE_ASSESSMENT.categories.map((category) => (
                 <li
                   key={category.key}
-                  className="flex items-center gap-3 rounded-xl px-1 py-0.5"
+                  className="flex items-center gap-2.5 rounded-xl px-1 py-0.5 sm:gap-3"
                 >
-                  <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl border border-navy/10 bg-white/50 text-teal">
+                  <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-xl border border-navy/10 bg-white/50 text-teal sm:size-9">
                     <CategoryGlyph type={category.icon} />
                   </span>
                   <p className="min-w-0 flex-1 text-sm font-semibold text-ink">
@@ -189,7 +189,7 @@ export function ProductPlatform() {
               ))}
             </ul>
 
-            <div className="mt-4 flex items-start gap-3 rounded-xl border border-teal/30 bg-white/55 px-3.5 py-3 sm:px-4">
+            <div className="mt-3 flex items-start gap-3 rounded-xl border border-teal/30 bg-white/55 px-3 py-2.5 sm:mt-4 sm:px-4 sm:py-3">
               <span
                 className="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-teal"
                 aria-hidden="true"
@@ -225,7 +225,7 @@ function OpportunityRing({ opportunities }: { opportunities: number }) {
       width={size}
       height={size}
       viewBox={`0 0 ${size} ${size}`}
-      className="size-[5.5rem] shrink-0 sm:size-[6.75rem]"
+      className="size-[4.5rem] shrink-0 sm:size-[6.75rem]"
       aria-hidden="true"
     >
       {/* Full decorative ring — not a score or 3/5 progress arc. */}

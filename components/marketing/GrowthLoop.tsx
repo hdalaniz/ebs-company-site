@@ -74,7 +74,7 @@ export function GrowthLoop() {
         className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-warm/70 to-transparent"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-10 sm:px-8 sm:py-14 lg:py-20">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-8 sm:px-8 sm:py-14 lg:py-16">
         <div className="mx-auto max-w-2xl text-center">
           <div className="flex items-center justify-center gap-3">
             <span
@@ -95,7 +95,7 @@ export function GrowthLoop() {
           >
             Assess. Review. Act.
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-base leading-7 text-ink sm:mt-4 sm:text-lg sm:leading-8">
+          <p className="mx-auto mt-2.5 max-w-xl text-base leading-7 text-ink sm:mt-4 sm:text-lg sm:leading-8">
             Three simple steps toward a better-performing website.
           </p>
         </div>
@@ -104,11 +104,11 @@ export function GrowthLoop() {
           Desktop (lg+): 4-row subgrid so illustration / pill / heading / description
           share identical y positions across equal-height cards. Mobile stays stacked flex.
         */}
-        <div className="howitworks-grid relative mt-8 grid grid-cols-1 gap-4 sm:mt-12 sm:gap-6 lg:mt-14 lg:grid-cols-3 lg:grid-rows-[auto_auto_auto_auto] lg:gap-5 xl:gap-6">
+        <div className="howitworks-grid relative mt-6 grid grid-cols-1 gap-3 sm:mt-12 sm:gap-6 lg:mt-14 lg:grid-cols-3 lg:grid-rows-[auto_auto_auto_auto] lg:gap-5 xl:gap-6">
           {STEPS.map((step, index) => (
             <article
               key={step.key}
-              className="glass-panel relative z-10 flex h-full min-h-0 flex-col px-3.5 py-3.5 sm:px-5 sm:py-5 lg:row-span-4 lg:grid lg:grid-rows-subgrid lg:gap-y-3"
+              className="glass-panel relative z-10 flex h-full min-h-0 flex-col px-2.5 py-2.5 sm:px-5 sm:py-5 lg:row-span-4 lg:grid lg:grid-rows-subgrid lg:gap-y-3"
             >
               {index < STEPS.length - 1 ? (
                 <span
@@ -121,7 +121,7 @@ export function GrowthLoop() {
 
               <div
                 aria-hidden="true"
-                className="mb-3 flex min-h-0 flex-col sm:mb-3.5 lg:mb-0 lg:h-full"
+                className="howitworks-illustration mb-2 flex min-h-0 flex-col sm:mb-3.5 lg:mb-0 lg:h-full"
               >
                 {step.key === "assess" ? <AssessIllustration /> : null}
                 {step.key === "review" ? <ReviewIllustration /> : null}
@@ -131,10 +131,10 @@ export function GrowthLoop() {
               <p className="inline-flex w-fit shrink-0 rounded-full bg-teal px-2.5 py-1 text-[0.62rem] font-semibold tracking-[0.12em] text-on-teal uppercase">
                 {step.pill}
               </p>
-              <h3 className="mt-2.5 shrink-0 text-lg font-semibold tracking-tight text-ink sm:mt-3 sm:text-xl lg:mt-0">
+              <h3 className="mt-2 shrink-0 text-lg font-semibold tracking-tight text-ink sm:mt-3 sm:text-xl lg:mt-0">
                 {step.title}
               </h3>
-              <p className="mt-1.5 shrink-0 text-sm leading-6 text-ink sm:mt-2 sm:text-[0.95rem] sm:leading-7 lg:mt-0">
+              <p className="mt-1 shrink-0 text-sm leading-6 text-ink sm:mt-2 sm:text-[0.95rem] sm:leading-7 lg:mt-0">
                 {step.description}
               </p>
             </article>
@@ -148,12 +148,12 @@ export function GrowthLoop() {
 function AssessIllustration() {
   return (
     <div className="flex h-full min-h-0 flex-col overflow-hidden rounded-xl border border-navy/10 bg-white/55 shadow-[0_8px_20px_-16px_rgba(14,36,56,0.35)]">
-      <div className="flex h-6 shrink-0 items-center gap-1.5 bg-teal px-2.5 sm:h-7">
+      <div className="flex h-5 shrink-0 items-center gap-1.5 bg-teal px-2.5 sm:h-7">
         <span className="size-1.5 rounded-full bg-white/85" />
         <span className="size-1.5 rounded-full bg-white/70" />
         <span className="size-1.5 rounded-full bg-white/55" />
       </div>
-      <div className="flex flex-1 flex-col justify-center space-y-2 px-2.5 py-2.5 sm:space-y-2.5 sm:px-3 sm:py-3">
+      <div className="flex flex-1 flex-col justify-center space-y-1.5 px-2.5 py-2 sm:space-y-2.5 sm:px-3 sm:py-3">
         <div className="flex items-center gap-2 rounded-lg border border-navy/12 bg-white px-2.5 py-1.5 sm:py-2">
           <LinkGlyph />
           <span className="truncate text-xs text-ink/55">yourcompany.com</span>
@@ -177,11 +177,11 @@ function AssessIllustration() {
 
 function ReviewIllustration() {
   return (
-    <div className="flex h-full min-h-0 flex-col overflow-hidden rounded-xl border border-navy/10 bg-white/55 px-2.5 py-2.5 shadow-[0_8px_20px_-16px_rgba(14,36,56,0.35)] sm:px-3 sm:py-3">
+    <div className="flex h-full min-h-0 flex-col overflow-hidden rounded-xl border border-navy/10 bg-white/55 px-2.5 py-2 shadow-[0_8px_20px_-16px_rgba(14,36,56,0.35)] sm:px-3 sm:py-3">
       <p className="shrink-0 text-[0.65rem] font-semibold tracking-[0.14em] text-ink uppercase">
         Assessment findings
       </p>
-      <ul className="mt-2 flex flex-1 flex-col justify-center space-y-1.5 sm:mt-2.5 sm:space-y-2">
+      <ul className="mt-1.5 flex flex-1 flex-col justify-center space-y-1.5 sm:mt-2.5 sm:space-y-2">
         {REVIEW_FINDINGS.map((finding) => (
           <li key={finding.title} className="flex items-start gap-2">
             <SeverityDot severity={finding.severity} />
@@ -212,11 +212,11 @@ function ReviewIllustration() {
 
 function ActIllustration() {
   return (
-    <div className="flex h-full min-h-0 flex-col overflow-hidden rounded-xl border border-navy/10 bg-white/55 px-2.5 py-2.5 shadow-[0_8px_20px_-16px_rgba(14,36,56,0.35)] sm:px-3 sm:py-3">
+    <div className="flex h-full min-h-0 flex-col overflow-hidden rounded-xl border border-navy/10 bg-white/55 px-2.5 py-2 shadow-[0_8px_20px_-16px_rgba(14,36,56,0.35)] sm:px-3 sm:py-3">
       <p className="shrink-0 text-[0.65rem] font-semibold tracking-[0.14em] text-ink uppercase">
         Recommended actions
       </p>
-      <ul className="mt-2 flex flex-1 flex-col justify-center space-y-1.5 sm:mt-2.5 sm:space-y-2">
+      <ul className="mt-1.5 flex flex-1 flex-col justify-center space-y-1.5 sm:mt-2.5 sm:space-y-2">
         {ACT_ACTIONS.map((action) => (
           <li key={action} className="flex items-start gap-2.5">
             <span className="mt-0.5 inline-flex size-4 shrink-0 items-center justify-center rounded-full border-[1.5px] border-teal/55 bg-white">

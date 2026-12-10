@@ -56,10 +56,11 @@ export function Header() {
       <div className="mx-auto grid max-w-7xl grid-cols-[1fr_auto] items-center gap-4 px-5 py-3.5 sm:px-8 lg:grid-cols-[1fr_auto_1fr]">
         <Link
           href="/"
+          aria-label={site.shortName}
           className="flex min-w-0 items-center gap-2.5 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal sm:gap-3"
           onClick={closeMenus}
         >
-          <BrandMark className="size-8 shrink-0" priority />
+          <BrandMark className="size-8 shrink-0" priority decorative />
           <div className="min-w-0">
             <p className="whitespace-nowrap text-[0.95rem] font-semibold tracking-tight text-ink">
               {site.shortName}

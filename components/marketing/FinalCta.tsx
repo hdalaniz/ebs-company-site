@@ -41,7 +41,7 @@ export function FinalCta() {
       {/* Light readability + footer blend only — must not haze the panorama. */}
       <div className="final-cta-scrim" aria-hidden="true" />
 
-      <div className="relative z-10 mx-auto w-full max-w-[58rem] px-5 py-10 text-center sm:px-8 sm:py-12 lg:py-14">
+      <div className="relative z-10 mx-auto w-full max-w-[58rem] px-5 py-8 text-center sm:px-8 sm:py-12 lg:py-14">
         <div className="flex items-center justify-center gap-3">
           <span aria-hidden="true" className="h-px w-6 bg-teal sm:w-10" />
           <p className="text-[0.6875rem] font-semibold tracking-[0.16em] text-teal uppercase sm:text-xs sm:tracking-[0.18em]">
@@ -60,11 +60,11 @@ export function FinalCta() {
         </h2>
 
         <p className="final-cta-support mx-auto mt-5 w-fit max-w-[40rem] text-pretty text-base leading-7 text-on-dark sm:text-lg sm:leading-8 lg:max-w-none lg:whitespace-nowrap">
-          Discover what could be holding your website back and know what to
-          improve next.
+          Start with a free assessment or get personalized help improving your
+          website.
         </p>
 
-        <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-3">
+        <div className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-3">
           <ButtonLink
             href={getInsightUrl("/analyze")}
             className="hero-cta w-full min-h-11 px-6 py-3.5 text-base shadow-[var(--shadow-cta-dark)] sm:w-auto"
@@ -86,7 +86,7 @@ export function FinalCta() {
           </ButtonLink>
         </div>
 
-        <ul className="mx-auto mt-7 flex max-w-xl flex-wrap items-center justify-center gap-x-0 gap-y-2 text-sm text-on-dark sm:mt-8 sm:gap-y-2.5">
+        <ul className="mx-auto mt-6 flex max-w-xl flex-wrap items-center justify-center gap-x-0 gap-y-2 text-sm text-on-dark sm:mt-8 sm:gap-y-2.5">
           {REASSURANCE.map((item, index) => (
             <li key={item} className="flex items-center">
               {index > 0 ? (

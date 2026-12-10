@@ -12,11 +12,11 @@ export function Footer() {
     <footer className="relative z-10 mt-auto overflow-hidden bg-navy-deep">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-teal/35 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-teal/15 to-transparent"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-teal/[0.07] to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-teal/[0.04] to-transparent"
       />
       <div
         aria-hidden="true"
@@ -54,9 +54,10 @@ export function Footer() {
           <div>
             <Link
               href="/"
+              aria-label={site.shortName}
               className="inline-flex items-center gap-3 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal"
             >
-              <BrandMark className="size-9 shrink-0" />
+              <BrandMark className="size-9 shrink-0" decorative />
               <span className="min-w-0">
                 <span className="block text-base font-semibold tracking-tight text-on-dark">
                   {site.shortName}
