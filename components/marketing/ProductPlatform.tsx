@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { BrandMark } from "@/components/brand/BrandMark";
 import { ButtonLink } from "@/components/marketing/ButtonLink";
@@ -8,38 +7,53 @@ import { brand } from "@/config/brand";
 import { ctaCopy, getInsightUrl } from "@/config/site";
 
 /**
- * Representative sample grounded in Insight e2e / GrowthAssessmentReport
- * fixture data (phone + form + review findings; prioritizedAction title
+ * Representative sample grounded in Insight GrowthAssessmentReport fixture
+ * data (phone + form + review findings; prioritizedAction
  * "Make calling your business effortless"). Labeled illustrative only —
- * not a live customer record. Insight does not compute a numeric score;
+ * not a live customer record. Insight does not compute numeric scores;
  * the ring shows opportunities found vs FindingCategory areas reviewed.
+ *
+ * temporary product preview until the Insight application design is finalized
  */
 const ILLUSTRATIVE_ASSESSMENT = {
   areasReviewed: 5,
   opportunitiesFound: 3,
+  /** All five Insight FindingCategory values; status from fixture findings. */
   categories: [
     {
       key: "lead-capture",
       label: "Lead capture",
       icon: "phone" as const,
       status: "opportunity" as const,
-      /** Highest severity among fixture findings in this category (high). */
-      attention: 1,
+      statusLabel: "Opportunity",
+    },
+    {
+      key: "conversion",
+      label: "Conversion",
+      icon: "cursor" as const,
+      status: "clear" as const,
+      statusLabel: "No issue found",
     },
     {
       key: "trust",
       label: "Trust",
       icon: "shield" as const,
       status: "opportunity" as const,
-      /** Fixture review finding severity (medium). */
-      attention: 0.66,
+      statusLabel: "Opportunity",
     },
     {
       key: "local-visibility",
       label: "Local visibility",
       icon: "map" as const,
       status: "clear" as const,
-      attention: 0.12,
+      statusLabel: "No issue found",
+    },
+    {
+      key: "content-clarity",
+      label: "Content clarity",
+      icon: "doc" as const,
+      status: "clear" as const,
+      statusLabel: "No issue found",
     },
   ],
   recommended: {
@@ -57,8 +71,8 @@ export function ProductPlatform() {
       aria-labelledby="products-heading"
       className="relative mx-auto w-full max-w-7xl scroll-mt-24 overflow-hidden px-5 py-14 sm:px-8 sm:py-16 lg:py-20"
     >
-      <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12 xl:gap-16">
-        <div className="relative z-10 max-w-xl">
+      <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)] lg:gap-6 xl:gap-7">
+        <div className="relative z-10 max-w-xl lg:max-w-none">
           <p className="text-[0.6875rem] font-semibold tracking-[0.14em] text-ink uppercase sm:text-xs sm:tracking-[0.16em]">
             RiseCurrent Insight
           </p>
@@ -100,118 +114,102 @@ export function ProductPlatform() {
           </p>
         </div>
 
-        <div className="relative isolate min-h-[22rem] sm:min-h-[24rem]">
-          {/* Soft landscape + mist behind the glass card only; feathers into warm. */}
+        <div className="relative isolate flex justify-center lg:justify-end">
+          {/* Diffused teal mist + faint grid — no photo crop, no hard edge. */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -inset-x-3 inset-y-0 overflow-hidden rounded-[1.75rem] sm:-inset-x-4 lg:-right-2 lg:left-0"
-          >
-            <Image
-              src={brand.assets.heroLandscape}
-              alt=""
-              fill
-              sizes="(max-width: 1024px) 100vw, 40vw"
-              className="object-cover object-[78%_32%] opacity-80"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-warm via-warm/70 to-warm/25" />
-            <div className="absolute inset-0 bg-gradient-to-b from-warm/80 via-warm/20 to-warm/90" />
-            {/* Feathers a lighter plane under the glass so navy/teal type clears AA. */}
-            <div
-              className="absolute inset-0"
-              style={{
-                background:
-                  "radial-gradient(ellipse 78% 72% at 52% 42%, rgba(255,255,255,0.72) 0%, rgba(246,243,238,0.42) 42%, rgba(246,243,238,0.12) 68%, transparent 82%)",
-              }}
-            />
-          </div>
+            className="insight-showcase-ambient pointer-events-none absolute -inset-x-6 -inset-y-8 sm:-inset-x-8 lg:-inset-y-10"
+          />
 
-          {/*
-            temporary product preview until the Insight application design is finalized
-          */}
           <div
             role="img"
             aria-label="Illustrative Growth Assessment preview. Not a live customer result."
-            className="glass-panel relative z-10 mx-auto w-full max-w-md px-5 py-5 pointer-events-none select-none sm:px-6 sm:py-6 lg:ml-auto lg:mr-0"
+            className="glass-panel relative z-10 w-full max-w-xl px-4 py-4 pointer-events-none select-none sm:px-5 sm:py-5 lg:max-w-none"
           >
-            <div className="flex items-center gap-2.5">
-              <BrandMark className="size-8" />
-              <div className="min-w-0">
-                <p className="text-[0.7rem] font-semibold tracking-[0.16em] text-ink uppercase">
-                  {brand.productName}
-                </p>
-                <p className="mt-0.5 text-sm font-semibold tracking-tight text-ink">
-                  Growth Assessment
-                </p>
+            <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
+              <div className="flex min-w-0 flex-1 items-center gap-2.5">
+                <BrandMark className="size-8" />
+                <div className="min-w-0">
+                  <p className="text-[0.65rem] font-semibold tracking-[0.16em] text-ink uppercase">
+                    {brand.productName}
+                  </p>
+                  <p className="mt-0.5 text-sm font-semibold tracking-tight text-ink">
+                    Growth Assessment
+                  </p>
+                </div>
               </div>
+              <p className="inline-flex rounded-full border border-navy/15 bg-white px-2.5 py-1 text-[0.62rem] leading-4 font-semibold tracking-[0.1em] text-ink uppercase">
+                Illustrative assessment
+              </p>
             </div>
 
-            <p className="mt-4 inline-flex rounded-full border border-teal/35 bg-white/55 px-2.5 py-1 text-[0.65rem] font-semibold tracking-[0.14em] text-ink uppercase">
-              <span className="mr-1.5 size-1.5 self-center rounded-full bg-teal" aria-hidden="true" />
-              Illustrative assessment
-            </p>
-
-            <div className="mt-5 flex items-center gap-4">
+            <div className="mt-4 flex items-center gap-4 sm:gap-5">
               <OpportunityRing
                 opportunities={ILLUSTRATIVE_ASSESSMENT.opportunitiesFound}
                 areas={ILLUSTRATIVE_ASSESSMENT.areasReviewed}
               />
               <div className="min-w-0">
-                <p className="text-2xl font-bold tracking-tight text-ink tabular-nums">
-                  {ILLUSTRATIVE_ASSESSMENT.opportunitiesFound}
+                <p className="text-base font-semibold tracking-tight text-ink sm:text-lg">
+                  Opportunities found
                 </p>
-                <p className="text-sm font-semibold text-ink">
-                  opportunities found
-                </p>
-                <p className="mt-1 text-xs leading-5 text-ink">
-                  {ILLUSTRATIVE_ASSESSMENT.areasReviewed} areas reviewed
+                <p className="mt-1 text-sm leading-6 text-ink">
+                  across {ILLUSTRATIVE_ASSESSMENT.areasReviewed} areas reviewed
                 </p>
               </div>
             </div>
 
-            <ul className="mt-5 space-y-3.5">
+            <ul className="mt-4 space-y-2.5">
               {ILLUSTRATIVE_ASSESSMENT.categories.map((category) => (
-                <li key={category.key} className="flex items-center gap-3">
-                  <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-navy/10 bg-white/55 text-ink">
+                <li
+                  key={category.key}
+                  className="flex items-center gap-3 rounded-xl px-1 py-0.5"
+                >
+                  <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl border border-navy/10 bg-white/50 text-teal">
                     <CategoryGlyph type={category.icon} />
                   </span>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-baseline justify-between gap-2">
-                      <p className="text-sm font-semibold text-ink">
-                        {category.label}
-                      </p>
-                      <p className="text-[0.7rem] font-semibold tracking-wide text-ink uppercase">
-                        {category.status === "opportunity"
-                          ? "Opportunity"
-                          : "Clear"}
-                      </p>
-                    </div>
-                    <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-navy/10">
-                      <div
-                        className={
-                          category.status === "opportunity"
-                            ? "h-full rounded-full bg-teal"
-                            : "h-full rounded-full bg-navy/25"
-                        }
-                        style={{
-                          width: `${Math.round(category.attention * 100)}%`,
-                        }}
+                  <p className="min-w-0 flex-1 text-sm font-semibold text-ink">
+                    {category.label}
+                  </p>
+                  <span
+                    className={
+                      category.status === "opportunity"
+                        ? "inline-flex shrink-0 items-center gap-1.5 rounded-full border border-teal/40 bg-white px-2.5 py-1 text-[0.65rem] font-semibold tracking-[0.08em] text-ink uppercase"
+                        : "inline-flex shrink-0 rounded-full border border-navy/15 bg-white px-2.5 py-1 text-[0.65rem] font-semibold tracking-[0.08em] text-ink uppercase"
+                    }
+                  >
+                    {category.status === "opportunity" ? (
+                      <span
+                        className="size-1.5 rounded-full bg-teal"
+                        aria-hidden="true"
                       />
-                    </div>
-                  </div>
+                    ) : null}
+                    {category.statusLabel}
+                  </span>
                 </li>
               ))}
             </ul>
 
-            <div className="mt-5 rounded-xl border border-teal/30 bg-white/55 px-3.5 py-3.5 sm:px-4">
-              <p className="text-[0.65rem] font-semibold tracking-[0.14em] text-ink uppercase">
-                {ILLUSTRATIVE_ASSESSMENT.recommended.label}
-              </p>
-              <p className="mt-1.5 text-sm font-semibold leading-5 text-ink">
-                {ILLUSTRATIVE_ASSESSMENT.recommended.title}
-              </p>
-              <p className="mt-1.5 text-xs leading-5 text-ink">
-                {ILLUSTRATIVE_ASSESSMENT.recommended.action}
-              </p>
+            <div className="mt-4 flex items-center gap-3 rounded-xl border border-teal/30 bg-white/55 px-3.5 py-3 sm:px-4">
+              <span
+                className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-teal"
+                aria-hidden="true"
+              >
+                <SparkleGlyph />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-[0.65rem] font-semibold tracking-[0.12em] text-ink uppercase">
+                  {ILLUSTRATIVE_ASSESSMENT.recommended.label}
+                </p>
+                <p className="mt-1 text-sm font-semibold leading-5 text-ink">
+                  {ILLUSTRATIVE_ASSESSMENT.recommended.title}
+                </p>
+              </div>
+              <span
+                className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-teal/30 bg-white/70 text-teal-deep"
+                aria-hidden="true"
+              >
+                <CtaArrow />
+              </span>
             </div>
           </div>
         </div>
@@ -227,8 +225,8 @@ function OpportunityRing({
   opportunities: number;
   areas: number;
 }) {
-  const size = 72;
-  const stroke = 6;
+  const size = 108;
+  const stroke = 8;
   const radius = (size - stroke) / 2;
   const circumference = 2 * Math.PI * radius;
   const progress = Math.min(1, opportunities / areas);
@@ -239,15 +237,15 @@ function OpportunityRing({
       width={size}
       height={size}
       viewBox={`0 0 ${size} ${size}`}
-      className="shrink-0"
+      className="size-[5.5rem] shrink-0 sm:size-[6.75rem]"
       aria-hidden="true"
     >
       <circle
         cx={size / 2}
         cy={size / 2}
         r={radius}
-        fill="rgba(255,255,255,0.35)"
-        stroke="rgba(20,48,73,0.12)"
+        fill="rgba(255,255,255,0.42)"
+        stroke="rgba(20,48,73,0.1)"
         strokeWidth={stroke}
       />
       <circle
@@ -263,19 +261,33 @@ function OpportunityRing({
       />
       <text
         x="50%"
-        y="50%"
+        y="46%"
         dominantBaseline="central"
         textAnchor="middle"
-        className="fill-ink text-[1.15rem] font-bold"
-        style={{ fontSize: "1.15rem", fontWeight: 700 }}
+        fill="var(--brand-navy)"
+        style={{ fontSize: "2rem", fontWeight: 800 }}
       >
         {opportunities}
+      </text>
+      <text
+        x="50%"
+        y="66%"
+        dominantBaseline="central"
+        textAnchor="middle"
+        fill="var(--brand-slate)"
+        style={{ fontSize: "0.72rem", fontWeight: 600 }}
+      >
+        {`/ ${areas} areas`}
       </text>
     </svg>
   );
 }
 
-function CategoryGlyph({ type }: { type: "phone" | "shield" | "map" }) {
+function CategoryGlyph({
+  type,
+}: {
+  type: "phone" | "shield" | "map" | "cursor" | "doc";
+}) {
   const className = "size-4";
 
   if (type === "phone") {
@@ -314,22 +326,78 @@ function CategoryGlyph({ type }: { type: "phone" | "shield" | "map" }) {
     );
   }
 
+  if (type === "map") {
+    return (
+      <svg viewBox="0 0 16 16" className={className} aria-hidden="true">
+        <path
+          d="M8 13.2s4.2-3.2 4.2-6.2A4.2 4.2 0 0 0 8 2.8 4.2 4.2 0 0 0 3.8 7c0 3 4.2 6.2 4.2 6.2Z"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.35"
+          strokeLinejoin="round"
+        />
+        <circle
+          cx="8"
+          cy="7"
+          r="1.35"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.25"
+        />
+      </svg>
+    );
+  }
+
+  if (type === "cursor") {
+    return (
+      <svg viewBox="0 0 16 16" className={className} aria-hidden="true">
+        <path
+          d="M4.2 3.2 12 7.4l-3.2.7-.7 3.2L4.2 3.2Z"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.35"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
+
   return (
     <svg viewBox="0 0 16 16" className={className} aria-hidden="true">
       <path
-        d="M8 13.2s4.2-3.2 4.2-6.2A4.2 4.2 0 0 0 8 2.8 4.2 4.2 0 0 0 3.8 7c0 3 4.2 6.2 4.2 6.2Z"
+        d="M4.2 2.8h5.2L11.8 5.2v8H4.2V2.8Z"
         fill="none"
         stroke="currentColor"
         strokeWidth="1.35"
         strokeLinejoin="round"
       />
-      <circle
-        cx="8"
-        cy="7"
-        r="1.35"
+      <path
+        d="M9.2 2.9V5.2h2.4M5.8 8h4.4M5.8 10.4h4.4"
         fill="none"
         stroke="currentColor"
         strokeWidth="1.25"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function SparkleGlyph() {
+  return (
+    <svg viewBox="0 0 16 16" className="size-4" aria-hidden="true">
+      <path
+        d="M8 2.2 8.9 6.1 12.8 7 8.9 7.9 8 11.8 7.1 7.9 3.2 7l3.9-.9L8 2.2Z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.25"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M12.2 10.2 12.6 11.8 14.2 12.2 12.6 12.6 12.2 14.2 11.8 12.6 10.2 12.2l1.6-.4.4-1.6Z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.1"
+        strokeLinejoin="round"
       />
     </svg>
   );

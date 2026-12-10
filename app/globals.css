@@ -554,6 +554,80 @@ body {
   background: color-mix(in srgb, var(--brand-sky) 72%, var(--brand-warm));
 }
 
+/*
+  Homepage Insight showcase only: soft teal mist behind .glass-panel.
+  Fully feathered — no hard rectangle/edge, no photo crop.
+*/
+.insight-showcase-ambient {
+  border-radius: 2rem;
+  background:
+    radial-gradient(
+      ellipse 70% 66% at 58% 42%,
+      color-mix(in srgb, var(--brand-teal) 12%, transparent) 0%,
+      color-mix(in srgb, var(--brand-sky) 18%, transparent) 36%,
+      transparent 74%
+    ),
+    radial-gradient(
+      ellipse 68% 64% at 50% 46%,
+      rgba(255, 255, 255, 0.82) 0%,
+      rgba(246, 243, 238, 0.45) 42%,
+      transparent 74%
+    ),
+    linear-gradient(
+      to right,
+      var(--grid-line) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      var(--grid-line) 1px,
+      transparent 1px
+    );
+  background-size:
+    auto,
+    auto,
+    56px 56px,
+    56px 56px;
+  mask-image: radial-gradient(
+    ellipse 82% 76% at 55% 45%,
+    #000 14%,
+    transparent 82%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 82% 76% at 55% 45%,
+    #000 14%,
+    transparent 82%
+  );
+}
+
+@media (max-width: 639px) {
+  .insight-showcase-ambient {
+    background:
+      radial-gradient(
+        ellipse 78% 70% at 50% 45%,
+        color-mix(in srgb, var(--brand-teal) 8%, transparent) 0%,
+        color-mix(in srgb, var(--brand-sky) 14%, transparent) 40%,
+        transparent 76%
+      ),
+      radial-gradient(
+        ellipse 80% 75% at 50% 48%,
+        rgba(255, 255, 255, 0.88) 0%,
+        rgba(246, 243, 238, 0.55) 48%,
+        transparent 78%
+      );
+    mask-image: radial-gradient(
+      ellipse 88% 82% at 50% 48%,
+      #000 20%,
+      transparent 86%
+    );
+    -webkit-mask-image: radial-gradient(
+      ellipse 88% 82% at 50% 48%,
+      #000 20%,
+      transparent 86%
+    );
+  }
+}
+
 .section-topo {
   background-image:
     radial-gradient(
