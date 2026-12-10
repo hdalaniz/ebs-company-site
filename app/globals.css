@@ -658,7 +658,7 @@ body {
   mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 75%, transparent);
 }
 
-/* Homepage How It Works — decorative assess illustration only. */
+/* Homepage How It Works — decorative assess illustration + desktop connectors. */
 @keyframes howitworks-scan-spin {
   to {
     transform: rotate(360deg);
@@ -672,6 +672,28 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .howitworks-scan-ring {
     animation: none;
+  }
+}
+
+/* Desktop: center connectors in the column gap (matches Tailwind gap-5 / gap-6). */
+@media (min-width: 1024px) {
+  .howitworks-grid {
+    --howitworks-gap: 1.25rem; /* lg:gap-5 */
+  }
+
+  .howitworks-connector {
+    top: 50%;
+    left: 100%;
+    transform: translate(
+      calc(var(--howitworks-gap) / 2 - 50%),
+      -50%
+    );
+  }
+}
+
+@media (min-width: 1280px) {
+  .howitworks-grid {
+    --howitworks-gap: 1.5rem; /* xl:gap-6 */
   }
 }
 
