@@ -61,9 +61,11 @@ export function Hero() {
           <p className="max-w-[18rem] text-[0.6875rem] leading-4 font-semibold tracking-[0.14em] text-ink uppercase sm:max-w-none sm:text-xs sm:leading-none sm:tracking-[0.16em]">
             Built for home-service businesses
           </p>
-          <h1 className="mt-4 text-[clamp(2.35rem,5.2vw,3.65rem)] leading-[1.1] font-extrabold tracking-tight text-ink sm:leading-[1.08]">
+          <h1 className="mt-4 max-w-[8.15em] text-[clamp(2.2rem,5vw,3.65rem)] leading-[1.1] font-extrabold tracking-tight text-ink sm:leading-[1.08]">
             Turn missed demand into{" "}
-            <span className="text-teal-deep">booked revenue</span>.
+            <span className="whitespace-nowrap text-teal-deep">
+              booked revenue.
+            </span>
           </h1>
           <p className="mt-5 max-w-lg text-[1.0625rem] leading-7 text-ink/80 sm:text-lg sm:leading-8">
             Discover where your website could be losing customers and know what
