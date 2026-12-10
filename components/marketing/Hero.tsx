@@ -45,15 +45,14 @@ export function Hero() {
           src={brand.assets.heroLandscape}
           alt={brand.photography.heroLandscapeAlt}
           priority
-          /* Bring light granite/sky under the glass so blur has real detail. */
-          objectPosition="object-[78%_30%]"
+          /* Bias crop so lighter granite/sky sits under the left glass area. */
+          objectPosition="object-[86%_28%]"
           showHeroScrim={false}
         />
       </motion.div>
 
-      {/* Homepage-only light photo treatment — shared .photo-scrim-hero unused here. */}
+      {/* Homepage-only left light lift — right mountain stays clear. */}
       <div aria-hidden="true" className="homepage-hero-photo-scrim z-[1]" />
-      <div aria-hidden="true" className="hero-readability-wash z-[1]" />
 
       <div className="pointer-events-none absolute inset-0 z-[1] hidden md:block">
         <SpotlightNew />

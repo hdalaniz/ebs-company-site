@@ -320,19 +320,27 @@ body {
 }
 
 /*
-  Homepage Hero only — authentic glass over landscape.
-  Shared .photo-scrim-hero is intentionally unused on this hero.
+  Homepage Hero only — left content light lift for clear glass readability.
+  Shared .photo-scrim-hero unused here. Right ~half stays unwashed.
 */
 .homepage-hero-photo-scrim {
   pointer-events: none;
   position: absolute;
   inset: 0;
   background:
-    /* Minimal far-left lift — glass + inner tint handle readability. */
+    /* Soft radial lift under the full glass column — fades before the cliff. */
+    radial-gradient(
+      ellipse 58% 130% at 16% 56%,
+      rgba(255, 255, 255, 0.86) 0%,
+      color-mix(in srgb, var(--brand-warm) 62%, transparent) 46%,
+      transparent 72%
+    ),
+    /* Horizontal feather so wash dies out mid-frame (before right mountain). */
     linear-gradient(
-      100deg,
-      color-mix(in srgb, var(--brand-warm) 22%, transparent) 0%,
-      transparent 36%
+      92deg,
+      color-mix(in srgb, var(--brand-warm) 60%, transparent) 0%,
+      color-mix(in srgb, var(--brand-warm) 34%, transparent) 32%,
+      transparent 50%
     ),
     /* Bottom page blend only. */
     linear-gradient(
@@ -343,7 +351,6 @@ body {
     );
 }
 
-/* Soften shared bottom fade on this hero so photo stays visible mid-panel. */
 .homepage-hero .photo-fade-bottom {
   height: 4rem;
   opacity: 0.55;
@@ -353,15 +360,48 @@ body {
   opacity: 0.45;
 }
 
-@media (max-width: 767px) {
+/* Tablet/laptop: panel sits over darker forest — widen left lift, still stop before cliff. */
+@media (min-width: 768px) and (max-width: 1279px) {
   .homepage-hero-photo-scrim {
-    background: linear-gradient(
-      to bottom,
-      transparent 0%,
-      color-mix(in srgb, var(--brand-warm) 20%, transparent) 32%,
-      color-mix(in srgb, var(--brand-warm) 68%, transparent) 58%,
-      var(--brand-warm) 74%
-    );
+    background:
+      radial-gradient(
+        ellipse 84% 150% at 28% 46%,
+        rgba(255, 255, 255, 0.95) 0%,
+        color-mix(in srgb, var(--brand-warm) 78%, transparent) 52%,
+        transparent 74%
+      ),
+      linear-gradient(
+        92deg,
+        color-mix(in srgb, var(--brand-warm) 78%, transparent) 0%,
+        color-mix(in srgb, var(--brand-warm) 48%, transparent) 42%,
+        transparent 58%
+      ),
+      linear-gradient(
+        to top,
+        var(--brand-warm) 0%,
+        color-mix(in srgb, var(--brand-warm) 35%, transparent) 10%,
+        transparent 28%
+      );
+  }
+}
+
+@media (max-width: 767px) {
+  /* Slightly stronger continuous lift on small screens only (eyebrow AA). */
+  .homepage-hero-photo-scrim {
+    background:
+      radial-gradient(
+        ellipse 95% 78% at 42% 34%,
+        rgba(255, 255, 255, 0.82) 0%,
+        color-mix(in srgb, var(--brand-warm) 50%, transparent) 46%,
+        transparent 76%
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--brand-warm) 18%, transparent) 0%,
+        color-mix(in srgb, var(--brand-warm) 28%, transparent) 26%,
+        color-mix(in srgb, var(--brand-warm) 66%, transparent) 56%,
+        var(--brand-warm) 74%
+      );
   }
 
   .homepage-hero .photo-fade-bottom {
@@ -370,9 +410,7 @@ body {
 }
 
 /*
-  One continuous clear glass sheet — no per-text patches.
-  Default = purest. Optional .hero-glass-panel--aasafe = stronger
-  uniform continuous tint only (still one surface).
+  One continuous clear glass sheet — readability from left photo lift, not frost.
 */
 .hero-glass-panel {
   position: relative;
@@ -401,22 +439,6 @@ body {
   backdrop-filter: blur(7px) saturate(1.06);
 }
 
-/*
-  Minimum continuous single-surface tint that can clear AA over dark pine/rock.
-  Still one sheet — no text patches — but more frosted than pure.
-*/
-.hero-glass-panel--aasafe {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.74) 0%,
-    rgba(255, 255, 255, 0.62) 36%,
-    color-mix(in srgb, var(--brand-sky) 58%, transparent) 68%,
-    rgba(246, 243, 238, 0.58) 100%
-  );
-  -webkit-backdrop-filter: blur(8px) saturate(1.08);
-  backdrop-filter: blur(8px) saturate(1.08);
-}
-
 /* Brand teal deepened with navy for AA on photo midtones (palette only). */
 .hero-glass-teal {
   color: color-mix(in srgb, var(--brand-teal-deep) 48%, var(--brand-navy-deep));
@@ -439,34 +461,6 @@ body {
 ) {
   .hero-glass-panel {
     background: color-mix(in srgb, var(--brand-warm) 72%, white);
-  }
-
-  .hero-glass-panel--aasafe {
-    background: color-mix(in srgb, var(--brand-warm) 82%, white);
-  }
-}
-
-/* Homepage Hero only — residual wash kept very light so landscape refracts in glass. */
-.hero-readability-wash {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    105deg,
-    color-mix(in srgb, var(--brand-warm) 18%, transparent) 0%,
-    transparent 40%
-  );
-}
-
-@media (max-width: 767px) {
-  .hero-readability-wash {
-    background: linear-gradient(
-      to bottom,
-      transparent 0%,
-      color-mix(in srgb, var(--brand-warm) 18%, transparent) 30%,
-      color-mix(in srgb, var(--brand-warm) 50%, transparent) 58%,
-      color-mix(in srgb, var(--brand-warm) 82%, transparent) 78%
-    );
   }
 }
 
