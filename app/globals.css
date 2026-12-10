@@ -255,6 +255,12 @@ body {
   box-shadow: var(--shadow-cta);
 }
 
+/* Keep primary CTA fully opaque over clear glass (no wash-through). */
+.hero-glass-panel .hero-cta {
+  isolation: isolate;
+  opacity: 1;
+}
+
 .brand-mark-shadow {
   box-shadow: var(--shadow-brand-mark);
 }
@@ -363,6 +369,11 @@ body {
   }
 }
 
+/*
+  One continuous clear glass sheet — no per-text patches.
+  Default = purest. Optional .hero-glass-panel--aasafe = stronger
+  uniform continuous tint only (still one surface).
+*/
 .hero-glass-panel {
   position: relative;
   isolation: isolate;
@@ -371,96 +382,48 @@ body {
   border-radius: 1.5rem; /* 24px */
   border-style: solid;
   border-width: 1px;
-  border-top-color: rgba(255, 255, 255, 0.82);
-  border-left-color: rgba(255, 255, 255, 0.68);
-  border-right-color: rgba(255, 255, 255, 0.28);
-  border-bottom-color: rgba(255, 255, 255, 0.22);
-  /* Clear directional glass fill — edges stay open to landscape. */
+  border-top-color: rgba(255, 255, 255, 0.78);
+  border-left-color: rgba(255, 255, 255, 0.62);
+  border-right-color: rgba(255, 255, 255, 0.26);
+  border-bottom-color: rgba(255, 255, 255, 0.2);
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.14) 0%,
-    rgba(255, 255, 255, 0.07) 48%,
-    rgba(255, 255, 255, 0.035) 100%
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.045) 42%,
+    rgba(14, 36, 56, 0.045) 100%
   );
   padding: 1.25rem;
   box-shadow:
-    inset 1px 0 0 rgba(255, 255, 255, 0.5),
-    inset 0 1px 0 rgba(255, 255, 255, 0.62),
-    0 26px 60px -32px rgba(14, 36, 56, 0.34);
-  -webkit-backdrop-filter: blur(8px) saturate(1.1);
-  backdrop-filter: blur(8px) saturate(1.1);
+    inset 1px 0 0 rgba(255, 255, 255, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.58),
+    0 22px 50px -30px rgba(14, 36, 56, 0.32);
+  -webkit-backdrop-filter: blur(7px) saturate(1.06);
+  backdrop-filter: blur(7px) saturate(1.06);
 }
 
 /*
-  Keep full-panel frost minimal so corners/edges read as clear glass.
-  Readability comes from localized .hero-glass-text-scrim under copy.
+  Minimum continuous single-surface tint that can clear AA over dark pine/rock.
+  Still one sheet — no text patches — but more frosted than pure.
 */
-.hero-glass-panel::before {
-  content: "";
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  border-radius: inherit;
+.hero-glass-panel--aasafe {
   background: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.1) 0%,
-    rgba(255, 255, 255, 0.03) 55%,
-    transparent 100%
+    rgba(255, 255, 255, 0.74) 0%,
+    rgba(255, 255, 255, 0.62) 36%,
+    color-mix(in srgb, var(--brand-sky) 58%, transparent) 68%,
+    rgba(246, 243, 238, 0.58) 100%
   );
+  -webkit-backdrop-filter: blur(8px) saturate(1.08);
+  backdrop-filter: blur(8px) saturate(1.08);
 }
 
-.hero-glass-panel > * {
-  position: relative;
-  z-index: 1;
-}
-
-/* Soft feathered lift only behind text blocks — panel edges stay clear. */
-.hero-glass-text-scrim {
-  position: relative;
-  z-index: 1;
-}
-
-.hero-glass-text-scrim::before {
-  content: "";
-  pointer-events: none;
-  position: absolute;
-  z-index: -1;
-  /* Tight footprint so panel margins stay clear glass. */
-  inset: -0.12em -0.2em;
-  border-radius: 0.7rem;
-  background: color-mix(in srgb, white 78%, var(--brand-warm));
-  opacity: 0.9;
-  filter: blur(8px);
-}
-
-/* Stronger local lift under headline — teal AA is the tight constraint. */
-.hero-glass-text-scrim--headline::before {
-  inset: -0.08em -0.15em;
-  background: color-mix(in srgb, white 84%, var(--brand-warm));
-  opacity: 0.94;
-  filter: blur(9px);
-}
-
-/* Compact lift behind ghost CTA so navy ink stays AA on photo midtones. */
-.hero-glass-panel a.hero-glass-text-scrim::before {
-  inset: -0.1em -0.35em;
-  background: color-mix(in srgb, white 80%, var(--brand-warm));
-  opacity: 0.92;
-  filter: blur(7px);
-}
-
-/* Reassurance sits over darker forest midtones — denser, still tight. */
-.hero-glass-text-scrim--reassure::before {
-  inset: -0.18em -0.4em;
-  background: color-mix(in srgb, white 88%, var(--brand-warm));
-  opacity: 0.96;
-  filter: blur(9px);
+/* Brand teal deepened with navy for AA on photo midtones (palette only). */
+.hero-glass-teal {
+  color: color-mix(in srgb, var(--brand-teal-deep) 48%, var(--brand-navy-deep));
 }
 
 @media (min-width: 640px) {
   .hero-glass-panel {
-    border-radius: 1.5rem;
     padding: 1.75rem 1.75rem 1.5rem;
   }
 }
@@ -472,18 +435,14 @@ body {
 }
 
 @supports not (
-  (backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))
+  (backdrop-filter: blur(7px)) or (-webkit-backdrop-filter: blur(7px))
 ) {
   .hero-glass-panel {
-    background: color-mix(in srgb, var(--brand-warm) 78%, white);
+    background: color-mix(in srgb, var(--brand-warm) 72%, white);
   }
 
-  .hero-glass-panel::before {
-    background: color-mix(in srgb, var(--brand-warm) 28%, transparent);
-  }
-
-  .hero-glass-text-scrim::before {
-    background: color-mix(in srgb, var(--brand-warm) 55%, transparent);
+  .hero-glass-panel--aasafe {
+    background: color-mix(in srgb, var(--brand-warm) 82%, white);
   }
 }
 

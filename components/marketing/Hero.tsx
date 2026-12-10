@@ -61,16 +61,16 @@ export function Hero() {
 
       <div className="relative z-10 mx-auto flex w-full max-w-7xl items-center px-5 pt-24 pb-14 sm:px-8 sm:pt-28 sm:pb-16 lg:min-h-[36rem] lg:pt-16 lg:pb-20">
         <div className="hero-glass-panel motion-safe:animate-fade-up">
-          <p className="hero-glass-text-scrim max-w-[18rem] text-[0.6875rem] leading-4 font-semibold tracking-[0.14em] text-ink uppercase sm:max-w-none sm:text-xs sm:leading-none sm:tracking-[0.16em]">
+          <p className="max-w-[18rem] text-[0.6875rem] leading-4 font-semibold tracking-[0.14em] text-ink uppercase sm:max-w-none sm:text-xs sm:leading-none sm:tracking-[0.16em]">
             Built for home-service businesses
           </p>
-          <h1 className="hero-glass-text-scrim hero-glass-text-scrim--headline mt-4 max-w-[8.15em] text-[clamp(2.2rem,5vw,3.65rem)] leading-[1.1] font-extrabold tracking-tight text-ink sm:leading-[1.08]">
+          <h1 className="mt-4 max-w-[8.15em] text-[clamp(2.2rem,5vw,3.65rem)] leading-[1.1] font-extrabold tracking-tight text-ink sm:leading-[1.08]">
             Turn missed demand into{" "}
-            <span className="whitespace-nowrap text-teal-deep">
+            <span className="hero-glass-teal whitespace-nowrap">
               booked revenue.
             </span>
           </h1>
-          <p className="hero-glass-text-scrim mt-5 max-w-lg text-[1.0625rem] leading-7 text-ink sm:text-lg sm:leading-8">
+          <p className="mt-5 max-w-lg text-[1.0625rem] leading-7 text-ink sm:text-lg sm:leading-8">
             Discover where your website could be losing customers and know what
             to improve first.
           </p>
@@ -85,14 +85,14 @@ export function Hero() {
             <ButtonLink
               href={GET_STARTED_LINKS.companyHeader.href}
               variant="ghost"
-              className="hero-glass-text-scrim w-full text-ink sm:w-auto"
+              className="w-full text-ink sm:w-auto"
               trackEvent="cta_get_started_click"
               trackContext={GET_STARTED_LINKS.companyHeader}
             >
               {ctaCopy.getStarted}
             </ButtonLink>
           </div>
-          <p className="hero-glass-text-scrim hero-glass-text-scrim--reassure mt-4 text-sm leading-6 text-ink">
+          <p className="mt-4 text-sm leading-6 text-ink">
             Free assessment · No account required.
           </p>
         </div>
