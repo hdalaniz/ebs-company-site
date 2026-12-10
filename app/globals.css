@@ -551,9 +551,9 @@ body {
 }
 
 /*
-  Homepage FinalCta only: directional navy → clear (warm right sun stays visible)
-  + feathered center darken for AA on white/teal type (not a solid content card)
-  + bottom fade into footer (--brand-navy-deep / bg-navy-deep).
+  Homepage FinalCta only — sunrise stays clear on the right (no full-bleed navy).
+  Bottom fades into footer token (--brand-navy-deep / bg-navy-deep).
+  Center radial is tightened for type AA behind centered copy only.
 */
 .final-cta-scrim {
   pointer-events: none;
@@ -564,41 +564,79 @@ body {
     linear-gradient(
       to top,
       var(--brand-navy-deep) 0%,
-      color-mix(in srgb, var(--brand-navy-deep) 82%, transparent) 12%,
-      color-mix(in srgb, var(--brand-navy-deep) 40%, transparent) 28%,
-      transparent 50%
+      color-mix(in srgb, var(--brand-navy-deep) 55%, transparent) 16%,
+      transparent 42%
     ),
     radial-gradient(
-      ellipse 92% 82% at 50% 40%,
+      ellipse 82% 80% at 50% 36%,
       color-mix(in srgb, var(--brand-navy-deep) 90%, transparent) 0%,
-      color-mix(in srgb, var(--brand-navy-deep) 72%, transparent) 32%,
-      color-mix(in srgb, var(--brand-navy-deep) 36%, transparent) 56%,
-      transparent 74%
+      color-mix(in srgb, var(--brand-navy-deep) 68%, transparent) 32%,
+      color-mix(in srgb, var(--brand-navy-deep) 30%, transparent) 56%,
+      transparent 76%
     ),
+    /* Soft mid-column assist only — left forest + right sunrise stay open. */
     linear-gradient(
       90deg,
-      color-mix(in srgb, var(--brand-navy-deep) 84%, transparent) 0%,
-      color-mix(in srgb, var(--brand-navy-deep) 62%, transparent) 34%,
-      color-mix(in srgb, var(--brand-navy-deep) 32%, transparent) 62%,
-      color-mix(in srgb, var(--brand-navy-deep) 10%, transparent) 100%
+      transparent 0%,
+      color-mix(in srgb, var(--brand-navy-deep) 18%, transparent) 28%,
+      color-mix(in srgb, var(--brand-navy-deep) 26%, transparent) 50%,
+      color-mix(in srgb, var(--brand-navy-deep) 10%, transparent) 72%,
+      transparent 88%
     );
 }
 
+@media (max-width: 767px) {
+  .final-cta-scrim {
+    background:
+      linear-gradient(
+        to top,
+        var(--brand-navy-deep) 0%,
+        color-mix(in srgb, var(--brand-navy-deep) 62%, transparent) 18%,
+        transparent 46%
+      ),
+      radial-gradient(
+        ellipse 92% 84% at 50% 38%,
+        color-mix(in srgb, var(--brand-navy-deep) 92%, transparent) 0%,
+        color-mix(in srgb, var(--brand-navy-deep) 72%, transparent) 36%,
+        color-mix(in srgb, var(--brand-navy-deep) 32%, transparent) 60%,
+        transparent 78%
+      );
+  }
+}
+
 /*
-  Dark transparent glass secondary — homepage FinalCta.
-  Navy-tinted fill (not white frost) so white label stays AA over bright photo.
+  Premium transparent glass secondary — homepage FinalCta.
+  Sits over darker forest/valley; white label verified for AA.
 */
 .final-cta-glass-btn {
-  background: color-mix(in srgb, var(--brand-navy-deep) 52%, transparent);
-  -webkit-backdrop-filter: blur(6px) saturate(1.05);
-  backdrop-filter: blur(6px) saturate(1.05);
+  border-width: 1px;
+  border-style: solid;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.14),
+    rgba(255, 255, 255, 0.04)
+  );
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.25),
+    0 4px 16px rgba(0, 0, 0, 0.12);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.final-cta-glass-btn:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.2),
+    rgba(255, 255, 255, 0.08)
+  );
 }
 
 @supports not (
   (backdrop-filter: blur(6px)) or (-webkit-backdrop-filter: blur(6px))
 ) {
   .final-cta-glass-btn {
-    background: color-mix(in srgb, var(--brand-navy-deep) 78%, transparent);
+    /* Readable solid fallback when backdrop-filter is unavailable. */
+    background: color-mix(in srgb, var(--brand-navy-deep) 55%, rgba(255, 255, 255, 0.22));
   }
 }
 

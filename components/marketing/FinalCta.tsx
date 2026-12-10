@@ -24,16 +24,20 @@ export function FinalCta() {
     >
       <div className="absolute inset-0">
         <ScenicPhoto
-          src={brand.assets.heroLandscape}
-          alt={brand.photography.heroLandscapeAlt}
+          src={brand.assets.closingCtaSunrise}
+          alt={brand.photography.closingCtaSunriseAlt}
           variant="cta"
           showCtaScrim={false}
-          /* Bias slightly left so dark forest sits under centered copy; sun stays right. */
-          objectPosition="object-[36%_48%]"
+          /*
+            Desktop: center keeps dark left / sunrise right.
+            Mobile: keep the sun in-frame on the right while leaving darker
+            valley tones under the centered copy for contrast.
+          */
+          objectPosition="object-[48%_44%] sm:object-[50%_42%] lg:object-center"
         />
       </div>
 
-      {/* Homepage-only directional overlays; other CTA pages keep photo-scrim-cta. */}
+      {/* Homepage-only light scrim — sunrise stays clear on the right. */}
       <div className="final-cta-scrim" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto w-full max-w-[58rem] px-5 py-10 text-center sm:px-8 sm:py-12 lg:py-14">
@@ -47,16 +51,16 @@ export function FinalCta() {
 
         <h2
           id="final-cta-heading"
-          className="mt-5 text-[clamp(2rem,4vw,3.5rem)] leading-[1.1] font-bold tracking-tight text-on-dark"
+          className="mx-auto mt-5 inline-block max-w-full text-[clamp(2rem,4vw,3.5rem)] leading-[1.1] font-bold tracking-tight text-on-dark"
         >
           Find your opportunities.
           <br />
           Take your <span className="text-teal">next step.</span>
         </h2>
 
-        <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-on-dark sm:text-lg sm:leading-8">
-          Discover what could be holding your website back and get a clear
-          direction for moving forward.
+        <p className="final-cta-support mx-auto mt-5 w-fit max-w-[40rem] text-pretty text-base leading-7 text-on-dark sm:text-lg sm:leading-8 lg:max-w-none lg:whitespace-nowrap">
+          Discover what could be holding your website back and know what to
+          improve next.
         </p>
 
         <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-3">
@@ -73,7 +77,7 @@ export function FinalCta() {
           <ButtonLink
             href={GET_STARTED_LINKS.direct.href}
             variant="secondary"
-            className="final-cta-glass-btn w-full min-h-11 justify-center rounded-xl border border-white/50 px-6 py-3.5 text-base text-on-dark shadow-none hover:border-white/70 sm:w-auto"
+            className="final-cta-glass-btn w-full min-h-11 justify-center rounded-xl border-white/55 px-6 py-3.5 text-base text-white shadow-none sm:w-auto"
             trackEvent="cta_get_started_click"
             trackContext={GET_STARTED_LINKS.direct}
           >
@@ -81,7 +85,7 @@ export function FinalCta() {
           </ButtonLink>
         </div>
 
-        <ul className="mx-auto mt-7 flex max-w-xl flex-wrap items-center justify-center gap-x-0 gap-y-2.5 text-sm text-on-dark sm:mt-8">
+        <ul className="mx-auto mt-7 flex max-w-xl flex-wrap items-center justify-center gap-x-0 gap-y-2 text-sm text-on-dark sm:mt-8 sm:gap-y-2.5">
           {REASSURANCE.map((item, index) => (
             <li key={item} className="flex items-center">
               {index > 0 ? (
