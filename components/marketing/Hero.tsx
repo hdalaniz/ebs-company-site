@@ -11,7 +11,7 @@ import { ScenicPhoto } from "@/components/brand/ScenicPhoto";
 import { ButtonLink } from "@/components/marketing/ButtonLink";
 import { SpotlightNew } from "@/components/ui/spotlight-new";
 import { brand } from "@/config/brand";
-import { ctaCopy, getInsightUrl, site } from "@/config/site";
+import { ctaCopy, getInsightUrl } from "@/config/site";
 import { GET_STARTED_LINKS } from "@/lib/attribution";
 import { useIsClient } from "@/lib/use-is-client";
 
@@ -49,26 +49,30 @@ export function Hero() {
         />
       </motion.div>
 
+      {/* Homepage-only readability wash — keeps mountain photo visible. */}
+      <div aria-hidden="true" className="hero-readability-wash z-[1]" />
+
       <div className="pointer-events-none absolute inset-0 z-[1] hidden md:block">
         <SpotlightNew />
       </div>
 
       <div className="relative z-10 mx-auto flex w-full max-w-7xl items-center px-5 pt-24 pb-14 sm:px-8 sm:pt-28 sm:pb-16 lg:min-h-[36rem] lg:pt-16 lg:pb-20">
         <div className="max-w-xl motion-safe:animate-fade-up">
-          <p className="text-xs font-semibold tracking-[0.18em] text-ink uppercase">
-            {site.companyName}
+          <p className="max-w-[18rem] text-[0.6875rem] leading-4 font-semibold tracking-[0.14em] text-ink uppercase sm:max-w-none sm:text-xs sm:leading-none sm:tracking-[0.16em]">
+            Built for home-service businesses
           </p>
-          <h1 className="mt-4 text-[2.15rem] leading-[1.12] font-bold tracking-tight text-ink sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08]">
-            Turn missed demand into booked revenue.
+          <h1 className="mt-4 text-[clamp(2.35rem,5.2vw,3.65rem)] leading-[1.1] font-extrabold tracking-tight text-ink sm:leading-[1.08]">
+            Turn missed demand into{" "}
+            <span className="text-teal-deep">booked revenue</span>.
           </h1>
           <p className="mt-5 max-w-lg text-[1.0625rem] leading-7 text-ink/80 sm:text-lg sm:leading-8">
-            Free website assessments for home-service businesses — with clear
-            next steps when you want help.
+            Discover where your website could be losing customers and know what
+            to improve first.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-3">
             <ButtonLink
               href={getInsightUrl("/analyze")}
-              className="w-full sm:w-auto"
+              className="hero-cta w-full min-h-12 px-6 py-3.5 text-base shadow-[var(--shadow-cta)] sm:w-auto"
               trackEvent="cta_insight_click"
             >
               {ctaCopy.insight}
@@ -83,6 +87,9 @@ export function Hero() {
               {ctaCopy.getStarted}
             </ButtonLink>
           </div>
+          <p className="mt-4 text-sm leading-6 text-ink/65">
+            Free assessment · No account required.
+          </p>
         </div>
       </div>
     </section>

@@ -21,6 +21,8 @@
   --brand-navy-deep: #0e2438;
   --brand-teal: #1ec8a5;
   --brand-teal-hover: #17b395;
+  /* Darker teal for emphasis text on warm/light hero surfaces (WCAG AA). */
+  --brand-teal-deep: #0c735f;
   --brand-sky: #e6eef4;
   --brand-warm: #f6f3ee;
   --brand-white: #ffffff;
@@ -90,6 +92,7 @@
   --color-teal: var(--teal);
   --color-teal-secondary: var(--teal-secondary);
   --color-teal-hover: var(--teal-hover);
+  --color-teal-deep: var(--brand-teal-deep);
   --color-growth: var(--growth);
   --color-muted: var(--muted);
   --color-light: var(--light);
@@ -308,6 +311,33 @@ body {
       color-mix(in srgb, var(--brand-warm) 55%, transparent) 16%,
       transparent 38%
     );
+}
+
+/* Homepage Hero only — extra left/content wash for emphasis text readability. */
+.hero-readability-wash {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    var(--brand-warm) 0%,
+    color-mix(in srgb, var(--brand-warm) 98%, transparent) 34%,
+    color-mix(in srgb, var(--brand-warm) 90%, transparent) 52%,
+    color-mix(in srgb, var(--brand-warm) 45%, transparent) 68%,
+    transparent 84%
+  );
+}
+
+@media (max-width: 767px) {
+  .hero-readability-wash {
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--brand-warm) 18%, transparent) 0%,
+      color-mix(in srgb, var(--brand-warm) 62%, transparent) 16%,
+      color-mix(in srgb, var(--brand-warm) 94%, transparent) 36%,
+      var(--brand-warm) 52%
+    );
+  }
 }
 
 .photo-fade-bottom {
