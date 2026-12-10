@@ -7,6 +7,7 @@ export const brand = {
     heroLandscape: "/branding/photography/hero-landscape.jpg",
     localNeighborhood: "/branding/photography/local-neighborhood.jpg",
     ctaValley: "/branding/photography/cta-valley.jpg",
+    closingCtaSunrise: "/branding/photography/closing-cta-sunrise.jpg",
   },
   photography: {
     heroLandscapeAlt:
@@ -15,5 +16,7 @@ export const brand = {
       "Well-kept suburban home with a clear driveway under a bright daytime sky",
     ctaValleyAlt:
       "Bright mountain valley with evergreen forests, a braided river, and snow-capped peaks",
+    closingCtaSunriseAlt:
+      "Panoramic mountain valley from dark forested peaks on the left to a golden sunrise on the right",
   },
 } as const;

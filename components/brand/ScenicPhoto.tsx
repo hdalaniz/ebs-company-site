@@ -9,6 +9,16 @@ type ScenicPhotoProps = {
   className?: string;
   /** Overlay treatment for different homepage placements. */
   variant?: "hero" | "band" | "cta";
+  /**
+   * When false with variant="hero", skips the shared photo-scrim-hero.
+   * Defaults to true so other pages are unchanged.
+   */
+  showHeroScrim?: boolean;
+  /**
+   * When false with variant="cta", skips the shared photo-scrim-cta so the
+   * caller can supply a custom overlay (homepage FinalCta). Defaults to true.
+   */
+  showCtaScrim?: boolean;
 };
 
 export function ScenicPhoto({
@@ -18,6 +28,8 @@ export function ScenicPhoto({
   objectPosition = "object-center",
   className,
   variant = "hero",
+  showHeroScrim = true,
+  showCtaScrim = true,
 }: ScenicPhotoProps) {
   return (
     <div className={cn("absolute inset-0", className)}>
@@ -31,7 +43,9 @@ export function ScenicPhoto({
       />
       {variant === "hero" ? (
         <>
-          <div className="photo-scrim-hero" aria-hidden="true" />
+          {showHeroScrim ? (
+            <div className="photo-scrim-hero" aria-hidden="true" />
+          ) : null}
           <div className="photo-accent-glow" aria-hidden="true" />
           <div className="photo-fade-bottom" aria-hidden="true" />
         </>
@@ -42,7 +56,7 @@ export function ScenicPhoto({
           <div className="photo-fade-edges" aria-hidden="true" />
         </>
       ) : null}
-      {variant === "cta" ? (
+      {variant === "cta" && showCtaScrim ? (
         <div className="photo-scrim-cta" aria-hidden="true" />
       ) : null}
     </div>
