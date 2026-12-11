@@ -27,21 +27,14 @@ Check the diff against the active project rules in these areas. Do not invent fi
 
 ### Product
 
-- Does the change support EBS helping home-service businesses turn missed demand into booked revenue?
-- Does it support Diagnose → Capture → Convert → Prove → Learn?
-- Is future functionality represented truthfully?
-- Are Coming Soon, Future, and Product Vision features still labeled honestly?
+- Does the change support RiseCurrent helping home-service businesses turn missed demand into booked revenue?
+- Does it stay consistent with Product Strategy V3 (`docs/product-strategy-v3.md`): Business Growth Assessment + Micro-SaaS recommendations, not CRM/FSM?
+- Is future or proposed functionality represented truthfully (proposed Micro-SaaS never presented as available on public pages)?
+- Are Coming Soon, Future, and not-available labels still honest where those surfaces exist?
 - Has unnecessary product scope been introduced?
 - Are fake customer metrics, fake outcomes, fake revenue claims, or unsupported capabilities introduced?
-
-Preserve the product family. Do not blur these roles:
-
-- EBS Presence
-  - EBS Insight: businesses with an existing website
-  - EBS Launch: businesses without a website
-- EBS Growth
-- EBS Revenue Intelligence
-- EBS Assist
+- Does the change preserve current root routing and the three Get Started consultation topics unless the task explicitly changes them (decision 6)? Company-site CTA changes remain deferred until the new assessment is functional.
+- Does it avoid presenting proposed Micro-SaaS concepts as live in Production?
 
 ### Architecture
 

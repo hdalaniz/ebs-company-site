@@ -1,5 +1,7 @@
 # Product Strategy V2
 
+> **Partly superseded (2026-12-10, Sprint 00B).** Conflicting parts of this document—especially Insight-only public software and “no predetermined public portfolio”—are superseded by **Product Strategy V3** (`docs/product-strategy-v3.md`). Keep this file for history. Do not treat V2 portfolio/flagship rules as current agent guidance where they conflict with V3. Assessment detail lives in the Project Library PRD and Roadmap (`docs/risecurrent-insight-prd.md`, `docs/risecurrent-insight-roadmap.md`); do not copy or invent those bodies in this repo.
+
 **Status:** Founder-approved (Hector Alaniz, 2026-12-09) under Engineering OS 2.5.  
 **Sprint:** RC-P2-005A Product and Messaging Simplification.
 
