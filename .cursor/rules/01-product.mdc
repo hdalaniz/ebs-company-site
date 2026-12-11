@@ -33,32 +33,39 @@ RiseCurrent is NOT:
 - an FSM replacement
 - a broad multi-industry platform
 
-## Product Strategy V2 (public)
+## Product Strategy V3 (agent direction)
 
-Flagship product:
+Canonical company-site summary: `docs/product-strategy-v3.md` (mirrors founder-approved Library decisions). For assessment detail, defer to Project Library `docs/risecurrent-insight-prd.md` and `docs/risecurrent-insight-roadmap.md` — do not invent or rewrite them in this repo.
 
-- RiseCurrent Insight — evidence-backed website growth assessments (available; free)
+Direction:
 
-Business model:
+- RiseCurrent Insight evolves into a unified Business Growth Assessment and Product Recommendation Platform
+- Website analyzer remains an optional assessment component
+- RiseCurrent builds focused Micro-SaaS products (not CRM/FSM)
+- Product matches per PRD: **zero to three** eligible products
+- Proposed Micro-SaaS concepts are **not available**; never present them as live capabilities on public pages or in Production
 
-- Service-assisted SaaS
-- Personalized assistance is a service relationship, not another named software product
-- Future products require customer validation; no predetermined public portfolio
+Public production stability (decision 7):
 
-Public messaging:
+- Keep public production messaging honest and stable
+- New assessment work belongs in development and Preview environments
+- Do not expose incomplete or no-website assessment flows to public production users from this site
+- Do not invent metrics, customers, revenue outcomes, or capabilities
 
-- Promote only available capabilities
-- No unvalidated prices on active public surfaces
-- No unsupported claims about revenue, bookings, or automation
+Preserved for now (decision 6):
+
+- Existing root routing
+- The three Get Started consultation topics
+- Company-site CTA changes are deferred until the new assessment is functional
+
+Navigation / CTA contracts still in force on this site:
+
 - Informational Insight nav → `/products/insight`
 - Assessment CTAs → `getInsightUrl("/analyze")`
+- Secondary consultation path → `/get-started`
 
-Internal hypotheses (not public promotions):
+Preserve internal technical identifiers where renaming adds risk (for example `NEXT_PUBLIC_EBS_INSIGHT_URL`, `getInsightUrl`, repo name `ebs-company-site`, commercial `productInterest` values). No global EBS rename.
 
-- RiseCurrent Launch, Presence, Growth, Revenue Intelligence, Assist
+Engineering OS 2.5 procedures remain intact.
 
-Preserve internal technical identifiers where renaming adds risk (for example `NEXT_PUBLIC_EBS_INSIGHT_URL`, `getInsightUrl`, repo name `ebs-company-site`, commercial `productInterest` values).
-
-Do not invent metrics, customers, revenue outcomes, or capabilities.
-
-Company-site PR #7 is superseded by RC-P2-005A — do not merge or close it from agent work without founder direction.
+Company-site PR #7 is superseded by RC-P2-005A — do not merge or close it from agent work without founder direction. Leave PR #42 untouched.

@@ -104,10 +104,10 @@ Generate a title in conventional product language:
 
 Examples:
 
-- `feat: improve Presence conversion journey`
+- `feat: clarify Insight product page CTAs`
 - `fix: correct Insight CTA routing`
 - `refactor: consolidate shared product CTA config`
-- `docs: improve EBS development workflow`
+- `docs: align product strategy with V3`
 
 Generate a concise description with these sections, in this order:
 
@@ -131,7 +131,7 @@ Generate a concise description with these sections, in this order:
 ## Rollback
 ```
 
-For company-site product work, mention only the affected surfaces that were actually checked. Possible surfaces include homepage, Presence, Growth, Revenue Intelligence, Assist, About, navigation, footer, Insight CTAs, and desktop, tablet, or 375px mobile. Omit any surface that was not checked.
+For company-site product work, mention only the affected surfaces that were actually checked. Possible surfaces include homepage, Insight product page, Get Started, About, navigation, footer, Insight assessment CTAs, other product routes only if touched, and desktop, tablet, or 375px mobile. Omit any surface that was not checked.
 
 ## Create only when asked
 

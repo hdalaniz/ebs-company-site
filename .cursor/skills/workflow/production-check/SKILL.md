@@ -126,7 +126,7 @@ Do not rewrite component URLs during this skill.
 
 When the change affects Insight integration, perform this handoff smoke test:
 
-company site → Run EBS Insight → canonical Insight `/analyze`
+company site → RiseCurrent Insight assessment CTA → canonical Insight `/analyze`
 
 A full analyzer run is required only when the release changed the Insight integration, or when the user explicitly requests it. If that full run is not required and was not done, say so. Do not treat the omitted full run as a production failure when the handoff to the configured analyzer succeeded.
 
@@ -161,7 +161,7 @@ This must not be described as a production failure.
 
 Clearly list the limitations and what would remove them.
 
-This is the correct status when live behavior passed, `npm run verify` passed, and `main` matched `origin/main`, while traceability was incomplete. That includes a case where the homepage, Presence, Growth, desktop layout, 375px layout, navigation, footer links, and the Insight CTA to the configured analyzer all passed, no sprint debug residue was visible, Vercel could not supply complete project-domain evidence, the public alias could not be proven to the exact current `main` commit, and the sprint name was not a literal Git label. Privacy and Terms placeholder copy that the release did not change stays an existing follow-up in that case.
+This is the correct status when live behavior passed, `npm run verify` passed, and `main` matched `origin/main`, while traceability was incomplete. That includes a case where the homepage, Insight product page, Get Started, desktop layout, 375px layout, navigation, footer links, and the Insight CTA to the configured analyzer all passed, no sprint debug residue was visible, Vercel could not supply complete project-domain evidence, the public alias could not be proven to the exact current `main` commit, and the sprint name was not a literal Git label. Privacy and Terms placeholder copy that the release did not change stays an existing follow-up in that case.
 
 ### PRODUCTION ISSUE FOUND
 

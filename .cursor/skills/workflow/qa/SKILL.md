@@ -38,15 +38,16 @@ As relevant to the change, check:
 
 - Homepage
 - Products navigation
-- EBS Presence
-- EBS Growth
-- EBS Revenue Intelligence
-- EBS Assist
+- Insight product page (`/products/insight`)
+- Get Started (`/get-started`) and its three consultation topics (preserved for now)
+- Other existing product routes only if the change touches them
 - About
 - Header and navigation
 - Mobile navigation
 - Footer
-- Insight CTAs
+- Insight assessment CTAs
+
+Do not treat proposed Micro-SaaS concepts as available public products during QA.
 
 Insight CTAs must keep resolving through `getInsightUrl("/analyze")` and open the canonical Insight production destination. Do not hardcode a hostname into individual CTA components.
 
